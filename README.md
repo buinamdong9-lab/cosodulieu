@@ -12,3 +12,5 @@ Mở **Lab nối bảng** trong mục Thực hành để thử INNER, LEFT, RIGH
 Mục **Lập trình T-SQL** có 16 bài Function và 16 bài Trigger. Các bài số 11–16 ở mỗi nhóm có dữ liệu thử tự biên soạn và mã đối chiếu trong SQL Server. Bài làm nháp được lưu trực tiếp trong trình duyệt.
 
 Mục **30 đề SQL Server** có 150 câu tự luyện trên CSDL giáo viên tham gia đề tài. Có bản tải bộ câu hỏi, sơ đồ gốc, script dữ liệu, bài nháp riêng theo câu và kết quả SQL Server của lời giải.
+
+Trong từng mục lý thuyết, khung kiến thức và khung PDF cuộn độc lập. Bấm hình hoặc nguồn trích trong bài để chuyển khung đối chiếu tới đúng tài liệu và trang. Trên điện thoại hai khung xếp dọc.

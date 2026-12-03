@@ -19,3 +19,5 @@ Chrome đã mở các nhóm điều hướng, chấm bài truy vấn PB01, lưu 
 Function và Trigger: funcs-11–16 và triggers-11–16 đã chạy trên Microsoft SQL Server LocalDB 17.0.4025.3. Mỗi bài dùng database thử mới, chạy nguyên tệp DDL và dữ liệu, lời giải và mã kiểm tra hiển thị trong web. Sáu trigger đều chấp nhận ca hợp lệ, trả đúng mã lỗi cho lệnh vi phạm nhiều dòng và giữ nguyên trạng thái sau lệnh lỗi. Chrome đã kiểm tra đủ 12 trang, tải dữ liệu, lưu bài nháp sau tải lại, tìm mục tương ứng trong chỉ mục và lọc được 16 bài mỗi nhóm.
 
 Bộ đề giáo viên: chạy 30 × 5 lời giải trên SQL Server LocalDB; mỗi câu trong giao dịch riêng, hoàn tác trước câu kế tiếp. Thực thi lời gọi của 30 procedure và 30 function. Với trigger, đối chiếu đúng mã lỗi trên 29 tình huống bị từ chối và kiểm tra cả hai bộ đếm nhân sự của tình huống chuyển đơn vị. Không suy rộng các ca mẫu thành kiểm chứng mọi dữ liệu đầu vào.
+
+Đọc song song: Chrome đã mở mục 2.3 ở trang ER 56, cuộn sang trang 59 mà giữ vị trí lý thuyết, nhảy tới trang 61, mở nguồn đề cương trong cùng khung, đánh dấu đã học và kiểm tra mục 13.2 trên màn hình rộng 390 px.

@@ -1,3 +1,4 @@
+import {pairWithSlides} from './lesson-slides.js';
 import {esc, icon, readIds} from './ui.js';
 const load = file => fetch('data/'+file+'.json').then(r => {
   if (!r.ok) throw new Error('Không đọc được học liệu '+file);
@@ -24,6 +25,7 @@ function lesson(root,summary,cards,topic,section,learned){
   const all=summary.topics.flatMap(t=>t.sections), pos=all.findIndex(s=>s.id===id);
   const button=()=>learned.has(id)?'✓ Đã học · Bỏ đánh dấu':'Đánh dấu đã học';
   root.innerHTML='<header class="pagehead"><p><a href="#outline">Đề cương ôn tập</a> / Bài '+topic.id+'</p><h1>'+id+' · '+esc(section.title)+'</h1></header><div class="cur-layout"><article class="panel cur-article"><small>'+ (extra.has(id)?'KIẾN THỨC BỔ SUNG THEO MỤC ĐỀ CƯƠNG':Number(topic.id)>=9?'CẦN THỰC HÀNH':'CẦN HIỂU BẢN CHẤT')+'</small><h2>Ghi nhớ</h2><p class="cur-lead">'+esc(c.short)+'</p><h2>Giải thích</h2><p>'+esc(c.detail)+'</p><h2>Ví dụ</h2>'+( /^(SELECT |CREATE |DECLARE |GRANT |ALTER |UPDATE |IF EXISTS)/.test(c.example)?'<pre><code>'+esc(c.example)+'</code></pre>':'<p>'+esc(c.example)+'</p>')+'<h2>Lỗi thường gặp</h2><p>'+esc(c.mistake)+'</p>'+(figures[id]||[]).map(p=>'<figure><a href="#library/'+section.doc+'/'+p+'"><img loading="lazy" src="figures/'+section.doc+'-'+p+'.jpg" alt="Hình gốc của bài '+esc(section.title)+', trang '+p+'"></a><figcaption>Hình gốc · '+ref(summary,section.doc,p)+'</figcaption></figure>').join('')+'<h2>Nguồn đối chiếu</h2><p>'+ref(summary,'outline',topic.page)+(section.doc==='outline'&&section.page===topic.page?'':'<br>'+ref(summary,section.doc,section.page))+'</p><button class="cur-primary" id="mark">'+button()+'</button></article><aside class="panel cur-topic"><small>BÀI '+topic.id+'</small><h2>'+esc(topic.title)+'</h2>'+topic.sections.map(s=>'<a class="cur-item" '+(s.id===id?'aria-current="page"':'')+' href="#outline/'+s.id+'">'+s.id+' · '+esc(s.title)+'</a>').join('')+'<h3>Thực hành liên quan</h3><a class="cur-item" href="#quiz/topic/'+topic.id+'">Tự kiểm tra bài '+topic.id+'</a><a class="cur-item" href="#'+resources[topic.id]+'">'+resourceLabels[topic.id]+'</a></aside></div><nav class="cur-nav">'+(pos?'<a href="#outline/'+all[pos-1].id+'">‹ Mục trước</a>':'')+(pos+1<all.length?'<a href="#outline/'+all[pos+1].id+'">Mục tiếp theo ›</a>':'')+'</nav>';
+  if(root.isConnected)pairWithSlides(root,summary,section);
   const mark=root.querySelector('#mark');
   mark.setAttribute('aria-pressed',learned.has(id));
   mark.onclick=()=>{
@@ -46,4 +48,3 @@ export async function renderCurriculum(route,root){
   if(!topic) throw Error('Không tìm thấy mục đề cương.');
   lesson(root,summary,await data('cards'),topic,topic.sections.find(s=>s.id===param)||topic.sections[0],learned);
 }
-
