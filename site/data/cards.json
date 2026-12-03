@@ -1,0 +1,272 @@
+{
+  "1.1": {
+    "short": "Một hệ cơ sở dữ liệu gồm dữ liệu, hệ quản trị, ứng dụng và con người vận hành.",
+    "detail": "Khi thiết kế, đi từ yêu cầu thực tế đến mô hình khái niệm, rồi ánh xạ thành lược đồ có thể triển khai. Tách thông tin cần lưu khỏi cách lưu và giao diện khai thác.",
+    "example": "Với quản lý nhân viên, xác định người, phòng ban và việc phân công trước khi chọn kiểu dữ liệu.",
+    "mistake": "Nhầm toàn bộ hệ thống quản lý với riêng tập dữ liệu."
+  },
+  "1.1.1": {
+    "short": "Cơ sở dữ liệu là tập dữ liệu có liên quan, được tổ chức để lưu trữ và khai thác cho một nhu cầu xác định.",
+    "detail": "Một bản ghi mô tả một đối tượng tại thời điểm nhất định. Lược đồ quy định cấu trúc chung của các bản ghi và ràng buộc giữa chúng.",
+    "example": "Một phòng có nhiều nhân viên; mã phòng liên kết thông tin phòng với các nhân viên thuộc phòng.",
+    "mistake": "Lưu lặp toàn bộ thông tin phòng trong từng nhân viên làm tăng nguy cơ sai lệch."
+  },
+  "1.1.2": {
+    "short": "Hệ quản trị cơ sở dữ liệu là phần mềm quản lý việc định nghĩa, lưu trữ, truy vấn và kiểm soát truy cập dữ liệu.",
+    "detail": "Ứng dụng gửi yêu cầu đến hệ quản trị. Hệ quản trị kiểm tra quyền, lập kế hoạch truy vấn, thực hiện thao tác và trả kết quả.",
+    "example": "SQL Server xử lý câu SELECT của người dùng và kiểm tra quyền đọc bảng.",
+    "mistake": "Gọi SSMS là bộ máy lưu trữ; SSMS là công cụ khách."
+  },
+  "1.1.3": {
+    "short": "Mô hình dữ liệu cung cấp khái niệm để mô tả cấu trúc, quan hệ và ràng buộc.",
+    "detail": "Mô hình ER diễn đạt đối tượng nghiệp vụ; mô hình quan hệ biểu diễn chúng thành các lược đồ, thuộc tính và khóa. Thiết kế vật lý mới quyết định tổ chức lưu trữ.",
+    "example": "Một liên kết nhiều–nhiều trong ER có thể trở thành bảng liên kết khi chuyển sang mô hình quan hệ.",
+    "mistake": "Đưa kiểu trang đĩa hay chỉ mục vào sơ đồ khái niệm như thuộc tính nghiệp vụ."
+  },
+  "1.1.4": {
+    "short": "Người thiết kế xác định cấu trúc; quản trị viên vận hành và cấp quyền; lập trình viên viết ứng dụng; người dùng khai thác dữ liệu.",
+    "detail": "Phân vai giúp gắn thao tác với trách nhiệm. Một người có thể đảm nhiệm nhiều vai trò trong hệ thống nhỏ.",
+    "example": "DBA sao lưu và phục hồi; người dùng nghiệp vụ tra cứu thông tin được cấp quyền.",
+    "mistake": "Cấp quyền quản trị hệ thống cho mọi tài khoản truy vấn."
+  },
+  "1.2": {
+    "short": "Mô hình ER dùng thực thể, thuộc tính và liên kết để biểu diễn yêu cầu nghiệp vụ.",
+    "detail": "Xác định tập thực thể rồi nêu mỗi liên kết theo hai chiều: bao nhiêu đối tượng ở đầu kia có thể hoặc phải tham gia.",
+    "example": "Sơ đồ nhân viên–phòng ban ở trang 22 thể hiện quan hệ làm việc và quan hệ trưởng phòng riêng.",
+    "mistake": "Gộp hai liên kết khác ý nghĩa chỉ vì cùng nối hai tập thực thể."
+  },
+  "1.2.1": {
+    "short": "Thực thể là đối tượng phân biệt được; thuộc tính mô tả đặc trưng; liên kết biểu diễn sự kết hợp giữa các thực thể.",
+    "detail": "Thuộc tính khóa nhận diện duy nhất thực thể. Thuộc tính đa trị có nhiều giá trị cho một thực thể. Thuộc tính của liên kết phụ thuộc vào sự tham gia của các thực thể liên quan.",
+    "example": "Điểm thi gắn với cặp sinh viên và môn học trong ví dụ ở trang 67.",
+    "mistake": "Gắn thuộc tính điểm của mỗi môn thành một giá trị duy nhất của sinh viên."
+  },
+  "1.2.2": {
+    "short": "Đọc yêu cầu, xác định tập thực thể, chọn khóa, xác định liên kết, bản số và thuộc tính.",
+    "detail": "Kiểm tra mỗi quy tắc bằng ví dụ cụ thể. Hỏi cả số lượng tối đa lẫn mức tham gia tối thiểu, sau đó vẽ và đối chiếu với mô tả bài toán.",
+    "example": "Từ mô tả quản lý nhân viên ở trang 33, đối chiếu sơ đồ ở trang 34 với từng liên kết giám sát, làm việc và kiểm soát.",
+    "mistake": "Chỉ ghi 1–N rồi suy ra mọi đối tượng đều bắt buộc tham gia."
+  },
+  "2.1": {
+    "short": "Lược đồ quan hệ mô tả tên, thuộc tính và miền giá trị; một thể hiện quan hệ là tập các bộ tại một thời điểm.",
+    "detail": "Một bộ gán một giá trị tương ứng cho mỗi thuộc tính. Trong đại số quan hệ, các bộ khác nhau và không mang thứ tự mặc định.",
+    "example": "KHOA (Mã khoa, tên khoa) là lược đồ trong ví dụ ở trang 69; danh sách khoa hiện tại là thể hiện.",
+    "mistake": "Đồng nhất lược đồ ổn định với dữ liệu có thể thay đổi."
+  },
+  "2.2": {
+    "short": "Ràng buộc toàn vẹn xác định các trạng thái dữ liệu hợp lệ: miền giá trị, khóa, toàn vẹn thực thể và tham chiếu.",
+    "detail": "Khóa chính là khóa ứng viên được chọn; mỗi thành phần khóa chính phải có giá trị. Một khóa ngoại có giá trị xác định phải khớp khóa được tham chiếu.",
+    "example": "LỚP.mã khoa tham chiếu KHOA.Mã khoa trong sơ đồ quản lý sinh viên.",
+    "mistake": "Cho rằng khóa ngoại luôn duy nhất trong bảng con."
+  },
+  "2.3": {
+    "short": "Thực thể mạnh tạo quan hệ riêng. Với liên kết 1–N, đặt khóa ngoại ở phía N. Liên kết M–N thường cần quan hệ trung gian.",
+    "detail": "Với 1–1, chọn phía chứa khóa ngoại dựa vào mức tham gia và áp đặt tính duy nhất. Chuyển thuộc tính của liên kết vào quan hệ thích hợp.",
+    "example": "HOC lưu Mãsinhviên, mã môn và điểm thi, biểu diễn liên kết giữa SINHVIÊN và MÔN HỌC.",
+    "mistake": "Chỉ thêm mã môn vào SINHVIÊN sẽ bỏ mất khả năng học nhiều môn."
+  },
+  "3.1": {
+    "short": "Hợp lấy bộ thuộc ít nhất một quan hệ; giao lấy bộ thuộc cả hai; hiệu R − S giữ bộ thuộc R và không thuộc S.",
+    "detail": "Điều kiện tương thích gồm cùng số thuộc tính và miền tương ứng tương thích. Đại số theo ngữ nghĩa tập hợp loại trùng.",
+    "example": "R={1,2}, S={2,3} cho R∪S={1,2,3}, R∩S={2}, R−S={1}.",
+    "mistake": "Đổi thứ tự hai toán hạng của phép hiệu."
+  },
+  "3.2": {
+    "short": "Chọn σ lọc bộ, chiếu π lấy thuộc tính, ρ đổi tên, × ghép mọi cặp bộ; kết nối ghép theo điều kiện; chia diễn tả điều kiện “với mọi”.",
+    "detail": "Đọc biểu thức từ trong ra ngoài. Với R(X,Y) và S(Y), R÷S gồm các X xuất hiện trong R đi kèm mọi Y trong S. Dùng phép đổi tên khi cần phân biệt hai vai của cùng một quan hệ.",
+    "example": "π TENNV (σ LUONG>0 (NHANVIEN)) chọn nhân viên có lương dương rồi chiếu tên, loại trùng.",
+    "mistake": "Đảo vị trí phép chiếu và phép chọn khi phép chiếu đã bỏ mất thuộc tính điều kiện."
+  },
+  "3.3": {
+    "short": "Đại số mở rộng bổ sung kết nối ngoài và phép tính tổng hợp theo nhóm.",
+    "detail": "Nối ngoài giữ lại bộ thiếu đối ứng bằng cách đệm NULL; gom nhóm tạo kết quả theo từng tổ hợp giá trị nhóm.",
+    "example": "Đếm số nhân viên theo mã phòng rồi so với kết quả giữ cả phòng chưa có nhân viên.",
+    "mistake": "Đếm COUNT(*) sau LEFT JOIN sẽ đếm cả hàng đệm của phòng rỗng."
+  },
+  "3.3.1": {
+    "short": "Nối ngoài trái giữ toàn bộ bộ bên trái; nối ngoài phải giữ bên phải; nối ngoài đầy đủ giữ cả hai phía.",
+    "detail": "Bộ không tìm thấy đối ứng có các thuộc tính phía còn lại nhận NULL. Nhiều đối ứng tạo nhiều hàng cho cùng một bộ nguồn.",
+    "example": "LEFT JOIN từ PHONGBAN sang NHANVIEN cho phép thấy phòng chưa có nhân viên.",
+    "mistake": "Đặt điều kiện bắt buộc phía phải trong WHERE có thể loại toàn bộ hàng đệm."
+  },
+  "3.3.2": {
+    "short": "Gom nhóm tạo các lớp bộ có cùng giá trị khóa nhóm; hàm kết hợp cho một giá trị trên mỗi nhóm.",
+    "detail": "COUNT(*) đếm hàng. COUNT(cột), SUM, AVG, MIN và MAX bỏ qua giá trị NULL. HAVING lọc sau khi tính kết quả nhóm.",
+    "example": "SELECT MaPB, COUNT(*) FROM NHANVIEN GROUP BY MaPB",
+    "mistake": "Thêm TENNV vào SELECT dù không gom nhóm hoặc tổng hợp TENNV."
+  },
+  "4.1": {
+    "short": "Dư thừa là lưu lặp một sự kiện tại nhiều nơi, dẫn đến bất thường khi thêm, xóa hoặc cập nhật.",
+    "detail": "Nếu tên phòng lặp theo từng nhân viên, sửa tên phòng cần sửa nhiều bộ. Xóa nhân viên cuối cùng có thể làm mất cả thông tin phòng.",
+    "example": "Tách mô tả phòng khỏi nhân viên rồi giữ mã phòng để liên kết.",
+    "mistake": "Mọi giá trị lặp đều là dư thừa cần xóa; khóa ngoại lặp có thể là cần thiết."
+  },
+  "4.2": {
+    "short": "X → Y khi mọi cặp bộ bằng nhau trên X đều bằng nhau trên Y trong mọi thể hiện hợp lệ.",
+    "detail": "Phụ thuộc hàm là ràng buộc nghiệp vụ. Một phản ví dụ bác bỏ được phụ thuộc; một mẫu dữ liệu tình cờ thỏa không chứng minh được nó luôn đúng.",
+    "example": "Hai bộ cùng mã phòng nhưng hai tên phòng khác nhau vi phạm MaPB → TenPB.",
+    "mistake": "Đảo chiều phụ thuộc hàm mà chưa có giả thiết."
+  },
+  "4.3": {
+    "short": "Ba tiên đề Armstrong gồm phản xạ, tăng trưởng và bắc cầu.",
+    "detail": "Nếu Y ⊆ X thì X → Y. Từ X → Y suy ra XZ → YZ. Từ X → Y và Y → Z suy ra X → Z. Phép hợp, tách vế phải và giả bắc cầu suy ra từ ba quy tắc này.",
+    "example": "Từ A → B và B → C, suy ra A → C và A → BC.",
+    "mistake": "Tách vế trái AB → C thành A → C và B → C."
+  },
+  "4.4": {
+    "short": "X⁺ là tập thuộc tính suy ra được từ X theo tập phụ thuộc hàm F.",
+    "detail": "Khởi tạo kết quả bằng X. Nếu toàn bộ vế trái của một phụ thuộc đã có, thêm vế phải. Lặp tới khi một vòng không thêm thuộc tính.",
+    "example": "Với F={A→B, B→C}, bắt đầu {A}, thêm B, thêm C, dừng ở {A,B,C}.",
+    "mistake": "Dừng sau một lượt duyệt F khi thứ tự các phụ thuộc chưa cho phép suy hết."
+  },
+  "5.1": {
+    "short": "X là siêu khóa nếu X⁺ chứa toàn bộ thuộc tính. Khóa ứng viên là siêu khóa tối thiểu theo bao hàm.",
+    "detail": "Để tìm một khóa, bắt đầu từ toàn bộ thuộc tính và bỏ thử từng thuộc tính. Để tìm mọi khóa, phải xét các tập khả dĩ và loại tập chứa khóa đã tìm.",
+    "example": "Với R(A,B,C), F={A→B, B→A}, C bắt buộc; AC và BC là hai khóa ứng viên.",
+    "mistake": "Nhầm tối thiểu theo bao hàm với ít thuộc tính nhất trong mọi khóa."
+  },
+  "5.2": {
+    "short": "1NF yêu cầu giá trị nguyên tử. 2NF loại phụ thuộc bộ phận của thuộc tính không khóa vào khóa ứng viên. 3NF và BCNF xét các phụ thuộc hàm không tầm thường.",
+    "detail": "Trong 3NF, với mỗi X→A không tầm thường, X là siêu khóa hoặc A thuộc một khóa ứng viên. BCNF yêu cầu X là siêu khóa. Kiểm tra theo toàn bộ tập khóa ứng viên.",
+    "example": "R(A,B,C), F={A→B, B→C}, khóa A. B→C vi phạm 3NF vì B không là siêu khóa và C không thuộc khóa.",
+    "mistake": "Chỉ xét khóa chính đã chọn khi kiểm tra thuộc tính khóa."
+  },
+  "6.1": {
+    "short": "Chuẩn hóa phân rã lược đồ để hạn chế bất thường do phụ thuộc hàm.",
+    "detail": "Xác định khóa và phụ thuộc gây vi phạm. Với X→Y vi phạm BCNF, tách thành XY và R − (Y − X), rồi xét lại từng thành phần. Kiểm tra bảo toàn phụ thuộc riêng.",
+    "example": "R(A,B,C), A→B, B→C tách theo B→C thành BC và AB.",
+    "mistake": "Cho rằng mọi phân rã BCNF đều bảo toàn tất cả phụ thuộc."
+  },
+  "6.2": {
+    "short": "Tách không mất thông tin nếu nối tự nhiên các hình chiếu tái tạo đúng mọi thể hiện hợp lệ.",
+    "detail": "Với tách đôi R1 và R2 theo phụ thuộc hàm, giao hai lược đồ phải suy ra toàn bộ R1 hoặc R2. Với nhiều lược đồ có thể dùng bảng chase.",
+    "example": "AB và BC giao tại B. Nếu B→C thì B suy ra BC và phép tách ABC thành AB, BC là không mất mát.",
+    "mistake": "Chỉ kiểm tra hai bảng có cột chung rồi kết luận không mất mát."
+  },
+  "6.3": {
+    "short": "Hạ chuẩn là chủ động đưa dư thừa có kiểm soát vào thiết kế để đáp ứng nhu cầu khai thác.",
+    "detail": "Đây là nội dung bổ sung cho mục 6.3; bộ bài giảng hiện có không dành slide riêng cho kỹ thuật này. Xác định truy vấn cần tối ưu, đo chi phí và quy định cách giữ dữ liệu nhất quán.",
+    "example": "Nếu lưu thêm số nhân viên của một phòng, phải cập nhật đúng khi thêm, xóa hoặc chuyển phòng.",
+    "mistake": "Hạ chuẩn trước khi xác định phụ thuộc hàm hoặc đo hiệu năng."
+  },
+  "7.1": {
+    "short": "SQL Server là hệ quản trị cơ sở dữ liệu quan hệ; ứng dụng khách gửi yêu cầu đến dịch vụ cơ sở dữ liệu.",
+    "detail": "Database Engine quản lý dữ liệu và xử lý truy vấn. Công cụ khách như SSMS cho phép kết nối, quản trị và gửi T-SQL.",
+    "example": "Người dùng kết nối tới instance, chọn database và gửi SELECT để nhận một tập kết quả.",
+    "mistake": "Nhầm instance với một database cụ thể."
+  },
+  "7.2": {
+    "short": "Một cơ sở dữ liệu tổ chức các đối tượng logic như bảng, view và chỉ mục, lưu trên tệp dữ liệu và nhật ký giao dịch.",
+    "detail": "Tệp dữ liệu chính thường mang đuôi .mdf, tệp dữ liệu phụ .ndf và nhật ký .ldf. Nhật ký phục vụ khôi phục giao dịch.",
+    "example": "Kiểm tra mục Files trong thuộc tính database để thấy tên logic và đường dẫn vật lý.",
+    "mistake": "Sao chép một tệp .mdf của database đang hoạt động rồi coi đó là bản sao lưu nhất quán."
+  },
+  "7.3": {
+    "short": "Có thể tạo cơ sở dữ liệu bằng SSMS hoặc CREATE DATABASE khi tài khoản có quyền phù hợp.",
+    "detail": "Kết nối instance, chọn New Database, đặt tên và thiết lập tệp. Khi dùng script phải thực thi trong SQL Server và chuyển đúng ngữ cảnh database.",
+    "example": "CREATE DATABASE [OnTap];",
+    "mistake": "Thử chạy CREATE DATABASE của SQL Server trong sandbox SQLite."
+  },
+  "8.1": {
+    "short": "Windows Authentication dùng danh tính Windows. Mixed Mode cho phép cả Windows Authentication và SQL Server Authentication.",
+    "detail": "Xác thực xác định danh tính truy cập instance; phân quyền xác định thao tác được phép. Ánh xạ login sang user để kiểm soát truy cập trong từng database.",
+    "example": "Một tài khoản đăng nhập được vào instance vẫn cần quyền SELECT đối với đối tượng trong database.",
+    "mistake": "Nhầm đăng nhập thành công với được phép đọc mọi bảng."
+  },
+  "8.2": {
+    "short": "Login thuộc instance; user thuộc database; role tập hợp các principal để cấp quyền thống nhất.",
+    "detail": "Tạo login, chuyển sang database, tạo user tương ứng rồi cấp quyền tối thiểu qua role. GRANT cấp, DENY từ chối, REVOKE thu hồi trạng thái cấp hoặc từ chối trực tiếp.",
+    "example": "GRANT SELECT ON OBJECT::dbo.NHANVIEN TO [NhomDoc];",
+    "mistake": "Cho rằng REVOKE chắc chắn loại bỏ cả quyền nhận qua role."
+  },
+  "8.3": {
+    "short": "Xuất nhập chuyển dữ liệu giữa nguồn và đích. Backup tạo bản sao để RESTORE phục hồi cơ sở dữ liệu.",
+    "detail": "Chọn bản sao lưu thích hợp với mục tiêu phục hồi, giữ đúng chuỗi backup cần dùng rồi thử restore sang môi trường kiểm tra.",
+    "example": "Bản full backup chứa dữ liệu cần thiết để phục hồi về thời điểm của bản sao; log backup hỗ trợ khôi phục tới thời điểm khi mô hình phục hồi phù hợp.",
+    "mistake": "Coi tệp xuất bảng là bản sao lưu chứa tất cả đối tượng và nhật ký."
+  },
+  "9.1": {
+    "short": "SQL là ngôn ngữ khai báo để định nghĩa, thao tác và truy vấn cơ sở dữ liệu quan hệ.",
+    "detail": "Người viết mô tả tập kết quả; bộ tối ưu lựa chọn kế hoạch vật lý. Nắm riêng nhóm định nghĩa, thao tác dữ liệu và điều khiển quyền.",
+    "example": "SELECT MANV, TENNV FROM NHANVIEN;",
+    "mistake": "Dựa vào thứ tự hàng hiển thị khi thiếu ORDER BY."
+  },
+  "9.2": {
+    "short": "DDL định nghĩa cấu trúc bảng, cột, kiểu và ràng buộc qua CREATE, ALTER, DROP.",
+    "detail": "Trước khi thêm khóa ngoại, xác định khóa phía được tham chiếu và kiểm tra các giá trị hiện có. Kiểm tra tác động tới các đối tượng phụ thuộc khi đổi lược đồ.",
+    "example": "ALTER TABLE PHANCONG ADD CONSTRAINT FK_PC_NV FOREIGN KEY (MANV) REFERENCES NHANVIEN(MANV);",
+    "mistake": "Nhầm DROP TABLE xóa cấu trúc với DELETE chỉ xóa hàng."
+  },
+  "9.3": {
+    "short": "INSERT thêm bộ, UPDATE thay đổi bộ, DELETE xóa bộ. Ràng buộc được kiểm tra trên dữ liệu thay đổi.",
+    "detail": "Xác định bảng đích, cột và điều kiện. Chạy SELECT với cùng WHERE để xác nhận tập bị tác động trước khi sửa.",
+    "example": "UPDATE NHANVIEN SET LUONG = LUONG * 1.05 WHERE MaPB = 5;",
+    "mistake": "Bỏ WHERE khi chỉ muốn sửa một phòng."
+  },
+  "10.1": {
+    "short": "SELECT xác định cột kết quả; FROM xác định nguồn; WHERE lọc từng hàng; ORDER BY sắp xếp.",
+    "detail": "Viết điều kiện đúng miền giá trị. Kiểm tra NULL bằng IS NULL. Nếu lấy TOP, dùng ORDER BY để xác định nhóm hàng mong muốn và thêm khóa phân định khi cần.",
+    "example": "SELECT MANV, TENNV FROM NHANVIEN WHERE LUONG > 0 ORDER BY MANV;",
+    "mistake": "Dùng = NULL khiến điều kiện không cho TRUE."
+  },
+  "10.2": {
+    "short": "Truy vấn con trả dữ liệu cho truy vấn bao ngoài. Truy vấn tương quan tham chiếu cột từ phạm vi bên ngoài.",
+    "detail": "EXISTS kiểm tra sự tồn tại; IN kiểm tra thành viên. Với phép chia quan hệ, dùng hai lớp NOT EXISTS để diễn đạt không có yêu cầu nào bị thiếu.",
+    "example": "SELECT n.MANV FROM NHANVIEN AS n WHERE NOT EXISTS (SELECT 1 FROM PHANCONG AS p WHERE p.MANV = n.MANV);",
+    "mistake": "Dùng NOT IN khi truy vấn con có thể sinh NULL."
+  },
+  "10.3": {
+    "short": "GROUP BY xác định khóa nhóm, hàm tổng hợp tạo giá trị theo từng nhóm, HAVING lọc nhóm.",
+    "detail": "WHERE lọc hàng đầu vào. Sau khi nhóm, SELECT chỉ dùng các biểu thức hợp lệ trên khóa nhóm và kết quả tổng hợp.",
+    "example": "SELECT MaPB, COUNT(*) AS SoNV FROM NHANVIEN GROUP BY MaPB HAVING COUNT(*) >= 2;",
+    "mistake": "Đặt COUNT(*) trong WHERE của cùng cấp truy vấn."
+  },
+  "10.4": {
+    "short": "View đặt tên cho một truy vấn để tái sử dụng. Kết quả của view thông thường được xác định theo dữ liệu bảng nền.",
+    "detail": "Ưu tiên chỉ rõ các cột và schema. Khi truy vấn view, tự thêm ORDER BY ở truy vấn ngoài nếu cần thứ tự. Khả năng cập nhật phụ thuộc định nghĩa view.",
+    "example": "CREATE VIEW dbo.vLuong AS SELECT MANV, LUONG FROM dbo.NHANVIEN;",
+    "mistake": "Cho rằng mọi view có tổng hợp đều có thể cập nhật trực tiếp."
+  },
+  "11.1": {
+    "short": "T-SQL mở rộng SQL với biến, điều khiển luồng, xử lý lỗi và các module lập trình trong SQL Server.",
+    "detail": "Biến cục bộ có phạm vi batch hoặc module. GO là dấu phân cách batch của công cụ khách như SSMS.",
+    "example": "DECLARE @x int = 2; SELECT @x + 1 AS KetQua;",
+    "mistake": "Đặt GO giữa khai báo biến và câu lệnh sử dụng biến."
+  },
+  "11.2": {
+    "short": "DECLARE khai báo biến; SET gán; IF…ELSE và WHILE điều khiển luồng; CASE tạo biểu thức giá trị.",
+    "detail": "BEGIN…END gom nhiều lệnh thành một khối. BREAK thoát vòng gần nhất, CONTINUE chuyển đến lần lặp tiếp. Kiểm tra biến điều kiện luôn tiến tới điểm dừng.",
+    "example": "DECLARE @i int = 1; WHILE @i <= 3 BEGIN PRINT @i; SET @i += 1; END;",
+    "mistake": "CONTINUE trước bước tăng biến có thể gây lặp vô hạn."
+  },
+  "11.3": {
+    "short": "Cursor cho phép xử lý lần lượt từng hàng của tập kết quả.",
+    "detail": "DECLARE, OPEN, FETCH NEXT, kiểm tra @@FETCH_STATUS, xử lý rồi FETCH tiếp. CLOSE đóng tập kết quả và DEALLOCATE giải phóng tham chiếu. Ưu tiên cách theo tập hợp nếu giải được yêu cầu.",
+    "example": "Sau FETCH thành công, @@FETCH_STATUS = 0. Lần FETCH sau hàng cuối trả trạng thái −1.",
+    "mistake": "Quên FETCH ở cuối thân WHILE."
+  },
+  "12.1": {
+    "short": "Stored procedure là chương trình lưu trữ được gọi bằng EXEC; có thể nhận tham số đầu vào và trả tham số OUTPUT.",
+    "detail": "Khai báo kiểu và giá trị mặc định khi thích hợp. Để lấy giá trị OUTPUT, khai báo OUTPUT cả ở định nghĩa và tại vị trí truyền biến khi gọi.",
+    "example": "CREATE PROCEDURE dbo.DemNV @n int OUTPUT AS SELECT @n=COUNT(*) FROM dbo.NHANVIEN;",
+    "mistake": "Nhầm mã trạng thái RETURN kiểu int với dữ liệu trả qua OUTPUT."
+  },
+  "12.2": {
+    "short": "Hàm do người dùng định nghĩa trả giá trị đơn hoặc bảng và có thể dùng trong truy vấn.",
+    "detail": "Hàm vô hướng trả kiểu dữ liệu khai báo. Hàm bảng nội tuyến trả một SELECT. Hàm bảng nhiều câu lệnh điền vào biến bảng trả về. UDF không dùng để cập nhật trạng thái ở các bảng nghiệp vụ.",
+    "example": "CREATE FUNCTION dbo.BinhPhuong(@x bigint) RETURNS bigint AS BEGIN RETURN @x*@x; END;",
+    "mistake": "Gọi hàm vô hướng như một procedure hoặc bỏ schema khi tham chiếu."
+  },
+  "13.1": {
+    "short": "DML trigger chạy theo câu lệnh INSERT, UPDATE hoặc DELETE; inserted và deleted là các tập hàng.",
+    "detail": "INSERT có hàng mới trong inserted; DELETE có hàng cũ trong deleted; UPDATE có cả hai. Kiểm tra theo tập bằng EXISTS hoặc JOIN để xử lý nhiều hàng.",
+    "example": "IF EXISTS (SELECT 1 FROM inserted WHERE LUONG < 0) THROW 50001, N'Lương không hợp lệ', 1;",
+    "mistake": "Gán một biến từ inserted rồi kết luận cho toàn bộ thao tác nhiều hàng."
+  },
+  "13.2": {
+    "short": "Đề cương yêu cầu nghiên cứu mô hình hoặc thư viện học máy hỗ trợ chức năng của đề tài nhóm.",
+    "detail": "Đề cương trang 21–22 nêu yêu cầu, trang 25 dẫn học liệu Microsoft [7]. Bộ PDF hiện có không cung cấp mã mẫu, phiên bản cài đặt hoặc bài thực hành hoàn chỉnh cho nội dung này.",
+    "example": "Khi thuyết trình, nêu bài toán dự đoán, dữ liệu đầu vào, tiêu chí đánh giá và cách ứng dụng dùng kết quả. Đây là gợi ý tự học bổ sung.",
+    "mistake": "Khẳng định một mô hình dự đoán tốt chỉ dựa trên dữ liệu đã dùng để huấn luyện."
+  }
+}

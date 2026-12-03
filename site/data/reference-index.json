@@ -1,0 +1,1322 @@
+[
+  {
+    "route": "reference/sql-1",
+    "title": "CREATE DATABASE",
+    "detail": "Tạo cơ sở dữ liệu trên instance hiện hành."
+  },
+  {
+    "route": "reference/sql-2",
+    "title": "CREATE TABLE",
+    "detail": "Định nghĩa các cột, kiểu và ràng buộc của bảng."
+  },
+  {
+    "route": "reference/sql-3",
+    "title": "ALTER TABLE",
+    "detail": "Đổi cấu trúc bảng đang có."
+  },
+  {
+    "route": "reference/sql-4",
+    "title": "DROP TABLE",
+    "detail": "Xóa bảng cùng dữ liệu và định nghĩa của nó."
+  },
+  {
+    "route": "reference/sql-5",
+    "title": "TRUNCATE TABLE",
+    "detail": "Giải phóng các trang dữ liệu của bảng, giữ cấu trúc."
+  },
+  {
+    "route": "reference/sql-6",
+    "title": "CREATE INDEX",
+    "detail": "Tạo đường truy cập theo một hay nhiều cột."
+  },
+  {
+    "route": "reference/sql-7",
+    "title": "CREATE VIEW",
+    "detail": "Đặt tên cho một truy vấn dùng lại được."
+  },
+  {
+    "route": "reference/sql-8",
+    "title": "INSERT",
+    "detail": "Thêm một hoặc nhiều dòng."
+  },
+  {
+    "route": "reference/sql-9",
+    "title": "UPDATE",
+    "detail": "Thay đổi giá trị của các dòng khớp điều kiện."
+  },
+  {
+    "route": "reference/sql-10",
+    "title": "DELETE",
+    "detail": "Xóa các dòng đáp ứng điều kiện."
+  },
+  {
+    "route": "reference/sql-11",
+    "title": "SELECT",
+    "detail": "Trả về các cột hoặc biểu thức được yêu cầu."
+  },
+  {
+    "route": "reference/sql-12",
+    "title": "WHERE",
+    "detail": "Lọc từng dòng trước khi gom nhóm."
+  },
+  {
+    "route": "reference/sql-13",
+    "title": "DISTINCT",
+    "detail": "Loại các dòng trùng trên toàn bộ cột được chọn."
+  },
+  {
+    "route": "reference/sql-14",
+    "title": "TOP",
+    "detail": "Lấy số dòng đầu theo thứ tự yêu cầu."
+  },
+  {
+    "route": "reference/sql-15",
+    "title": "ORDER BY",
+    "detail": "Sắp xếp kết quả cuối."
+  },
+  {
+    "route": "reference/sql-16",
+    "title": "GROUP BY",
+    "detail": "Gom dòng theo khóa nhóm để tính thống kê."
+  },
+  {
+    "route": "reference/sql-17",
+    "title": "HAVING",
+    "detail": "Lọc nhóm sau khi tổng hợp."
+  },
+  {
+    "route": "reference/sql-18",
+    "title": "INNER JOIN",
+    "detail": "Ghép mọi cặp dòng thỏa điều kiện ON."
+  },
+  {
+    "route": "reference/sql-19",
+    "title": "LEFT JOIN",
+    "detail": "Giữ mọi dòng bên trái và điền NULL khi bên phải không khớp."
+  },
+  {
+    "route": "reference/sql-20",
+    "title": "RIGHT JOIN",
+    "detail": "Giữ mọi dòng bên phải, kể cả khi không có cặp ghép."
+  },
+  {
+    "route": "reference/sql-21",
+    "title": "FULL OUTER JOIN",
+    "detail": "Giữ cả các dòng không có đối tác ở hai phía."
+  },
+  {
+    "route": "reference/sql-22",
+    "title": "CROSS JOIN",
+    "detail": "Tạo tích Descartes của hai tập dòng."
+  },
+  {
+    "route": "reference/sql-23",
+    "title": "SELF JOIN",
+    "detail": "Dùng cùng một bảng ở hai vai trò."
+  },
+  {
+    "route": "reference/sql-24",
+    "title": "UNION",
+    "detail": "Hợp hai kết quả và khử trùng."
+  },
+  {
+    "route": "reference/sql-25",
+    "title": "UNION ALL",
+    "detail": "Nối tiếp dòng của hai kết quả, giữ số lần lặp."
+  },
+  {
+    "route": "reference/sql-26",
+    "title": "INTERSECT",
+    "detail": "Lấy các dòng phân biệt xuất hiện ở cả hai vế."
+  },
+  {
+    "route": "reference/sql-27",
+    "title": "EXCEPT",
+    "detail": "Lấy các dòng phân biệt ở vế trái nhưng vắng ở vế phải."
+  },
+  {
+    "route": "reference/sql-28",
+    "title": "IN",
+    "detail": "Kiểm tra một giá trị có thuộc tập kết quả."
+  },
+  {
+    "route": "reference/sql-29",
+    "title": "NOT IN",
+    "detail": "Lọc giá trị không thuộc tập đã cho."
+  },
+  {
+    "route": "reference/sql-30",
+    "title": "EXISTS",
+    "detail": "Kiểm tra truy vấn con có ít nhất một dòng."
+  },
+  {
+    "route": "reference/sql-31",
+    "title": "NOT EXISTS",
+    "detail": "Chọn dòng ngoài khi truy vấn con rỗng."
+  },
+  {
+    "route": "reference/sql-32",
+    "title": "ANY",
+    "detail": "So sánh với ít nhất một giá trị do truy vấn con trả về."
+  },
+  {
+    "route": "reference/sql-33",
+    "title": "ALL",
+    "detail": "Yêu cầu phép so sánh đúng với mọi giá trị trong tập."
+  },
+  {
+    "route": "reference/sql-34",
+    "title": "Truy vấn con",
+    "detail": "Đặt một SELECT bên trong một truy vấn khác."
+  },
+  {
+    "route": "reference/sql-35",
+    "title": "Truy vấn tương quan",
+    "detail": "Tham chiếu dòng của truy vấn ngoài từ truy vấn con."
+  },
+  {
+    "route": "reference/sql-36",
+    "title": "COUNT · SUM · AVG · MIN · MAX",
+    "detail": "Tính các chỉ số thống kê trên một tập dòng."
+  },
+  {
+    "route": "reference/sql-37",
+    "title": "Hàm ngày tháng",
+    "detail": "Lấy ngày, dịch mốc thời gian hoặc đếm ranh giới thời gian."
+  },
+  {
+    "route": "reference/sql-38",
+    "title": "Hàm chuỗi",
+    "detail": "Đếm độ dài, tách chuỗi và nối văn bản."
+  },
+  {
+    "route": "reference/sql-39",
+    "title": "Hàm số",
+    "detail": "Làm tròn hoặc lấy trị tuyệt đối."
+  },
+  {
+    "route": "reference/sql-40",
+    "title": "ROLLUP · CUBE",
+    "detail": "Thêm nhóm tổng cộng vào báo cáo nhiều chiều."
+  },
+  {
+    "route": "reference/sql-41",
+    "title": "DECLARE",
+    "detail": "Khai báo biến cục bộ có kiểu dữ liệu."
+  },
+  {
+    "route": "reference/sql-42",
+    "title": "SET",
+    "detail": "Gán một giá trị cho biến."
+  },
+  {
+    "route": "reference/sql-43",
+    "title": "SELECT gán biến",
+    "detail": "Gán một hoặc nhiều biểu thức truy vấn cho biến."
+  },
+  {
+    "route": "reference/sql-44",
+    "title": "IF ELSE",
+    "detail": "Chọn khối lệnh theo điều kiện."
+  },
+  {
+    "route": "reference/sql-45",
+    "title": "CASE",
+    "detail": "Trả về một giá trị tùy điều kiện."
+  },
+  {
+    "route": "reference/sql-46",
+    "title": "WHILE",
+    "detail": "Lặp một khối khi điều kiện còn đúng."
+  },
+  {
+    "route": "reference/sql-47",
+    "title": "BEGIN END",
+    "detail": "Gộp nhiều câu lệnh thành một khối."
+  },
+  {
+    "route": "reference/sql-48",
+    "title": "BREAK",
+    "detail": "Thoát ngay vòng WHILE trong cùng."
+  },
+  {
+    "route": "reference/sql-49",
+    "title": "CONTINUE",
+    "detail": "Bỏ phần còn lại của lượt lặp và kiểm tra WHILE lại."
+  },
+  {
+    "route": "reference/sql-50",
+    "title": "TRY CATCH",
+    "detail": "Chuyển điều khiển sang CATCH khi khối TRY gặp lỗi có thể bắt."
+  },
+  {
+    "route": "reference/sql-51",
+    "title": "Stored Procedure",
+    "detail": "Đóng gói tác vụ được gọi bằng EXEC."
+  },
+  {
+    "route": "reference/sql-52",
+    "title": "Function",
+    "detail": "Định nghĩa hàm vô hướng hoặc hàm trả về bảng để dùng trong SELECT."
+  },
+  {
+    "route": "reference/sql-53",
+    "title": "Trigger",
+    "detail": "Thực hiện logic khi bảng nhận một câu lệnh ghi dữ liệu."
+  },
+  {
+    "route": "reference/sql-54",
+    "title": "Cursor",
+    "detail": "Đọc tuần tự từng dòng khi bài toán thật sự cần trạng thái theo dòng."
+  },
+  {
+    "route": "reference/sql-55",
+    "title": "Transaction",
+    "detail": "Gộp thay đổi dữ liệu vào một đơn vị có thể xác nhận hoặc hoàn tác."
+  },
+  {
+    "route": "reference/sql-56",
+    "title": "CREATE LOGIN",
+    "detail": "Tạo danh tính xác thực ở cấp máy chủ."
+  },
+  {
+    "route": "reference/sql-57",
+    "title": "CREATE USER",
+    "detail": "Ánh xạ danh tính ở cấp cơ sở dữ liệu."
+  },
+  {
+    "route": "reference/sql-58",
+    "title": "CREATE ROLE",
+    "detail": "Định nghĩa vai trò để gom quyền của nhiều user."
+  },
+  {
+    "route": "reference/sql-59",
+    "title": "GRANT",
+    "detail": "Cấp quyền trên một đối tượng hoặc phạm vi."
+  },
+  {
+    "route": "reference/sql-60",
+    "title": "DENY",
+    "detail": "Đặt quy tắc từ chối một quyền."
+  },
+  {
+    "route": "reference/sql-61",
+    "title": "REVOKE",
+    "detail": "Gỡ một GRANT hoặc DENY trực tiếp."
+  },
+  {
+    "route": "tsql/procs-1",
+    "title": "Danh sách phòng",
+    "detail": "Stored Procedure · Xuất mã và tên tất cả phòng, sắp theo mã."
+  },
+  {
+    "route": "tsql/procs-2",
+    "title": "Nhân viên theo phòng",
+    "detail": "Stored Procedure · Trả về mã và lương nhân viên thuộc mã phòng đầu vào."
+  },
+  {
+    "route": "tsql/procs-3",
+    "title": "Đếm bằng OUTPUT",
+    "detail": "Stored Procedure · Trả số phân công của nhân viên qua biến đầu ra."
+  },
+  {
+    "route": "tsql/procs-4",
+    "title": "Lọc theo tham số mặc định",
+    "detail": "Stored Procedure · Liệt kê dự án của phòng được nhập, bỏ tham số để xem mọi dự án."
+  },
+  {
+    "route": "tsql/procs-5",
+    "title": "Thêm phòng ban",
+    "detail": "Stored Procedure · Thêm phòng có mã và tên được truyền vào."
+  },
+  {
+    "route": "tsql/procs-6",
+    "title": "Thống kê lương theo tên phòng",
+    "detail": "Stored Procedure · Với tên phòng cho trước, trả số nhân viên, tổng và lương cao nhất, kể cả phòng trống."
+  },
+  {
+    "route": "tsql/procs-7",
+    "title": "Sửa giờ có kiểm tra",
+    "detail": "Stored Procedure · Đặt giờ cho một cặp phân công, báo lỗi nếu giá trị thiếu, âm hoặc không có cặp khóa."
+  },
+  {
+    "route": "tsql/procs-8",
+    "title": "Thêm dự án và phân công",
+    "detail": "Stored Procedure · Thêm dự án và phân công toàn bộ nhân viên phòng phụ trách, đặt giờ ban đầu bằng 0. Hai thao tác phải cùng thành công."
+  },
+  {
+    "route": "tsql/procs-9",
+    "title": "Xóa dự án và phân công",
+    "detail": "Stored Procedure · Xóa nguyên tử các phân công rồi xóa dự án, báo lỗi nếu mã không tồn tại."
+  },
+  {
+    "route": "tsql/procs-10",
+    "title": "Nhân viên làm đủ dự án của phòng",
+    "detail": "Stored Procedure · Liệt kê nhân viên tham gia mọi dự án do phòng nhập vào quản lý. Phòng phải có ít nhất một dự án."
+  },
+  {
+    "route": "tsql/funcs-1",
+    "title": "Đổi giờ thành phút",
+    "detail": "Function · Viết hàm vô hướng đổi giờ phân công thành phút."
+  },
+  {
+    "route": "tsql/funcs-2",
+    "title": "Đếm dự án của nhân viên",
+    "detail": "Function · Trả một số nguyên là số phân công của mã nhân viên."
+  },
+  {
+    "route": "tsql/funcs-3",
+    "title": "Nhân viên trong phòng",
+    "detail": "Function · Viết hàm bảng nội tuyến lọc nhân viên theo mã phòng."
+  },
+  {
+    "route": "tsql/funcs-4",
+    "title": "Dự án chưa có người",
+    "detail": "Function · Trả bảng các dự án chưa có bất kỳ phân công nào."
+  },
+  {
+    "route": "tsql/funcs-5",
+    "title": "Tổng giờ một nhân viên",
+    "detail": "Function · Tính tổng số giờ đã ghi của nhân viên, quy ước chưa ghi giờ trả 0."
+  },
+  {
+    "route": "tsql/funcs-6",
+    "title": "Đếm người theo tên phòng",
+    "detail": "Function · Tạo hàm có một tham số là tên phòng, để trống hoặc NULL thì thống kê mọi phòng. Giữ cả phòng chưa có người."
+  },
+  {
+    "route": "tsql/funcs-7",
+    "title": "Đếm người tham gia dự án theo phòng",
+    "detail": "Function · Đếm số nhân viên từng phòng đã tham gia ít nhất một dự án. Tên phòng rỗng nghĩa là lấy tất cả."
+  },
+  {
+    "route": "tsql/funcs-8",
+    "title": "Hàm bảng nhiều câu lệnh",
+    "detail": "Function · Trả bảng thống kê số nhân viên theo mã phòng, cho phép NULL để thống kê tất cả."
+  },
+  {
+    "route": "tsql/funcs-9",
+    "title": "Đồng hạng giờ cao nhất",
+    "detail": "Function · Viết hàm bảng trả mọi nhân viên có tổng giờ ghi nhận cao nhất trên một dự án, bỏ qua bản ghi chưa có số giờ."
+  },
+  {
+    "route": "tsql/funcs-10",
+    "title": "Phòng có đủ người làm dự án",
+    "detail": "Function · Trả các phòng có ít nhất một nhân viên và mọi nhân viên của phòng đều tham gia mã dự án đầu vào."
+  },
+  {
+    "route": "tsql/triggers-1",
+    "title": "Kiểm tra giờ khi thêm",
+    "detail": "Trigger · Từ chối cả lệnh thêm nếu có bất kỳ phân công nào có số giờ âm."
+  },
+  {
+    "route": "tsql/triggers-2",
+    "title": "Chặn xóa giờ đã ghi",
+    "detail": "Trigger · Từ chối xóa phân công có số giờ dương."
+  },
+  {
+    "route": "tsql/triggers-3",
+    "title": "Kiểm tra lương cập nhật",
+    "detail": "Trigger · Từ chối câu UPDATE khiến một mức lương trở thành số âm."
+  },
+  {
+    "route": "tsql/triggers-4",
+    "title": "Kiểm tra tên dự án",
+    "detail": "Trigger · Tên dự án phải có ít nhất một ký tự ngoài khoảng trắng sau INSERT hoặc UPDATE."
+  },
+  {
+    "route": "tsql/triggers-5",
+    "title": "Chặn tự giám sát",
+    "detail": "Trigger · Báo lỗi khi bất kỳ nhân viên nào mang chính mã của mình ở MA_NGS."
+  },
+  {
+    "route": "tsql/triggers-6",
+    "title": "Cấm giảm lương",
+    "detail": "Trigger · Từ chối chuyển một mức lương đã biết thành NULL hoặc thấp hơn. Mã nhân viên giữ nguyên."
+  },
+  {
+    "route": "tsql/triggers-7",
+    "title": "Ngăn xóa trưởng phòng",
+    "detail": "Trigger · Từ chối xóa nhân viên đang giữ chức trưởng phòng trong biến thể DDL không khai báo FK cho MATP."
+  },
+  {
+    "route": "tsql/triggers-8",
+    "title": "Phân công tự động",
+    "detail": "Trigger · Khi thêm nhân viên, tự động tạo cho mỗi người một phân công ở mọi dự án hiện có, số giờ ban đầu bằng 0."
+  },
+  {
+    "route": "tsql/triggers-9",
+    "title": "Xóa phụ thuộc theo tập",
+    "detail": "Trigger · Thay DELETE nhân viên bằng hai bước xóa phân công liên quan và xóa chính các nhân viên. Áp dụng riêng DDL bốn bảng trang 15–17."
+  },
+  {
+    "route": "tsql/triggers-10",
+    "title": "Cập nhật tổng giờ dự án",
+    "detail": "Trigger · Theo bài con trỏ trang 56 đã thêm DUAN.tongsogio dùng kiểu decimal(38,1). Sau sửa phân công, tính lại giờ cho mọi dự án bị ảnh hưởng, kể cả đổi mã dự án."
+  },
+  {
+    "route": "tsql/cursors-1",
+    "title": "In mã phòng theo thứ tự",
+    "detail": "Cursor · Duyệt danh sách phòng và in từng mã tăng dần."
+  },
+  {
+    "route": "tsql/cursors-2",
+    "title": "Đếm dự án bằng biến",
+    "detail": "Cursor · Duyệt toàn bộ mã dự án và đếm số dòng lấy thành công."
+  },
+  {
+    "route": "tsql/cursors-3",
+    "title": "Tổng giờ đã biết",
+    "detail": "Cursor · Cộng số giờ phân công đã nhập. Trả 0 nếu chưa ghi giờ."
+  },
+  {
+    "route": "tsql/cursors-4",
+    "title": "Liệt kê nhân viên chưa phân công",
+    "detail": "Cursor · Duyệt và in mã của các nhân viên chưa có hàng PHANCONG."
+  },
+  {
+    "route": "tsql/cursors-5",
+    "title": "Tìm mức lương lớn nhất",
+    "detail": "Cursor · Tìm lương cao nhất bằng cách giữ giá trị tốt nhất đã đọc."
+  },
+  {
+    "route": "tsql/cursors-6",
+    "title": "Đánh số báo danh",
+    "detail": "Cursor · Đánh số nhân viên theo thứ tự mã, in số thứ tự cùng mã, không lưu thêm bảng."
+  },
+  {
+    "route": "tsql/cursors-7",
+    "title": "Đếm theo ngưỡng mà giữ dòng NULL",
+    "detail": "Cursor · Đếm hai nhóm nhân viên có lương từ 30000 và chưa nhập lương bằng một lượt duyệt."
+  },
+  {
+    "route": "tsql/cursors-8",
+    "title": "Cộng dồn giờ theo dự án",
+    "detail": "Cursor · In tổng giờ lũy kế của từng người theo thứ tự mã trong mỗi dự án. NULL đóng góp 0."
+  },
+  {
+    "route": "tsql/cursors-9",
+    "title": "Yêu cầu gốc về tổng giờ",
+    "detail": "Cursor · Sau khi thêm DUAN.tongsogio theo trang 56, dùng cursor cập nhật tổng cho từng dự án. Giả định kiểu decimal(38,1) và không có thao tác ghi đồng thời."
+  },
+  {
+    "route": "tsql/cursors-10",
+    "title": "Xếp hạng lương đồng hạng",
+    "detail": "Cursor · In hạng lương giảm dần, không bỏ hạng sau đồng hạng và bỏ người chưa biết lương."
+  },
+  {
+    "route": "tsql/tran-1",
+    "title": "Hoàn tác đến điểm lưu",
+    "detail": "Transaction · Trong một giao dịch độc lập, đặt các giờ âm về 0. Sau đó thử đặt giờ chưa biết bằng 0, hủy riêng thao tác thử và xác nhận lần sửa đầu."
+  },
+  {
+    "route": "tsql/funcs-11",
+    "title": "Quỹ lương của phòng",
+    "detail": "Function · Viết hàm vô hướng nhận MAPB và trả tổng lương đã biết của phòng kiểu bigint. Nếu không có lương để cộng, trả 0."
+  },
+  {
+    "route": "tsql/funcs-12",
+    "title": "Nhân viên sinh trong một khoảng ngày",
+    "detail": "Function · Viết hàm bảng nội tuyến nhận hai ngày và trả MANV, NS của người sinh trong khoảng đó, tính cả hai đầu. Nếu hai mốc đảo thứ tự, trả bảng rỗng."
+  },
+  {
+    "route": "tsql/funcs-13",
+    "title": "Giờ còn thiếu so với chỉ tiêu",
+    "detail": "Function · Viết hàm vô hướng nhận mã nhân viên và chỉ tiêu giờ không âm. Trả số giờ còn thiếu; đã đạt chỉ tiêu trả 0. Chỉ tiêu âm hoặc NULL trả NULL. Nhân viên chưa ghi giờ có tổng giờ bằng 0."
+  },
+  {
+    "route": "tsql/funcs-14",
+    "title": "Nhân viên có lương trên trung bình phòng",
+    "detail": "Function · Viết hàm bảng nhận mã phòng, trả MANV và LUONG của những người có lương lớn hơn trung bình các mức lương đã biết trong chính phòng đó."
+  },
+  {
+    "route": "tsql/funcs-15",
+    "title": "Đối chiếu giờ đã ghi của từng dự án",
+    "detail": "Function · Viết hàm bảng nhận mã phòng quản lý, trả MADA, số phân công và số phân công đã ghi SOGIO cho từng dự án. Giữ cả dự án chưa phân công."
+  },
+  {
+    "route": "tsql/funcs-16",
+    "title": "Tìm cặp nhân viên cùng dự án",
+    "detail": "Function · Viết hàm bảng nhận mã dự án, trả từng cặp nhân viên cùng tham gia, với hai cột NV1, NV2. Không ghép một người với chính họ và không lặp cặp theo thứ tự ngược."
+  },
+  {
+    "route": "tsql/triggers-11",
+    "title": "Kiểm tra ngày sinh tương lai",
+    "detail": "Trigger · Viết trigger trên NHANVIEN từ chối INSERT hoặc UPDATE nếu có ngày sinh sau ngày hiện hành của SQL Server. Cho phép NS bằng NULL."
+  },
+  {
+    "route": "tsql/triggers-12",
+    "title": "Bắt buộc khai báo phòng quản lý dự án",
+    "detail": "Trigger · DDL cho phép DUAN.MAPB bằng NULL. Giả sử nghiệp vụ mới yêu cầu mọi dòng dự án được thêm hoặc cập nhật phải có phòng quản lý. Viết trigger thực hiện quy tắc."
+  },
+  {
+    "route": "tsql/triggers-13",
+    "title": "Giữ số giờ đã chốt",
+    "detail": "Trigger · Giả sử mã phân công không được sửa. Viết trigger UPDATE cho phép điền SOGIO lần đầu khi giá trị cũ là NULL. Sau khi đã ghi, chỉ cho phép ghi lại cùng giá trị."
+  },
+  {
+    "route": "tsql/triggers-14",
+    "title": "Bảo vệ phòng đã có trưởng phòng",
+    "detail": "Trigger · Viết trigger DELETE trên PHONGBAN từ chối xóa phòng có MATP khác NULL. Trong bài thử, dùng các phòng chưa được bảng khác tham chiếu để kiểm tra riêng trigger."
+  },
+  {
+    "route": "tsql/triggers-15",
+    "title": "Chặn đổi phòng của dự án đã có người",
+    "detail": "Trigger · Khi mã dự án cố định, viết trigger cấm thay đổi phòng quản lý của dự án đã có phân công. Xét cả thay đổi từ hoặc sang NULL. Dự án chưa phân công vẫn có thể chuyển phòng."
+  },
+  {
+    "route": "tsql/triggers-16",
+    "title": "Phát hiện hai nhân viên giám sát lẫn nhau",
+    "detail": "Trigger · Viết trigger INSERT, UPDATE trên NHANVIEN từ chối chu trình giám sát dài đúng hai người: A giám sát B và B giám sát A. Kiểm tra cả trường hợp hai liên kết được tạo trong cùng một lệnh."
+  },
+  {
+    "title": "Đề 01 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/1",
+    "detail": "Liệt kê mã, họ tên và lương giáo viên của DV1 theo lương giảm dần, trùng lương thì theo mã tăng dần."
+  },
+  {
+    "title": "Đề 01 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/1",
+    "detail": "Liệt kê mã giáo viên, tên giáo viên và tên đề tài mà giáo viên tham gia ngoài đơn vị mình. Chỉ xét khi cả hai mã đơn vị đã biết."
+  },
+  {
+    "title": "Đề 01 · Câu 3 · Thủ tục",
+    "route": "papers/1",
+    "detail": "Viết thủ tục dbo.TraDSGV (@MaDV varchar(8)). Liệt kê mã, tên và lương các giáo viên của đơn vị đầu vào."
+  },
+  {
+    "title": "Đề 01 · Câu 4 · Hàm",
+    "route": "papers/1",
+    "detail": "Viết hàm dbo.SoThanNhan(@GV varchar(8)) trả int. Trả số thân nhân của giáo viên, không có trả 0."
+  },
+  {
+    "title": "Đề 01 · Câu 5 · Trigger",
+    "route": "papers/1",
+    "detail": "Viết trigger trên ThamGia cho INSERT, UPDATE. Không cho ghi điểm ngoài khoảng 0–10; NULL biểu thị chưa chấm. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 02 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/2",
+    "detail": "Liệt kê mã và tên đề tài bắt đầu trong năm 2024."
+  },
+  {
+    "title": "Đề 02 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/2",
+    "detail": "Xóa các phân công chưa có điểm của đề tài do DV1 quản lý; giữ lại các phân công đã chấm."
+  },
+  {
+    "title": "Đề 02 · Câu 3 · Thủ tục",
+    "route": "papers/2",
+    "detail": "Viết thủ tục dbo.NhapDiem (@GV varchar(8), @DT varchar(8), @Diem decimal(4,1)). Nhập điểm cho một phân công đã tồn tại. Báo lỗi nếu điểm NULL, ngoài 0–10 hoặc không tìm thấy phân công."
+  },
+  {
+    "title": "Đề 02 · Câu 4 · Hàm",
+    "route": "papers/2",
+    "detail": "Viết hàm dbo.DeTaiDonVi(@DV varchar(8)) trả TABLE. Trả bảng mã và tên các đề tài do đơn vị quản lý."
+  },
+  {
+    "title": "Đề 02 · Câu 5 · Trigger",
+    "route": "papers/2",
+    "detail": "Viết trigger trên DeTai cho INSERT, UPDATE. Khi cả hai ngày có giá trị, ngày kết thúc không được trước ngày bắt đầu. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 03 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/3",
+    "detail": "Đổi địa điểm của DV4 thành Đà Nẵng."
+  },
+  {
+    "title": "Đề 03 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/3",
+    "detail": "Cập nhật TongSoGV cho mọi đơn vị theo số giáo viên thực tế, kể cả đơn vị chưa có người."
+  },
+  {
+    "title": "Đề 03 · Câu 3 · Thủ tục",
+    "route": "papers/3",
+    "detail": "Viết thủ tục dbo.DemGV (@DV varchar(8), @So int OUTPUT). Đếm giáo viên của đơn vị qua tham số OUTPUT, đơn vị không có người trả 0."
+  },
+  {
+    "title": "Đề 03 · Câu 4 · Hàm",
+    "route": "papers/3",
+    "detail": "Viết hàm dbo.DiemTBDeTai(@DT varchar(8)) trả decimal(6,2). Trả điểm trung bình đã chấm của đề tài, chưa có điểm trả NULL."
+  },
+  {
+    "title": "Đề 03 · Câu 5 · Trigger",
+    "route": "papers/3",
+    "detail": "Viết trigger trên Giaovien cho INSERT, UPDATE, DELETE. Tính lại DonVi.TongSoGV cho mọi đơn vị bị ảnh hưởng khi thêm, xóa hoặc chuyển giáo viên giữa các đơn vị. Bài xét một phiên thao tác. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 04 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/4",
+    "detail": "Xóa phân công của GV4 trong DT2 nếu chưa có điểm."
+  },
+  {
+    "title": "Đề 04 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/4",
+    "detail": "Tìm mọi giáo viên tham gia tất cả đề tài DV1 quản lý. Nếu DV1 không quản lý đề tài nào thì trả rỗng."
+  },
+  {
+    "title": "Đề 04 · Câu 3 · Thủ tục",
+    "route": "papers/4",
+    "detail": "Viết thủ tục dbo.ThemTN (@GV varchar(8), @Ten nvarchar(80), @QH nvarchar(30)). Thêm thân nhân cho giáo viên với tên và quan hệ đầu vào, các thuộc tính còn lại để NULL. Khóa chính và khóa ngoại kiểm tra mã, tên trùng."
+  },
+  {
+    "title": "Đề 04 · Câu 4 · Hàm",
+    "route": "papers/4",
+    "detail": "Viết hàm dbo.ThanhVien(@DT varchar(8)) trả TABLE. Trả mã, tên và vai trò của mọi giáo viên tham gia đề tài."
+  },
+  {
+    "title": "Đề 04 · Câu 5 · Trigger",
+    "route": "papers/4",
+    "detail": "Viết trigger trên ThamGia cho DELETE. Cấm xóa bất kỳ phân công nào đã có điểm, kể cả điểm 0. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 05 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/5",
+    "detail": "Liệt kê các loại đề tài khác NULL, mỗi loại một lần."
+  },
+  {
+    "title": "Đề 05 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/5",
+    "detail": "Theo từng đề tài, liệt kê mọi giáo viên đồng hạng điểm cao nhất đã chấm cùng tên đề tài."
+  },
+  {
+    "title": "Đề 05 · Câu 3 · Thủ tục",
+    "route": "papers/5",
+    "detail": "Viết thủ tục dbo.PhanCongMoi (@GV varchar(8), @DT varchar(8), @Vai nvarchar(40)=N'Thành viên'). Thêm một phân công chưa chấm; vai trò mặc định là Thành viên. Cặp đã tồn tại phải bị từ chối."
+  },
+  {
+    "title": "Đề 05 · Câu 4 · Hàm",
+    "route": "papers/5",
+    "detail": "Viết hàm dbo.SoChuNhiem(@GV varchar(8)) trả int. Trả số đề tài giáo viên giữ vai trò Chủ nhiệm."
+  },
+  {
+    "title": "Đề 05 · Câu 5 · Trigger",
+    "route": "papers/5",
+    "detail": "Viết trigger trên Giaovien cho INSERT, UPDATE. Cấm một giáo viên tự giới thiệu chính mình. Cho phép chưa có người giới thiệu. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 06 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/6",
+    "detail": "Tìm mã và tên đề tài đã nghiệm thu sau ngày kết thúc dự kiến."
+  },
+  {
+    "title": "Đề 06 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/6",
+    "detail": "Xóa thân nhân của giáo viên thuộc đơn vị ở Huế, chỉ xóa người có quan hệ Con."
+  },
+  {
+    "title": "Đề 06 · Câu 3 · Thủ tục",
+    "route": "papers/6",
+    "detail": "Viết thủ tục dbo.DSNghiemThu (@Tu date, @Den date). Liệt kê đề tài nghiệm thu trong khoảng đóng, báo lỗi nếu thiếu mốc hoặc khoảng đảo ngược."
+  },
+  {
+    "title": "Đề 06 · Câu 4 · Hàm",
+    "route": "papers/6",
+    "detail": "Viết hàm dbo.SoNgayTre(@DT varchar(8)) trả int. Trả số ngày nghiệm thu trễ, đúng hoặc sớm trả 0. Chưa biết ngày kết thúc, ngày nghiệm thu hoặc không có đề tài trả NULL."
+  },
+  {
+    "title": "Đề 06 · Câu 5 · Trigger",
+    "route": "papers/6",
+    "detail": "Viết trigger trên DeTai cho INSERT, UPDATE. Không cho ghi ngày nghiệm thu sớm hơn ngày bắt đầu. Nếu có ngày nghiệm thu thì phải có ngày bắt đầu. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 07 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/7",
+    "detail": "Tăng lương 5% cho giáo viên DV2 có lương dưới 15 triệu."
+  },
+  {
+    "title": "Đề 07 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/7",
+    "detail": "Tăng lương 10% đúng một lần cho từng giáo viên làm Chủ nhiệm ít nhất một đề tài đã nghiệm thu."
+  },
+  {
+    "title": "Đề 07 · Câu 3 · Thủ tục",
+    "route": "papers/7",
+    "detail": "Viết thủ tục dbo.TangLuong (@DV varchar(8), @TyLe decimal(5,2)). Tăng lương đã biết của một đơn vị theo phần trăm trong (0,100]. Kiểm tra tham số và trả số giáo viên được cập nhật."
+  },
+  {
+    "title": "Đề 07 · Câu 4 · Hàm",
+    "route": "papers/7",
+    "detail": "Viết hàm dbo.GVChuaThamGia(@DV varchar(8)) trả TABLE. Trả giáo viên của một đơn vị chưa từng tham gia đề tài."
+  },
+  {
+    "title": "Đề 07 · Câu 5 · Trigger",
+    "route": "papers/7",
+    "detail": "Viết trigger trên Giaovien cho UPDATE. Với mã giáo viên cố định, cấm giảm lương đã biết hoặc xóa mức lương đó về NULL. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 08 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/8",
+    "detail": "Liệt kê họ tên thân nhân là con của GV1 theo ngày sinh tăng dần."
+  },
+  {
+    "title": "Đề 08 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/8",
+    "detail": "Liệt kê tên từng đơn vị, số giáo viên thực tế và số đề tài đơn vị quản lý, kể cả các số 0. Tránh nhân đôi số đếm."
+  },
+  {
+    "title": "Đề 08 · Câu 3 · Thủ tục",
+    "route": "papers/8",
+    "detail": "Viết thủ tục dbo.XoaTGTrong (@DT varchar(8)). Xóa các phân công chưa chấm của một đề tài và trả số dòng đã xóa."
+  },
+  {
+    "title": "Đề 08 · Câu 4 · Hàm",
+    "route": "papers/8",
+    "detail": "Viết hàm dbo.SoCon(@GV varchar(8)) trả int. Trả số thân nhân ghi quan hệ Con của giáo viên."
+  },
+  {
+    "title": "Đề 08 · Câu 5 · Trigger",
+    "route": "papers/8",
+    "detail": "Viết trigger trên ThamGia cho INSERT. Theo quy tắc riêng của đề, từ chối thêm phân công mới vào đề tài đã nghiệm thu. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 09 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/9",
+    "detail": "Xóa thân nhân tên Sơn của GV2, giữ các thân nhân trùng tên thuộc giáo viên khác."
+  },
+  {
+    "title": "Đề 09 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/9",
+    "detail": "Xóa các đề tài chưa nghiệm thu chưa từng có giáo viên tham gia."
+  },
+  {
+    "title": "Đề 09 · Câu 3 · Thủ tục",
+    "route": "papers/9",
+    "detail": "Viết thủ tục dbo.DiemTheoGV (@GV varchar(8)). Tra cứu mã, tên đề tài và điểm từng phân công của một giáo viên, sắp theo mã đề tài."
+  },
+  {
+    "title": "Đề 09 · Câu 4 · Hàm",
+    "route": "papers/9",
+    "detail": "Viết hàm dbo.DiemMax(@GV varchar(8)) trả decimal(4,1). Trả điểm cao nhất giáo viên đã đạt; chưa có điểm trả NULL."
+  },
+  {
+    "title": "Đề 09 · Câu 5 · Trigger",
+    "route": "papers/9",
+    "detail": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Bắt buộc nhập quan hệ thân nhân; từ chối NULL, chuỗi rỗng hoặc toàn dấu cách. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 10 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/10",
+    "detail": "Đếm số giáo viên đã biết lương và tổng số giáo viên trong cùng một dòng."
+  },
+  {
+    "title": "Đề 10 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/10",
+    "detail": "Tìm mọi đơn vị có số đề tài cao nhất, giữ các đơn vị đồng hạng và xét cả đơn vị rỗng."
+  },
+  {
+    "title": "Đề 10 · Câu 3 · Thủ tục",
+    "route": "papers/10",
+    "detail": "Viết thủ tục dbo.CapNhatNoi (@DV varchar(8), @Noi nvarchar(80)). Đổi địa điểm của đơn vị. Báo lỗi khi tên địa điểm trống hoặc mã đơn vị không tồn tại."
+  },
+  {
+    "title": "Đề 10 · Câu 4 · Hàm",
+    "route": "papers/10",
+    "detail": "Viết hàm dbo.TinhQuyLuong(@DV varchar(8)) trả decimal(38,2). Tính tổng các mức lương đã biết trong một đơn vị; tập rỗng trả 0."
+  },
+  {
+    "title": "Đề 10 · Câu 5 · Trigger",
+    "route": "papers/10",
+    "detail": "Viết trigger trên DonVi cho INSERT, UPDATE. Nếu nhập mã trưởng đơn vị, người đó phải tồn tại và thuộc chính đơn vị đang ghi. Chỉ kiểm tra lúc ghi DonVi. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 11 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/11",
+    "detail": "Đổi vai trò GV1 trong DT5 thành Chủ nhiệm."
+  },
+  {
+    "title": "Đề 11 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/11",
+    "detail": "Liệt kê các cặp giáo viên từng cùng tham gia ít nhất hai đề tài. Mỗi cặp xuất hiện một lần kèm số đề tài chung."
+  },
+  {
+    "title": "Đề 11 · Câu 3 · Thủ tục",
+    "route": "papers/11",
+    "detail": "Viết thủ tục dbo.DSLienDonVi (@DT varchar(8)). Liệt kê người ngoài đơn vị quản lý đang tham gia đề tài đầu vào; bỏ các đơn vị chưa xác định."
+  },
+  {
+    "title": "Đề 11 · Câu 4 · Hàm",
+    "route": "papers/11",
+    "detail": "Viết hàm dbo.BanCungDT(@GV varchar(8)) trả TABLE. Trả mã các đồng nghiệp từng cùng tham gia đề tài với giáo viên đầu vào, mỗi đồng nghiệp một lần."
+  },
+  {
+    "title": "Đề 11 · Câu 5 · Trigger",
+    "route": "papers/11",
+    "detail": "Viết trigger trên ThamGia cho INSERT, UPDATE. Trong một phiên thao tác, giới hạn mỗi đề tài tối đa một Chủ nhiệm. Kiểm tra theo trạng thái sau toàn bộ lệnh. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 12 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/12",
+    "detail": "Liệt kê giáo viên chưa có đơn vị hoặc chưa có lương, hiển thị mã và họ tên."
+  },
+  {
+    "title": "Đề 12 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/12",
+    "detail": "Sửa vai trò thành Chủ nhiệm cho phân công của trưởng đơn vị quản lý đề tài, chỉ sửa khi vai trò đang khác hoặc NULL."
+  },
+  {
+    "title": "Đề 12 · Câu 3 · Thủ tục",
+    "route": "papers/12",
+    "detail": "Viết thủ tục dbo.DoiVaiTro (@GV varchar(8), @DT varchar(8), @Vai nvarchar(40)). Chỉ nhận hai vai trò Chủ nhiệm hoặc Thành viên. Đổi vai trò phân công đã có, báo lỗi nếu không tìm thấy."
+  },
+  {
+    "title": "Đề 12 · Câu 4 · Hàm",
+    "route": "papers/12",
+    "detail": "Viết hàm dbo.TenTruongDV(@DV varchar(8)) trả nvarchar(80). Trả họ tên trưởng đơn vị. Nếu chưa có hoặc mã không tra được trả NULL."
+  },
+  {
+    "title": "Đề 12 · Câu 5 · Trigger",
+    "route": "papers/12",
+    "detail": "Viết trigger trên ThamGia cho INSERT, UPDATE. Vai trò bắt buộc phải là Chủ nhiệm hoặc Thành viên. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 13 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/13",
+    "detail": "Tìm mọi giáo viên hưởng lương cao nhất toàn trường."
+  },
+  {
+    "title": "Đề 13 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/13",
+    "detail": "Tìm từng giáo viên đã biết lương và có lương cao hơn trung bình của chính đơn vị họ, kèm tên đơn vị."
+  },
+  {
+    "title": "Đề 13 · Câu 3 · Thủ tục",
+    "route": "papers/13",
+    "detail": "Viết thủ tục dbo.BangLuong (@San decimal(14,2)=0). Liệt kê giáo viên có lương từ mức sàn, kèm tên đơn vị nếu có. Sắp lương giảm rồi mã tăng."
+  },
+  {
+    "title": "Đề 13 · Câu 4 · Hàm",
+    "route": "papers/13",
+    "detail": "Viết hàm dbo.LuongTrenTB(@DV varchar(8)) trả TABLE. Trả mã và lương giáo viên có lương trên trung bình đơn vị đầu vào."
+  },
+  {
+    "title": "Đề 13 · Câu 5 · Trigger",
+    "route": "papers/13",
+    "detail": "Viết trigger trên Giaovien cho INSERT, UPDATE. Cấm mức lương âm khi ghi giáo viên; lương chưa biết vẫn được phép. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 14 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/14",
+    "detail": "Nhập điểm 8,5 cho GV4 ở DT2 nếu điểm hiện đang trống."
+  },
+  {
+    "title": "Đề 14 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/14",
+    "detail": "Xóa phân công chưa có điểm của giáo viên ngoài đơn vị quản lý đề tài. Chỉ xét khi cả hai đơn vị đã biết."
+  },
+  {
+    "title": "Đề 14 · Câu 3 · Thủ tục",
+    "route": "papers/14",
+    "detail": "Viết thủ tục dbo.DoiTenDT (@DT varchar(8), @Ten nvarchar(100)). Đổi tên đề tài chưa nghiệm thu; từ chối tên rỗng, đề tài không tồn tại hoặc đã nghiệm thu."
+  },
+  {
+    "title": "Đề 14 · Câu 4 · Hàm",
+    "route": "papers/14",
+    "detail": "Viết hàm dbo.SoDiemThieu(@DT varchar(8)) trả int. Trả số phân công chưa có điểm trên đề tài."
+  },
+  {
+    "title": "Đề 14 · Câu 5 · Trigger",
+    "route": "papers/14",
+    "detail": "Viết trigger trên ThamGia cho UPDATE. Giả sử khóa phân công cố định. Một điểm đã ghi chỉ được giữ nguyên hoặc tăng; từ chối chuyển thành NULL. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 15 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/15",
+    "detail": "Đếm số đề tài theo loại, kể cả nhóm loại chưa xác định nếu có."
+  },
+  {
+    "title": "Đề 15 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/15",
+    "detail": "Tìm giáo viên có thân nhân nhưng chưa tham gia bất kỳ đề tài nào."
+  },
+  {
+    "title": "Đề 15 · Câu 3 · Thủ tục",
+    "route": "papers/15",
+    "detail": "Viết thủ tục dbo.DSCon (@DV varchar(8)). Liệt kê giáo viên của đơn vị cùng tên và ngày sinh từng người con, mỗi thân nhân một dòng."
+  },
+  {
+    "title": "Đề 15 · Câu 4 · Hàm",
+    "route": "papers/15",
+    "detail": "Viết hàm dbo.DSDeTaiLoai(@Loai nvarchar(40), @Nam int) trả TABLE. Trả mã, tên đề tài thuộc loại đầu vào, bắt đầu đúng năm cho trước."
+  },
+  {
+    "title": "Đề 15 · Câu 5 · Trigger",
+    "route": "papers/15",
+    "detail": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Thân nhân có quan hệ Con và biết đủ hai ngày sinh thì phải sinh sau giáo viên. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 16 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/16",
+    "detail": "Liệt kê mã và họ tên giáo viên do GV1 giới thiệu."
+  },
+  {
+    "title": "Đề 16 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/16",
+    "detail": "Thống kê mỗi giáo viên và số đề tài đã nghiệm thu họ tham gia. Giữ cả giáo viên có kết quả bằng 0."
+  },
+  {
+    "title": "Đề 16 · Câu 3 · Thủ tục",
+    "route": "papers/16",
+    "detail": "Viết thủ tục dbo.LamMoiSoGV (@DV varchar(8)=NULL). Tính lại TongSoGV. Nếu tham số NULL, cập nhật mọi đơn vị; ngược lại chỉ cập nhật đơn vị đã chọn."
+  },
+  {
+    "title": "Đề 16 · Câu 4 · Hàm",
+    "route": "papers/16",
+    "detail": "Viết hàm dbo.LechNhanSu(@DV varchar(8)) trả int. Trả TongSoGV đang lưu trừ số giáo viên thực tế của đơn vị. Mã không tồn tại trả NULL."
+  },
+  {
+    "title": "Đề 16 · Câu 5 · Trigger",
+    "route": "papers/16",
+    "detail": "Viết trigger trên Giaovien cho DELETE. Từ chối xóa giáo viên còn được ghi là trưởng đơn vị. Để thử riêng trigger, dùng giáo viên không có phân công và thân nhân. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 17 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/17",
+    "detail": "Xóa các phân công chưa chấm điểm của DT2."
+  },
+  {
+    "title": "Đề 17 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/17",
+    "detail": "Tăng 1 điểm, tối đa 10, cho thành viên đã có điểm của các đề tài nghiệm thu đúng hoặc trước hạn."
+  },
+  {
+    "title": "Đề 17 · Câu 3 · Thủ tục",
+    "route": "papers/17",
+    "detail": "Viết thủ tục dbo.DTQuaHan (@Ngay date). Tại ngày tham chiếu, liệt kê đề tài đã quá ngày kết thúc nhưng chưa nghiệm thu tính đến ngày đó."
+  },
+  {
+    "title": "Đề 17 · Câu 4 · Hàm",
+    "route": "papers/17",
+    "detail": "Viết hàm dbo.DeTaiTaiNgay(@Ngay date) trả TABLE. Trả các đề tài đã bắt đầu và chưa nghiệm thu tại cuối ngày đầu vào."
+  },
+  {
+    "title": "Đề 17 · Câu 5 · Trigger",
+    "route": "papers/17",
+    "detail": "Viết trigger trên DeTai cho UPDATE. Giả sử mã đề tài cố định. Sau khi đã nghiệm thu, ngày nghiệm thu không được sửa hoặc chuyển về NULL. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 18 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/18",
+    "detail": "Tìm các đơn vị tại Hà Nội, sắp theo tên rồi theo mã."
+  },
+  {
+    "title": "Đề 18 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/18",
+    "detail": "Liệt kê giáo viên và tên người giới thiệu. Giữ cả giáo viên có MaNGT rỗng hoặc không tra được người giới thiệu."
+  },
+  {
+    "title": "Đề 18 · Câu 3 · Thủ tục",
+    "route": "papers/18",
+    "detail": "Viết thủ tục dbo.NguoiGioiThieu (@GV varchar(8)). Tra mã và tên người giới thiệu trực tiếp của giáo viên đầu vào. Giữ dòng giáo viên dù chưa có người giới thiệu."
+  },
+  {
+    "title": "Đề 18 · Câu 4 · Hàm",
+    "route": "papers/18",
+    "detail": "Viết hàm dbo.SoNguoiDuocGT(@GV varchar(8)) trả int. Đếm số người có giáo viên đầu vào là người giới thiệu trực tiếp."
+  },
+  {
+    "title": "Đề 18 · Câu 5 · Trigger",
+    "route": "papers/18",
+    "detail": "Viết trigger trên Giaovien cho INSERT, UPDATE. Khi ghi người giới thiệu, mã phải tra được trong Giaovien sau thao tác. Cho phép NULL. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 19 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/19",
+    "detail": "Gia hạn ngày kết thúc của DT4 thêm 30 ngày nếu chưa nghiệm thu."
+  },
+  {
+    "title": "Đề 19 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/19",
+    "detail": "Xóa thân nhân của giáo viên chưa tham gia bất kỳ đề tài nào."
+  },
+  {
+    "title": "Đề 19 · Câu 3 · Thủ tục",
+    "route": "papers/19",
+    "detail": "Viết thủ tục dbo.ThemDonVi (@DV varchar(8), @Ten nvarchar(80), @Noi nvarchar(80)). Thêm đơn vị chưa có trưởng đơn vị, số giáo viên ban đầu 0. Khóa chính ngăn mã trùng."
+  },
+  {
+    "title": "Đề 19 · Câu 4 · Hàm",
+    "route": "papers/19",
+    "detail": "Viết hàm dbo.CoThanNhan(@GV varchar(8), @QuanHe nvarchar(30)) trả bit. Trả 1 khi giáo viên có ít nhất một thân nhân với quan hệ đã cho, ngược lại trả 0."
+  },
+  {
+    "title": "Đề 19 · Câu 5 · Trigger",
+    "route": "papers/19",
+    "detail": "Viết trigger trên DonVi cho INSERT. Khi thêm đơn vị, từ chối TongSoGV khác 0. Khóa ngoại bảo đảm chưa có giáo viên thuộc mã đơn vị mới. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 20 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/20",
+    "detail": "Liệt kê mã giáo viên và điểm của các thành viên DT1 đạt từ 8 điểm."
+  },
+  {
+    "title": "Đề 20 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/20",
+    "detail": "Tìm đề tài có giáo viên đến từ ít nhất hai đơn vị đã biết."
+  },
+  {
+    "title": "Đề 20 · Câu 3 · Thủ tục",
+    "route": "papers/20",
+    "detail": "Viết thủ tục dbo.BaoCaoVaiTro (@DT varchar(8)). Đếm phân công theo vai trò trong một đề tài; với mỗi nhóm trả cả số người đã chấm."
+  },
+  {
+    "title": "Đề 20 · Câu 4 · Hàm",
+    "route": "papers/20",
+    "detail": "Viết hàm dbo.DonViThamGia(@DT varchar(8)) trả TABLE. Trả mã đơn vị đã biết và số giáo viên của đơn vị tham gia đề tài đầu vào."
+  },
+  {
+    "title": "Đề 20 · Câu 5 · Trigger",
+    "route": "papers/20",
+    "detail": "Viết trigger trên ThamGia cho INSERT, UPDATE. Trong một phiên thao tác, mỗi giáo viên được tham gia tối đa bốn đề tài. Kiểm tra theo tập trên toàn bộ phân công sau lệnh. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 21 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/21",
+    "detail": "Tính lương trung bình đã biết của giáo viên DV1."
+  },
+  {
+    "title": "Đề 21 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/21",
+    "detail": "Gán địa điểm Chưa bố trí cho các đơn vị không quản lý đề tài nào và không có giáo viên nào."
+  },
+  {
+    "title": "Đề 21 · Câu 3 · Thủ tục",
+    "route": "papers/21",
+    "detail": "Viết thủ tục dbo.LuongCaoNhat (@DV varchar(8)). Trả toàn bộ giáo viên đồng hạng lương cao nhất trong một đơn vị. Bỏ lương NULL."
+  },
+  {
+    "title": "Đề 21 · Câu 4 · Hàm",
+    "route": "papers/21",
+    "detail": "Viết hàm dbo.XepLoaiDiem(@Diem decimal(4,1)) trả nvarchar(20). Phân loại điểm: NULL hoặc ngoài 0–10 trả NULL; từ 8 là Giỏi, từ 5 đến dưới 8 là Đạt, còn lại là Chưa đạt."
+  },
+  {
+    "title": "Đề 21 · Câu 5 · Trigger",
+    "route": "papers/21",
+    "detail": "Viết trigger trên Giaovien cho INSERT, UPDATE. Theo quy định riêng, ngày sinh đã nhập không được sau ngày hiện hành của máy chủ. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 22 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/22",
+    "detail": "Xóa mọi thân nhân của GV5 có quan hệ Mẹ."
+  },
+  {
+    "title": "Đề 22 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/22",
+    "detail": "Xóa phân công có điểm dưới điểm trung bình đã biết của chính đề tài đó."
+  },
+  {
+    "title": "Đề 22 · Câu 3 · Thủ tục",
+    "route": "papers/22",
+    "detail": "Viết thủ tục dbo.GiaHan (@DT varchar(8), @NgayMoi date). Đặt hạn mới cho đề tài chưa nghiệm thu; hạn mới phải muộn hơn hạn hiện có. Báo lỗi khi không sửa được."
+  },
+  {
+    "title": "Đề 22 · Câu 4 · Hàm",
+    "route": "papers/22",
+    "detail": "Viết hàm dbo.DiemDuoiTB(@DT varchar(8)) trả TABLE. Trả các mã giáo viên và điểm thấp hơn trung bình đã biết của đề tài đầu vào."
+  },
+  {
+    "title": "Đề 22 · Câu 5 · Trigger",
+    "route": "papers/22",
+    "detail": "Viết trigger trên DeTai cho DELETE. Từ chối xóa đề tài đã nghiệm thu kể cả khi không còn phân công. Khi thử, xóa phân công liên quan trước để tách khỏi kiểm tra FK. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 23 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/23",
+    "detail": "Liệt kê mã đề tài và số ngày từ ngày bắt đầu đến nghiệm thu cho đề tài đã nghiệm thu."
+  },
+  {
+    "title": "Đề 23 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/23",
+    "detail": "Liệt kê đề tài có phân công, tất cả phân công đã ghi điểm và điểm thấp nhất từ 8 trở lên."
+  },
+  {
+    "title": "Đề 23 · Câu 3 · Thủ tục",
+    "route": "papers/23",
+    "detail": "Viết thủ tục dbo.ThemDeTai (@DT varchar(8), @Ten nvarchar(100), @DV varchar(8), @BD date, @KT date). Thêm đề tài chưa nghiệm thu sau khi kiểm tra hai ngày bắt buộc và thứ tự thời gian. Khóa ngoại kiểm tra đơn vị."
+  },
+  {
+    "title": "Đề 23 · Câu 4 · Hàm",
+    "route": "papers/23",
+    "detail": "Viết hàm dbo.SoDTNghiemThu(@GV varchar(8)) trả int. Đếm đề tài đã nghiệm thu mà giáo viên từng tham gia."
+  },
+  {
+    "title": "Đề 23 · Câu 5 · Trigger",
+    "route": "papers/23",
+    "detail": "Viết trigger trên DeTai cho INSERT, UPDATE. Khi ghi đề tài đã nghiệm thu, yêu cầu đề tài có ít nhất một phân công và toàn bộ phân công đã có điểm. Chỉ kiểm tra lúc ghi DeTai. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 24 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/24",
+    "detail": "Gán GV7 về DV4 nếu giáo viên này đang chưa thuộc đơn vị nào."
+  },
+  {
+    "title": "Đề 24 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/24",
+    "detail": "Thống kê theo đơn vị số giáo viên có ít nhất một thân nhân là con. Giữ đơn vị có kết quả bằng 0."
+  },
+  {
+    "title": "Đề 24 · Câu 3 · Thủ tục",
+    "route": "papers/24",
+    "detail": "Viết thủ tục dbo.DanSoTheoGT (@DV varchar(8)). Thống kê số giáo viên theo giới tính trong một đơn vị, giữ nhóm NULL nếu xuất hiện."
+  },
+  {
+    "title": "Đề 24 · Câu 4 · Hàm",
+    "route": "papers/24",
+    "detail": "Viết hàm dbo.ThanNhanTheoNam(@Nam int) trả TABLE. Trả mã giáo viên, tên thân nhân và quan hệ cho thân nhân sinh trong năm đầu vào."
+  },
+  {
+    "title": "Đề 24 · Câu 5 · Trigger",
+    "route": "papers/24",
+    "detail": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Trong một phiên thao tác, mỗi giáo viên được khai tối đa ba thân nhân có quan hệ Con. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 25 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/25",
+    "detail": "Liệt kê họ tên giáo viên nữ sinh từ năm 1990 đến hết năm 1999."
+  },
+  {
+    "title": "Đề 25 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/25",
+    "detail": "Giảm 10% lương giáo viên đã biết lương tại DV2 nếu chưa từng làm Chủ nhiệm. Đây là quy tắc giả định của đề."
+  },
+  {
+    "title": "Đề 25 · Câu 3 · Thủ tục",
+    "route": "papers/25",
+    "detail": "Viết thủ tục dbo.TongLuong (@DV varchar(8), @Tong decimal(38,2) OUTPUT). Trả tổng lương đã biết của đơn vị qua OUTPUT. Nếu chưa có lương trả 0."
+  },
+  {
+    "title": "Đề 25 · Câu 4 · Hàm",
+    "route": "papers/25",
+    "detail": "Viết hàm dbo.MucLuongSauTang(@Luong decimal(14,2), @PhanTram decimal(5,2)) trả decimal(18,2). Trả mức lương sau khi tăng theo phần trăm. Tham số NULL hoặc âm trả NULL."
+  },
+  {
+    "title": "Đề 25 · Câu 5 · Trigger",
+    "route": "papers/25",
+    "detail": "Viết trigger trên Giaovien cho UPDATE. Giả sử MaGV cố định. Một lần tăng lương không được vượt 20% so với lương cũ đã biết; xét các dòng có cả hai mức lương. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 26 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/26",
+    "detail": "Tìm mã giáo viên có ít nhất hai thân nhân."
+  },
+  {
+    "title": "Đề 26 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/26",
+    "detail": "Tìm đơn vị có giáo viên nhưng chưa có giáo viên nào của đơn vị tham gia đề tài do chính đơn vị quản lý."
+  },
+  {
+    "title": "Đề 26 · Câu 3 · Thủ tục",
+    "route": "papers/26",
+    "detail": "Viết thủ tục dbo.ChuyenDV (@GV varchar(8), @Moi varchar(8)). Chuyển một giáo viên sang đơn vị đã tồn tại. Báo lỗi nếu thiếu đơn vị hoặc giáo viên; chỉ cập nhật Giaovien."
+  },
+  {
+    "title": "Đề 26 · Câu 4 · Hàm",
+    "route": "papers/26",
+    "detail": "Viết hàm dbo.DaLamNoiBo(@GV varchar(8)) trả bit. Trả 1 nếu giáo viên từng tham gia ít nhất một đề tài do đơn vị mình quản lý; còn lại trả 0."
+  },
+  {
+    "title": "Đề 26 · Câu 5 · Trigger",
+    "route": "papers/26",
+    "detail": "Viết trigger trên Giaovien cho UPDATE. Chặn chuyển trưởng đơn vị sang đơn vị khác hoặc về NULL khi người đó vẫn còn đứng tên trưởng đơn vị. Giả sử MaGV cố định. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 27 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/27",
+    "detail": "Đặt ngày nghiệm thu DT2 thành 15/12/2026 nếu đề tài chưa nghiệm thu."
+  },
+  {
+    "title": "Đề 27 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/27",
+    "detail": "Xóa phân công vai trò Thành viên trên các đề tài đã nghiệm thu sau hạn; giữ Chủ nhiệm."
+  },
+  {
+    "title": "Đề 27 · Câu 3 · Thủ tục",
+    "route": "papers/27",
+    "detail": "Viết thủ tục dbo.GhiNhanNT (@DT varchar(8), @Ngay date). Nghiệm thu đề tài đúng một lần, ngày nhập không được sớm hơn ngày bắt đầu. Báo lỗi nếu không thỏa."
+  },
+  {
+    "title": "Đề 27 · Câu 4 · Hàm",
+    "route": "papers/27",
+    "detail": "Viết hàm dbo.HanCuoi(@DV varchar(8)) trả date. Trả ngày kết thúc dự kiến muộn nhất trong các đề tài chưa nghiệm thu của đơn vị, không có ngày trả NULL."
+  },
+  {
+    "title": "Đề 27 · Câu 5 · Trigger",
+    "route": "papers/27",
+    "detail": "Viết trigger trên ThamGia cho DELETE. Cấm rút phân công Chủ nhiệm của đề tài đã nghiệm thu, nhưng cho phép rút một Thành viên. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 28 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/28",
+    "detail": "Tìm các đơn vị chưa ghi trưởng đơn vị và hiển thị cả địa điểm."
+  },
+  {
+    "title": "Đề 28 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/28",
+    "detail": "Tìm mọi giáo viên có nhiều lượt tham gia nhất trong từng đơn vị. Xét cả người chưa có lượt, bỏ giáo viên chưa thuộc đơn vị."
+  },
+  {
+    "title": "Đề 28 · Câu 3 · Thủ tục",
+    "route": "papers/28",
+    "detail": "Viết thủ tục dbo.TopDiem (@DT varchar(8), @K int). Trả tối đa K người đã có điểm trong đề tài, điểm giảm dần, trùng điểm thì mã tăng. Báo lỗi nếu K NULL hoặc dưới 1."
+  },
+  {
+    "title": "Đề 28 · Câu 4 · Hàm",
+    "route": "papers/28",
+    "detail": "Viết hàm dbo.DongHangDau(@DT varchar(8)) trả TABLE. Trả toàn bộ người có điểm cao nhất đã biết của đề tài, kèm họ tên và điểm."
+  },
+  {
+    "title": "Đề 28 · Câu 5 · Trigger",
+    "route": "papers/28",
+    "detail": "Viết trigger trên DeTai cho UPDATE. Giả sử MaDT cố định. Cấm đổi đơn vị quản lý của đề tài đã có phân công, kể cả khi chuyển sang hoặc từ NULL. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 29 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/29",
+    "detail": "Xóa phân công của GV3 ở DT1 chỉ khi điểm dưới 8."
+  },
+  {
+    "title": "Đề 29 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/29",
+    "detail": "Liệt kê đề tài mà trưởng đơn vị quản lý chưa tham gia, chỉ xét đơn vị có trưởng đơn vị."
+  },
+  {
+    "title": "Đề 29 · Câu 3 · Thủ tục",
+    "route": "papers/29",
+    "detail": "Viết thủ tục dbo.RutKhoiDT (@GV varchar(8), @DT varchar(8)). Rút một giáo viên khỏi đề tài chỉ khi chưa có điểm và đề tài chưa nghiệm thu. Báo lỗi nếu không xóa được."
+  },
+  {
+    "title": "Đề 29 · Câu 4 · Hàm",
+    "route": "papers/29",
+    "detail": "Viết hàm dbo.DTTruongDonVi(@DV varchar(8)) trả TABLE. Trả các đề tài do đơn vị quản lý mà trưởng đơn vị có tham gia, cùng vai trò của người đó."
+  },
+  {
+    "title": "Đề 29 · Câu 5 · Trigger",
+    "route": "papers/29",
+    "detail": "Viết trigger trên DonVi cho INSERT, UPDATE. Ngày nhận chức và mã trưởng đơn vị phải cùng NULL hoặc cùng có giá trị. Xử lý lệnh tác động nhiều dòng."
+  },
+  {
+    "title": "Đề 30 · Câu 1 · Truy vấn SQL cơ bản",
+    "route": "papers/30",
+    "detail": "Liệt kê mã đề tài có cả phân công đã chấm lẫn chưa chấm; tập kết quả có thể rỗng."
+  },
+  {
+    "title": "Đề 30 · Câu 2 · Truy vấn SQL nâng cao",
+    "route": "papers/30",
+    "detail": "Với từng đề tài đã nghiệm thu, xuất tên, điểm trung bình đã biết và số thành viên chưa chấm. Đề tài rỗng có số chưa chấm bằng 0."
+  },
+  {
+    "title": "Đề 30 · Câu 3 · Thủ tục",
+    "route": "papers/30",
+    "detail": "Viết thủ tục dbo.TongKetDV (@DV varchar(8)). Trả một dòng cho đơn vị đầu vào cùng số đề tài đã nghiệm thu, số chưa nghiệm thu; đơn vị không có đề tài trả 0 và 0."
+  },
+  {
+    "title": "Đề 30 · Câu 4 · Hàm",
+    "route": "papers/30",
+    "detail": "Viết hàm dbo.TyLeDaCham(@DT varchar(8)) trả decimal(6,2). Trả phần trăm phân công đã có điểm, làm tròn hai số thập phân. Đề tài không có phân công trả NULL."
+  },
+  {
+    "title": "Đề 30 · Câu 5 · Trigger",
+    "route": "papers/30",
+    "detail": "Viết trigger trên DeTai cho INSERT, UPDATE. Theo quy tắc bài này, đề tài loại Cấp bộ phải có đơn vị quản lý, ngày bắt đầu và ngày kết thúc dự kiến. Xử lý lệnh tác động nhiều dòng."
+  }
+]

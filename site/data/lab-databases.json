@@ -1,0 +1,421 @@
+{
+  "demo": {
+    "title": "Nhân viên và phòng ban",
+    "source": 79,
+    "description": "Bản chép từ ảnh trang 79, 84, 86–87. Có đủ bốn phòng ban và chín nhân viên đọc được đầy đủ. Tên của NV09 bị cắt trong ảnh nên dòng đó được loại khỏi bản thực hành. Các kết quả đếm tính trên chín dòng. Kiểu lưu trữ và khóa trong bản SQLite phục vụ thực hành, ảnh không công bố DDL.",
+    "tables": [
+      {
+        "name": "NhanVien",
+        "cols": [
+          "MaNV",
+          "HoTen",
+          "MaPB",
+          "NgaySinh",
+          "Luong",
+          "MaNGS",
+          "Gioitinh",
+          "Diachi"
+        ],
+        "pk": [
+          "MaNV"
+        ],
+        "rows": [
+          [
+            "NV01",
+            "Nguyễn Văn Tuấn",
+            "PB01",
+            "1970-10-06",
+            15000000,
+            null,
+            "Nam",
+            "Hà nội"
+          ],
+          [
+            "NV02",
+            "Nguyễn Hải Lâm",
+            "PB02",
+            "1972-07-12",
+            15000000,
+            null,
+            "Nam",
+            "TP HCM"
+          ],
+          [
+            "NV03",
+            "Nguyễn Quang Hà",
+            "PB03",
+            "1978-10-04",
+            12000000,
+            null,
+            "Nam",
+            "Hà nội"
+          ],
+          [
+            "NV04",
+            "Trần Mỹ Linh",
+            "PB04",
+            "1976-04-27",
+            12000000,
+            null,
+            "Nữ",
+            "TP HCM"
+          ],
+          [
+            "NV05",
+            "Hoàng Anh Tuấn",
+            "PB01",
+            "1992-09-25",
+            8000000,
+            "NV07",
+            "Nam",
+            "Hà nội"
+          ],
+          [
+            "NV06",
+            "Thái Thùy Trang",
+            "PB02",
+            "1992-08-19",
+            7000000,
+            "NV08",
+            "Nữ",
+            "TP HCM"
+          ],
+          [
+            "NV07",
+            "Phạm Thị Tuyết",
+            "PB01",
+            "1960-12-22",
+            7500000,
+            null,
+            "Nữ",
+            "Hà nội"
+          ],
+          [
+            "NV08",
+            "Phan Sơn",
+            "PB02",
+            "1970-12-03",
+            9000000,
+            null,
+            "Nam",
+            "TP HCM"
+          ],
+          [
+            "NV10",
+            "Nguyễn Thảo My",
+            "PB03",
+            "1987-05-07",
+            8000000,
+            null,
+            "Nữ",
+            "Hà nội"
+          ]
+        ],
+        "ddl": null
+      },
+      {
+        "name": "PhongBan",
+        "cols": [
+          "MaPB",
+          "TenPB",
+          "MaTP",
+          "NgayNC",
+          "DiaDiem",
+          "Dienthoai"
+        ],
+        "pk": [
+          "MaPB"
+        ],
+        "rows": [
+          [
+            "PB01",
+            "Hành chính",
+            "NV01",
+            "2001-10-20",
+            "Hà nội",
+            null
+          ],
+          [
+            "PB02",
+            "Kế hoạch",
+            "NV02",
+            "2012-12-01",
+            "TP HCM",
+            null
+          ],
+          [
+            "PB03",
+            "Nghiên cứu",
+            "NV03",
+            "2011-06-02",
+            "Hà nội",
+            null
+          ],
+          [
+            "PB04",
+            "Quan hệ quốc tế",
+            "NV04",
+            "2009-12-22",
+            "TP HCM",
+            null
+          ]
+        ],
+        "ddl": null
+      }
+    ],
+    "links": [
+      {
+        "from": "NhanVien",
+        "col": "MaPB",
+        "to": "PhongBan",
+        "target": "MaPB",
+        "enforced": true
+      },
+      {
+        "from": "PhongBan",
+        "col": "MaTP",
+        "to": "NhanVien",
+        "target": "MaNV",
+        "enforced": true
+      },
+      {
+        "from": "NhanVien",
+        "col": "MaNGS",
+        "to": "NhanVien",
+        "target": "MaNV",
+        "enforced": true
+      }
+    ]
+  },
+  "typed": {
+    "title": "CÔNGTY · ví dụ CREATE TABLE",
+    "source": 15,
+    "description": "Bốn bảng theo DDL trang 15–17. Bài giảng không kèm bộ INSERT cho đúng biến thể này. Các bảng khởi tạo rỗng, có thể thêm dữ liệu để thử ràng buộc. Trong SQLite, DEFAULT GETDATE() được biểu diễn bằng CURRENT_DATE. SQLite không kiểm tra đầy đủ độ dài CHAR hay độ chính xác DECIMAL của SQL Server.",
+    "tables": [
+      {
+        "name": "PHONGBAN",
+        "cols": [
+          "MAPB",
+          "TENPB",
+          "MATP",
+          "NG_NHANCHUC"
+        ],
+        "pk": [
+          "MAPB"
+        ],
+        "rows": [],
+        "ddl": "CREATE TABLE PHONGBAN (\n  MAPB CHAR(10) PRIMARY KEY,\n  TENPB VARCHAR(20) UNIQUE,\n  MATP CHAR(10),\n  NG_NHANCHUC DATE DEFAULT (GETDATE())\n)"
+      },
+      {
+        "name": "DUAN",
+        "cols": [
+          "MADA",
+          "TENDA",
+          "MAPB"
+        ],
+        "pk": [
+          "MADA"
+        ],
+        "rows": [],
+        "ddl": "CREATE TABLE DUAN (\n  MADA CHAR(10) PRIMARY KEY,\n  TENDA VARCHAR(20) NOT NULL,\n  MAPB CHAR(10) REFERENCES PHONGBAN(MAPB)\n)"
+      },
+      {
+        "name": "NHANVIEN",
+        "cols": [
+          "MANV",
+          "NS",
+          "DCHI",
+          "GT",
+          "LUONG",
+          "MA_NGS",
+          "MAPB"
+        ],
+        "pk": [
+          "MANV"
+        ],
+        "rows": [],
+        "ddl": "CREATE TABLE NHANVIEN (\n  MANV CHAR(10) PRIMARY KEY,\n  NS DATETIME,\n  DCHI VARCHAR(50),\n  GT CHAR(3) CHECK (GT IN ('Nam', 'Nu')),\n  LUONG INT DEFAULT (10000),\n  MA_NGS CHAR(10),\n  MAPB CHAR(10) REFERENCES PHONGBAN(MAPB)\n)"
+      },
+      {
+        "name": "PHANCONG",
+        "cols": [
+          "MANV",
+          "MADA",
+          "SOGIO"
+        ],
+        "pk": [
+          "MANV",
+          "MADA"
+        ],
+        "rows": [],
+        "ddl": "CREATE TABLE PHANCONG (\n  MANV CHAR(10) REFERENCES NHANVIEN(MANV),\n  MADA CHAR(10) REFERENCES DUAN(MADA),\n  SOGIO DECIMAL(3,1),\n  CONSTRAINT NV_DA PRIMARY KEY (MANV, MADA)\n)"
+      }
+    ],
+    "links": [
+      {
+        "from": "DUAN",
+        "col": "MAPB",
+        "to": "PHONGBAN",
+        "target": "MAPB",
+        "enforced": true
+      },
+      {
+        "from": "NHANVIEN",
+        "col": "MAPB",
+        "to": "PHONGBAN",
+        "target": "MAPB",
+        "enforced": true
+      },
+      {
+        "from": "PHANCONG",
+        "col": "MANV",
+        "to": "NHANVIEN",
+        "target": "MANV",
+        "enforced": true
+      },
+      {
+        "from": "PHANCONG",
+        "col": "MADA",
+        "to": "DUAN",
+        "target": "MADA",
+        "enforced": true
+      }
+    ]
+  },
+  "concept": {
+    "title": "CÔNGTY · lược đồ quan hệ",
+    "source": 13,
+    "readOnly": true,
+    "description": "Năm quan hệ và khóa gạch dưới ở slide 13. Đường nối biểu diễn quan hệ nghiệp vụ suy từ lược đồ, bao gồm N–N giữa NHANVIEN và DUAN qua PHANCONG. Slide chưa xác định kiểu dữ liệu, ràng buộc UNIQUE trên MaTP hay DDL đầy đủ.",
+    "tables": [
+      {
+        "name": "NHANVIEN",
+        "cols": [
+          "MANV",
+          "HONV",
+          "TENNV",
+          "NS",
+          "GT",
+          "DCHI",
+          "LUONG",
+          "MA_NQL",
+          "MaPB"
+        ],
+        "pk": [
+          "MANV"
+        ],
+        "rows": [],
+        "ddl": null
+      },
+      {
+        "name": "PHONGBAN",
+        "cols": [
+          "MaPB",
+          "TenPB",
+          "MaTP",
+          "NG_NHANCHUC"
+        ],
+        "pk": [
+          "MaPB"
+        ],
+        "rows": [],
+        "ddl": null
+      },
+      {
+        "name": "DUAN",
+        "cols": [
+          "MADA",
+          "TENDA",
+          "DD_DA",
+          "MaPB"
+        ],
+        "pk": [
+          "MADA"
+        ],
+        "rows": [],
+        "ddl": null
+      },
+      {
+        "name": "THANNHAN",
+        "cols": [
+          "MANV",
+          "TEN_TN",
+          "NS",
+          "GT",
+          "QUANHE"
+        ],
+        "pk": [
+          "MANV",
+          "TEN_TN"
+        ],
+        "rows": [],
+        "ddl": null
+      },
+      {
+        "name": "PHANCONG",
+        "cols": [
+          "MANV",
+          "MADA",
+          "SOGIO"
+        ],
+        "pk": [
+          "MANV",
+          "MADA"
+        ],
+        "rows": [],
+        "ddl": null
+      }
+    ],
+    "links": [
+      {
+        "from": "NHANVIEN",
+        "col": "MaPB",
+        "to": "PHONGBAN",
+        "target": "MaPB",
+        "enforced": true
+      },
+      {
+        "from": "NHANVIEN",
+        "col": "MA_NQL",
+        "to": "NHANVIEN",
+        "target": "MANV",
+        "enforced": true
+      },
+      {
+        "from": "PHONGBAN",
+        "col": "MaTP",
+        "to": "NHANVIEN",
+        "target": "MANV",
+        "enforced": true
+      },
+      {
+        "from": "DUAN",
+        "col": "MaPB",
+        "to": "PHONGBAN",
+        "target": "MaPB",
+        "enforced": true
+      },
+      {
+        "from": "THANNHAN",
+        "col": "MANV",
+        "to": "NHANVIEN",
+        "target": "MANV",
+        "enforced": true
+      },
+      {
+        "from": "PHANCONG",
+        "col": "MANV",
+        "to": "NHANVIEN",
+        "target": "MANV",
+        "enforced": true
+      },
+      {
+        "from": "PHANCONG",
+        "col": "MADA",
+        "to": "DUAN",
+        "target": "MADA",
+        "enforced": true
+      }
+    ]
+  }
+}

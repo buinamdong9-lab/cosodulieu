@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "q1",
+    "section": "1.1.1",
+    "prompt": "Một thể hiện CSDL thay đổi khi nào?",
+    "type": "single",
+    "options": [
+      "Khi thêm một bộ dữ liệu",
+      "Chỉ khi đổi tên lược đồ",
+      "Chỉ khi cập nhật hệ quản trị"
+    ],
+    "correct": [
+      "Khi thêm một bộ dữ liệu"
+    ],
+    "explanation": "Thêm một bộ làm thay đổi trạng thái hiện tại của dữ liệu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q2",
+    "section": "1.1.2",
+    "prompt": "Thành phần nào kiểm tra quyền và thực thi SELECT?",
+    "type": "single",
+    "options": [
+      "Database Engine",
+      "Trình soạn thảo văn bản",
+      "Màn hình kết quả"
+    ],
+    "correct": [
+      "Database Engine"
+    ],
+    "explanation": "Engine xử lý truy vấn sau khi kiểm tra quyền.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q3",
+    "section": "1.2.1",
+    "prompt": "Điểm thi trong sơ đồ quản lý sinh viên ở slide 67 gắn với thành phần nào?",
+    "type": "single",
+    "options": [
+      "Liên kết Học giữa sinh viên và môn học",
+      "Chỉ sinh viên",
+      "Chỉ môn học"
+    ],
+    "correct": [
+      "Liên kết Học giữa sinh viên và môn học"
+    ],
+    "explanation": "Giá trị điểm phụ thuộc vào cả sinh viên và môn cụ thể.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q4",
+    "section": "1.2.2",
+    "prompt": "Thông tin nào cần xác định cho cả hai đầu liên kết?",
+    "type": "single",
+    "options": [
+      "Số lượng tham gia tối thiểu và tối đa",
+      "Kích thước tệp .mdf",
+      "Màu của thực thể"
+    ],
+    "correct": [
+      "Số lượng tham gia tối thiểu và tối đa"
+    ],
+    "explanation": "Các giới hạn tham gia phản ánh quy tắc nghiệp vụ.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q5",
+    "section": "2.1",
+    "prompt": "Trong mô hình quan hệ, một hàng biểu diễn gì?",
+    "type": "single",
+    "options": [
+      "Một bộ",
+      "Một miền giá trị",
+      "Một lược đồ"
+    ],
+    "correct": [
+      "Một bộ"
+    ],
+    "explanation": "Mỗi bộ chứa một giá trị cho mỗi thuộc tính của quan hệ.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q6",
+    "section": "2.2",
+    "prompt": "Một khóa ngoại ở phía nhiều có thể lặp giữa các hàng.",
+    "type": "boolean",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correct": [
+      "Đúng"
+    ],
+    "explanation": "Nhiều hàng con có thể cùng tham chiếu một khóa ở bảng cha.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q7",
+    "section": "2.3",
+    "prompt": "Khi chuyển liên kết 1–N, khóa ngoại thường nằm ở đâu?",
+    "type": "single",
+    "options": [
+      "Bảng phía N",
+      "Bảng phía 1",
+      "Cả hai bảng phải có khóa ngoại trỏ ngược nhau"
+    ],
+    "correct": [
+      "Bảng phía N"
+    ],
+    "explanation": "Một hàng ở phía N mang khóa của duy nhất một đối tượng phía 1 nếu liên kết bắt buộc.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q8",
+    "section": "3.1",
+    "prompt": "Với R={1,2} và S={2,3}, R−S bằng gì?",
+    "type": "single",
+    "options": [
+      "{1}",
+      "{3}",
+      "{1,3}"
+    ],
+    "correct": [
+      "{1}"
+    ],
+    "explanation": "Chỉ phần tử 1 thuộc R mà không thuộc S.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q9",
+    "section": "3.2",
+    "prompt": "Phép nào giữ các bộ thỏa điều kiện?",
+    "type": "single",
+    "options": [
+      "Phép chọn",
+      "Phép chiếu",
+      "Phép đổi tên"
+    ],
+    "correct": [
+      "Phép chọn"
+    ],
+    "explanation": "Phép chọn σ lọc hàng; phép chiếu π chọn thuộc tính.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q10",
+    "section": "3.2",
+    "prompt": "Cho R={(a,1),(a,2),(b,1)}, S={1,2}. R÷S trả gì?",
+    "type": "single",
+    "options": [
+      "{a}",
+      "{a,b}",
+      "{b}"
+    ],
+    "correct": [
+      "{a}"
+    ],
+    "explanation": "Chỉ a ghép được với mọi phần tử của S.",
+    "level": "Khó"
+  },
+  {
+    "id": "q11",
+    "section": "3.3.1",
+    "prompt": "LEFT JOIN có một hàng trái và hai hàng phải khớp. Kết quả có bao nhiêu hàng?",
+    "type": "single",
+    "options": [
+      "2",
+      "1",
+      "3"
+    ],
+    "correct": [
+      "2"
+    ],
+    "explanation": "Mỗi cặp khớp tạo một hàng kết quả.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q12",
+    "section": "3.3.2",
+    "prompt": "Cột X có ba giá trị 2, NULL, 4. AVG(X) bằng bao nhiêu?",
+    "type": "single",
+    "options": [
+      "3",
+      "2",
+      "NULL"
+    ],
+    "correct": [
+      "3"
+    ],
+    "explanation": "AVG bỏ NULL, lấy (2+4)/2.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q13",
+    "section": "4.1",
+    "prompt": "Hiện tượng nào là bất thường xóa?",
+    "type": "single",
+    "options": [
+      "Xóa nhân viên cuối làm mất thông tin độc lập về phòng",
+      "Xóa một quan hệ tạm sau truy vấn",
+      "Không thể xóa bảng khi thiếu quyền"
+    ],
+    "correct": [
+      "Xóa nhân viên cuối làm mất thông tin độc lập về phòng"
+    ],
+    "explanation": "Lưu hai sự kiện độc lập trong cùng một bộ có thể làm mất thông tin ngoài ý muốn.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q14",
+    "section": "4.2",
+    "prompt": "Hai bộ cùng X nhưng khác Y cho biết gì về X→Y?",
+    "type": "single",
+    "options": [
+      "Phụ thuộc bị vi phạm trên thể hiện này",
+      "X là siêu khóa",
+      "Y→X chắc chắn sai"
+    ],
+    "correct": [
+      "Phụ thuộc bị vi phạm trên thể hiện này"
+    ],
+    "explanation": "Đây là phản ví dụ trực tiếp theo định nghĩa phụ thuộc hàm.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q15",
+    "section": "4.3",
+    "prompt": "Từ AB→C có luôn suy ra A→C không?",
+    "type": "boolean",
+    "options": [
+      "Sai",
+      "Đúng"
+    ],
+    "correct": [
+      "Sai"
+    ],
+    "explanation": "Không có quy tắc tách vế trái như vậy.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q16",
+    "section": "4.4",
+    "prompt": "Với R(A,B,C,D), F={B→C,A→B}, A⁺ là gì?",
+    "type": "single",
+    "options": [
+      "ABC",
+      "ABCD",
+      "AB"
+    ],
+    "correct": [
+      "ABC"
+    ],
+    "explanation": "Phải lặp nhiều lượt nếu cần để dùng cả A→B và B→C; D không suy được.",
+    "level": "Khó"
+  },
+  {
+    "id": "q17",
+    "section": "5.1",
+    "prompt": "R(A,B,C), F={A→B,B→A}. Chọn mọi khóa ứng viên.",
+    "type": "multiple",
+    "options": [
+      "AC",
+      "BC",
+      "AB",
+      "ABC"
+    ],
+    "correct": [
+      "AC",
+      "BC"
+    ],
+    "explanation": "Mọi khóa phải chứa C. Thêm A hoặc B đều đủ và tối thiểu.",
+    "level": "Khó"
+  },
+  {
+    "id": "q18",
+    "section": "5.2",
+    "prompt": "Trong 3NF, với X→A không tầm thường mà X không là siêu khóa, điều kiện nào phải đúng?",
+    "type": "single",
+    "options": [
+      "A thuộc ít nhất một khóa ứng viên",
+      "A phải là khóa chính duy nhất",
+      "X phải rỗng"
+    ],
+    "correct": [
+      "A thuộc ít nhất một khóa ứng viên"
+    ],
+    "explanation": "Đây là ngoại lệ theo thuộc tính khóa trong định nghĩa 3NF.",
+    "level": "Khó"
+  },
+  {
+    "id": "q19",
+    "section": "6.1",
+    "prompt": "Tách BCNF luôn bảo toàn tất cả phụ thuộc hàm.",
+    "type": "boolean",
+    "options": [
+      "Sai",
+      "Đúng"
+    ],
+    "correct": [
+      "Sai"
+    ],
+    "explanation": "Có thể cần nối các quan hệ mới để kiểm tra một phụ thuộc gốc.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q20",
+    "section": "6.2",
+    "prompt": "AB và BC có chung B. Điều kiện đủ nào đảm bảo nối không mất mát theo F?",
+    "type": "single",
+    "options": [
+      "B→C",
+      "A→B",
+      "C→B"
+    ],
+    "correct": [
+      "B→C"
+    ],
+    "explanation": "B→C suy ra B→BC; phần giao xác định toàn bộ quan hệ thứ hai.",
+    "level": "Khó"
+  },
+  {
+    "id": "q21",
+    "section": "7.1",
+    "prompt": "SQL Server Management Studio đóng vai trò gì?",
+    "type": "single",
+    "options": [
+      "Ứng dụng khách quản trị và gửi truy vấn",
+      "Tệp nhật ký giao dịch",
+      "Một dạng khóa ứng viên"
+    ],
+    "correct": [
+      "Ứng dụng khách quản trị và gửi truy vấn"
+    ],
+    "explanation": "SSMS kết nối tới instance để làm việc với Database Engine.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q22",
+    "section": "7.2",
+    "prompt": "Tệp có đuôi .ldf thường chứa gì?",
+    "type": "single",
+    "options": [
+      "Nhật ký giao dịch",
+      "Mã các câu hỏi thi",
+      "Bản xuất CSV"
+    ],
+    "correct": [
+      "Nhật ký giao dịch"
+    ],
+    "explanation": "SQL Server ghi log giao dịch phục vụ độ bền và phục hồi.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q23",
+    "section": "8.1",
+    "prompt": "Mixed Mode hỗ trợ những kiểu xác thực nào?",
+    "type": "single",
+    "options": [
+      "Windows & SQL Server",
+      "Chỉ SQL Server",
+      "Chỉ Windows"
+    ],
+    "correct": [
+      "Windows & SQL Server"
+    ],
+    "explanation": "Trong Mixed Mode có thể dùng danh tính Windows hoặc SQL login.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q24",
+    "section": "8.2",
+    "prompt": "Lệnh nào gỡ một trạng thái GRANT hoặc DENY trực tiếp?",
+    "type": "single",
+    "options": [
+      "REVOKE",
+      "DENY",
+      "DROP USER"
+    ],
+    "correct": [
+      "REVOKE"
+    ],
+    "explanation": "REVOKE xóa trạng thái phân quyền trực tiếp trên phạm vi chỉ định.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q25",
+    "section": "8.3",
+    "prompt": "Cách kiểm tra khả năng phục hồi thực tế của một bản sao?",
+    "type": "single",
+    "options": [
+      "Thử phục hồi và kiểm tra database tại môi trường riêng",
+      "Chỉ đổi phần mở rộng sang .bak",
+      "Chỉ nhìn kích thước tệp"
+    ],
+    "correct": [
+      "Thử phục hồi và kiểm tra database tại môi trường riêng"
+    ],
+    "explanation": "Thử restore có thể phát hiện vấn đề trước khi thật sự cần phục hồi.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q26",
+    "section": "9.2",
+    "prompt": "Viết từ khóa T-SQL thay đổi cấu trúc một bảng đang tồn tại.",
+    "type": "fill",
+    "options": [],
+    "correct": [
+      "ALTER TABLE"
+    ],
+    "explanation": "ALTER TABLE cho phép thêm, đổi, xóa cột hoặc ràng buộc.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q27",
+    "section": "9.3",
+    "prompt": "UPDATE NHANVIEN SET LUONG=0 thiếu WHERE tác động đến đâu nếu lệnh thành công?",
+    "type": "single",
+    "options": [
+      "Mọi hàng của NHANVIEN",
+      "Chỉ hàng đầu tiên",
+      "Chỉ hàng có lương NULL"
+    ],
+    "correct": [
+      "Mọi hàng của NHANVIEN"
+    ],
+    "explanation": "Không có điều kiện lọc nên mọi hàng đều thuộc tập cần cập nhật.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q28",
+    "section": "10.1",
+    "prompt": "WHERE LUONG = NULL có lỗi logic nào?",
+    "type": "single",
+    "options": [
+      "So sánh cho UNKNOWN, cần IS NULL",
+      "Thiếu dấu ngoặc quanh LUONG",
+      "NULL luôn bằng 0"
+    ],
+    "correct": [
+      "So sánh cho UNKNOWN, cần IS NULL"
+    ],
+    "explanation": "Theo ngữ nghĩa NULL thông thường của SQL Server, dùng IS NULL để kiểm tra giá trị thiếu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q29",
+    "section": "10.2",
+    "prompt": "Khi truy vấn con của NOT IN chứa NULL, điều gì có thể xảy ra?",
+    "type": "single",
+    "options": [
+      "Hàng không khớp cũng bị loại vì UNKNOWN",
+      "Mọi hàng được chọn",
+      "SQL Server tự bỏ NULL"
+    ],
+    "correct": [
+      "Hàng không khớp cũng bị loại vì UNKNOWN"
+    ],
+    "explanation": "Điều kiện WHERE chỉ giữ các hàng cho giá trị TRUE.",
+    "level": "Khó"
+  },
+  {
+    "id": "q30",
+    "section": "10.3",
+    "prompt": "Điền mệnh đề lọc nhóm sau GROUP BY.",
+    "type": "fill",
+    "options": [],
+    "correct": [
+      "HAVING"
+    ],
+    "explanation": "HAVING lọc nhóm theo kết quả tổng hợp hoặc khóa nhóm.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q31",
+    "section": "10.4",
+    "prompt": "Một view thông thường lưu gì trong định nghĩa?",
+    "type": "single",
+    "options": [
+      "Truy vấn mô tả kết quả",
+      "Bản sao cố định của dữ liệu",
+      "Danh sách kết quả đã sắp xếp vĩnh viễn"
+    ],
+    "correct": [
+      "Truy vấn mô tả kết quả"
+    ],
+    "explanation": "View được định nghĩa bằng một truy vấn trên nguồn dữ liệu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q32",
+    "section": "11.1",
+    "prompt": "Biến @x khai báo trước GO có dùng được ở batch kế tiếp không?",
+    "type": "boolean",
+    "options": [
+      "Sai",
+      "Đúng"
+    ],
+    "correct": [
+      "Sai"
+    ],
+    "explanation": "Phạm vi biến cục bộ kết thúc khi batch kết thúc.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q33",
+    "section": "11.2",
+    "prompt": "Lệnh nào thoát ngay vòng WHILE gần nhất?",
+    "type": "single",
+    "options": [
+      "BREAK",
+      "CONTINUE",
+      "CASE"
+    ],
+    "correct": [
+      "BREAK"
+    ],
+    "explanation": "CONTINUE chuyển đến vòng lặp tiếp theo, còn BREAK thoát vòng.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q34",
+    "section": "11.3",
+    "prompt": "FETCH NEXT thành công có @@FETCH_STATUS bằng bao nhiêu?",
+    "type": "single",
+    "options": [
+      "0",
+      "1",
+      "−1"
+    ],
+    "correct": [
+      "0"
+    ],
+    "explanation": "Mã 0 cho biết lần FETCH gần nhất thành công.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q35",
+    "section": "12.1",
+    "prompt": "Điền từ khóa cần ghi cạnh tham số ở lời gọi để nhận giá trị trả qua biến.",
+    "type": "fill",
+    "options": [],
+    "correct": [
+      "OUTPUT",
+      "OUT"
+    ],
+    "explanation": "Khai báo tham số và lời gọi phải chỉ rõ OUTPUT (hoặc OUT).",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q36",
+    "section": "12.2",
+    "prompt": "Một hàm bảng nội tuyến trả bảng bằng cấu trúc nào?",
+    "type": "single",
+    "options": [
+      "RETURNS TABLE AS RETURN (SELECT ...)",
+      "EXECUTE IMMEDIATE",
+      "PRINT TABLE"
+    ],
+    "correct": [
+      "RETURNS TABLE AS RETURN (SELECT ...)"
+    ],
+    "explanation": "Kết quả xuất phát từ một biểu thức SELECT.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q37",
+    "section": "13.1",
+    "prompt": "Khi UPDATE 5 hàng trong một lệnh, inserted và deleted có thể chứa bao nhiêu hàng mỗi bảng?",
+    "type": "single",
+    "options": [
+      "5",
+      "1",
+      "0"
+    ],
+    "correct": [
+      "5"
+    ],
+    "explanation": "DML trigger nhận tập hàng mới và tập hàng cũ của toàn bộ câu lệnh.",
+    "level": "Khó"
+  },
+  {
+    "id": "q38",
+    "section": "13.2",
+    "prompt": "Đề cương hướng dẫn học viên khai thác Machine Learning theo hướng nào?",
+    "type": "single",
+    "options": [
+      "Nghiên cứu mô hình hoặc thư viện hỗ trợ chức năng đề tài",
+      "Bắt buộc cài một gói Python được nêu trong bài giảng T-SQL",
+      "Chỉ học thuộc một lệnh CREATE"
+    ],
+    "correct": [
+      "Nghiên cứu mô hình hoặc thư viện hỗ trợ chức năng đề tài"
+    ],
+    "explanation": "Đề cương trang 21–22 yêu cầu gắn việc nghiên cứu thư viện với đề tài nhóm.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q39",
+    "section": "2.1",
+    "prompt": "Một quan hệ có 5 thuộc tính và 12 bộ. Bậc của quan hệ bằng bao nhiêu?",
+    "type": "single",
+    "options": [
+      "5",
+      "12",
+      "60"
+    ],
+    "correct": [
+      "5"
+    ],
+    "explanation": "Bậc là số thuộc tính; lực lượng là số bộ.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q40",
+    "section": "2.2",
+    "prompt": "Một khóa ứng viên ghép gồm A và B. Điều gì đúng với A riêng lẻ?",
+    "type": "single",
+    "options": [
+      "A không là siêu khóa",
+      "A luôn là khóa chính",
+      "A phải là khóa ngoại"
+    ],
+    "correct": [
+      "A không là siêu khóa"
+    ],
+    "explanation": "Nếu A đã là siêu khóa thì AB không tối thiểu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q41",
+    "section": "2.3",
+    "prompt": "Khi chuyển liên kết 1–N giữa phòng ban và nhân viên, nên đặt mã phòng ở đâu?",
+    "type": "single",
+    "options": [
+      "Trong bảng nhân viên",
+      "Trong từng cột nhân viên của bảng phòng",
+      "Trong một giá trị chứa danh sách nhân viên"
+    ],
+    "correct": [
+      "Trong bảng nhân viên"
+    ],
+    "explanation": "Mỗi nhân viên tham chiếu một phòng. Nhiều dòng được phép cùng tham chiếu phòng đó.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q42",
+    "section": "1.2.1",
+    "prompt": "Ngày bắt đầu tham gia của một nhân viên trong một dự án thuộc về thành phần nào?",
+    "type": "single",
+    "options": [
+      "Liên kết tham gia",
+      "Chỉ thực thể dự án",
+      "Chỉ thực thể nhân viên"
+    ],
+    "correct": [
+      "Liên kết tham gia"
+    ],
+    "explanation": "Giá trị ngày phụ thuộc vào cả nhân viên lẫn dự án.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q43",
+    "section": "1.2.2",
+    "prompt": "Hai người trùng họ tên nhưng có mã nhân viên khác nhau. Khi lập mô hình nên làm gì?",
+    "type": "single",
+    "options": [
+      "Dùng mã để phân biệt hai thực thể",
+      "Gộp hai người vì tên giống nhau",
+      "Dùng số lần xuất hiện của tên làm khóa"
+    ],
+    "correct": [
+      "Dùng mã để phân biệt hai thực thể"
+    ],
+    "explanation": "Thuộc tính định danh cần phân biệt được các cá thể xuyên suốt quá trình cập nhật.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q44",
+    "section": "3.1",
+    "prompt": "R = {1, 2}, S = {2, 3}. R − S cho kết quả nào?",
+    "type": "single",
+    "options": [
+      "{1}",
+      "{3}",
+      "{1, 3}"
+    ],
+    "correct": [
+      "{1}"
+    ],
+    "explanation": "Hiệu giữ các bộ thuộc quan hệ bên trái và vắng ở bên phải.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q45",
+    "section": "3.1",
+    "prompt": "R và S khả hợp, lần lượt có 6 và 4 bộ, trong đó 2 bộ chung. Phép hợp có bao nhiêu bộ?",
+    "type": "single",
+    "options": [
+      "8",
+      "10",
+      "12"
+    ],
+    "correct": [
+      "8"
+    ],
+    "explanation": "Mỗi bộ chung chỉ xuất hiện một lần: 6 + 4 − 2 = 8.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q46",
+    "section": "3.2",
+    "prompt": "Chiếu cột MaPB từ 9 bộ nhân viên thuộc đúng 4 phòng. Theo đại số quan hệ có bao nhiêu bộ kết quả?",
+    "type": "single",
+    "options": [
+      "4",
+      "9",
+      "36"
+    ],
+    "correct": [
+      "4"
+    ],
+    "explanation": "Phép chiếu theo ngữ nghĩa tập hợp loại bỏ các bộ trùng.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q47",
+    "section": "3.2",
+    "prompt": "R có 3 bộ, S có 4 bộ. R × S có bao nhiêu bộ?",
+    "type": "single",
+    "options": [
+      "12",
+      "7",
+      "1"
+    ],
+    "correct": [
+      "12"
+    ],
+    "explanation": "Mỗi bộ của R ghép lần lượt với cả 4 bộ của S.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q48",
+    "section": "3.3.1",
+    "prompt": "Một dòng trái khớp đúng ba dòng phải. LEFT JOIN xuất bao nhiêu dòng cho dòng trái đó?",
+    "type": "single",
+    "options": [
+      "3",
+      "1",
+      "4"
+    ],
+    "correct": [
+      "3"
+    ],
+    "explanation": "Mỗi cặp thỏa ON tạo một dòng. Dòng bù NULL chỉ xuất hiện khi không có cặp nào.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q49",
+    "section": "3.3.1",
+    "prompt": "Với ON L.k = R.k, hai dòng đều có k là NULL có ghép với nhau không?",
+    "type": "single",
+    "options": [
+      "Không, điều kiện nhận UNKNOWN",
+      "Có, vì NULL bằng NULL",
+      "Chỉ ghép được khi dùng FULL JOIN"
+    ],
+    "correct": [
+      "Không, điều kiện nhận UNKNOWN"
+    ],
+    "explanation": "FULL JOIN giữ dòng thiếu đối tác nhưng không biến UNKNOWN thành TRUE.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q50",
+    "section": "3.3.2",
+    "prompt": "Một phòng rỗng tạo một dòng bù sau LEFT JOIN. COUNT(n.MaNV) bằng bao nhiêu nếu MaNV là khóa chính phía nhân viên?",
+    "type": "single",
+    "options": [
+      "0",
+      "1",
+      "NULL"
+    ],
+    "correct": [
+      "0"
+    ],
+    "explanation": "COUNT(cột) bỏ qua NULL của phía được bù. COUNT(*) vẫn đếm dòng này.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q51",
+    "section": "4.1",
+    "prompt": "Tên phòng lặp trên mọi dòng nhân viên. Chỉ đổi tên ở một dòng gây ra hiện tượng nào?",
+    "type": "single",
+    "options": [
+      "Dị thường cập nhật",
+      "Mất khóa ứng viên trong mọi trường hợp",
+      "Vi phạm 1NF trong mọi trường hợp"
+    ],
+    "correct": [
+      "Dị thường cập nhật"
+    ],
+    "explanation": "Cùng một phòng có thể xuất hiện với hai tên khác nhau sau cập nhật thiếu.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q52",
+    "section": "4.2",
+    "prompt": "Cặp bộ nào bác bỏ A → B trong một thể hiện quan hệ?",
+    "type": "single",
+    "options": [
+      "Trùng A, khác B",
+      "Khác A, trùng B",
+      "Trùng A, trùng B"
+    ],
+    "correct": [
+      "Trùng A, khác B"
+    ],
+    "explanation": "Phụ thuộc hàm yêu cầu hai bộ cùng giá trị định thức phải đồng nhất ở vế phải.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q53",
+    "section": "4.3",
+    "prompt": "Nếu A → B và B → C, suy ra A → C bằng quy tắc nào?",
+    "type": "single",
+    "options": [
+      "Bắc cầu",
+      "Phản xạ",
+      "Tăng trưởng"
+    ],
+    "correct": [
+      "Bắc cầu"
+    ],
+    "explanation": "Áp dụng lần lượt hai phụ thuộc để xác định C từ A.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q54",
+    "section": "4.4",
+    "prompt": "Cho R(A,B,C,D), F = {A → B, B → C}. A⁺ bằng gì?",
+    "type": "single",
+    "options": [
+      "{A,B,C}",
+      "{A,B,C,D}",
+      "{B,C}"
+    ],
+    "correct": [
+      "{A,B,C}"
+    ],
+    "explanation": "Bắt đầu từ A, thêm B rồi C. Không có quy tắc sinh D.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q55",
+    "section": "5.1",
+    "prompt": "Với R(A,B,C,D), F = {A → B, B → C}, khóa ứng viên nào đúng?",
+    "type": "single",
+    "options": [
+      "AD",
+      "A",
+      "BC"
+    ],
+    "correct": [
+      "AD"
+    ],
+    "explanation": "AD sinh cả R. Bỏ A hoặc D đều làm mất khả năng xác định toàn bộ thuộc tính.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q56",
+    "section": "5.2",
+    "prompt": "Giả sử AB là khóa ứng viên duy nhất, C ngoài khóa và A → C. Nếu R ở 1NF thì vi phạm chuẩn nào đầu tiên?",
+    "type": "single",
+    "options": [
+      "2NF",
+      "1NF",
+      "Chỉ vi phạm BCNF"
+    ],
+    "correct": [
+      "2NF"
+    ],
+    "explanation": "C phụ thuộc vào tập con thực sự A của khóa ghép AB nên phụ thuộc không đầy đủ.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q57",
+    "section": "6.2",
+    "prompt": "Tách R(A,B,C) thành AB và AC. Điều kiện nào đủ để nối không mất mát?",
+    "type": "single",
+    "options": [
+      "A → B",
+      "B → C",
+      "C → B"
+    ],
+    "correct": [
+      "A → B"
+    ],
+    "explanation": "Giao là A. Nếu A xác định AB thì thỏa điều kiện tách đôi không mất mát.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q58",
+    "section": "6.2",
+    "prompt": "Khi nối lại hai hình chiếu của cùng quan hệ, dấu hiệu nào chứng minh phép tách mất thông tin trên dữ liệu đang xét?",
+    "type": "single",
+    "options": [
+      "Xuất hiện bộ giả ngoài quan hệ ban đầu",
+      "Thứ tự dòng hiển thị thay đổi",
+      "Hai cột được đặt cạnh nhau"
+    ],
+    "correct": [
+      "Xuất hiện bộ giả ngoài quan hệ ban đầu"
+    ],
+    "explanation": "Bộ giả làm kết quả kết nối khác trạng thái quan hệ trước khi chiếu.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q59",
+    "section": "7.2",
+    "prompt": "Tệp nhật ký giao dịch SQL Server thường có phần mở rộng nào?",
+    "type": "single",
+    "options": [
+      ".ldf",
+      ".mdf",
+      ".ndf"
+    ],
+    "correct": [
+      ".ldf"
+    ],
+    "explanation": "Nhật ký ghi thông tin giao dịch để hỗ trợ khôi phục. MDF và NDF thường là tệp dữ liệu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q60",
+    "section": "7.3",
+    "prompt": "Tạo database bằng SSMS xong, cần làm gì trước khi chạy script tạo bảng để tránh tạo nhầm nơi?",
+    "type": "single",
+    "options": [
+      "Kiểm tra database hiện hành của cửa sổ truy vấn",
+      "Luôn khởi động lại SQL Server",
+      "Đổi mọi tên bảng thành chữ hoa"
+    ],
+    "correct": [
+      "Kiểm tra database hiện hành của cửa sổ truy vấn"
+    ],
+    "explanation": "Đối tượng được tạo trong ngữ cảnh database mà batch đang sử dụng.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q61",
+    "section": "8.1",
+    "prompt": "Với Windows Authentication, danh tính đăng nhập được xác thực dựa trên gì?",
+    "type": "single",
+    "options": [
+      "Tài khoản Windows",
+      "Tên bảng trong database",
+      "Mật khẩu lưu trong câu SELECT"
+    ],
+    "correct": [
+      "Tài khoản Windows"
+    ],
+    "explanation": "SQL Server sử dụng danh tính Windows đã xác thực và kiểm tra quyền tương ứng.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q62",
+    "section": "8.2",
+    "prompt": "Một login kết nối được instance nhưng chưa đọc được bảng. Cần kiểm tra gì?",
+    "type": "single",
+    "options": [
+      "Ánh xạ database user và quyền SELECT",
+      "Số cột của bảng",
+      "Phiên bản trình soạn thảo"
+    ],
+    "correct": [
+      "Ánh xạ database user và quyền SELECT"
+    ],
+    "explanation": "Quyền kết nối cấp máy chủ và quyền truy cập đối tượng trong database nằm ở hai phạm vi.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q63",
+    "section": "8.3",
+    "prompt": "Muốn giảm rủi ro trước khi cần khôi phục thật, thao tác nào kiểm tra được bản sao lưu sử dụng được?",
+    "type": "single",
+    "options": [
+      "Khôi phục thử sang database thử nghiệm và kiểm tra dữ liệu",
+      "Chỉ xem kích thước tệp",
+      "Chỉ đổi đuôi tệp thành .bak"
+    ],
+    "correct": [
+      "Khôi phục thử sang database thử nghiệm và kiểm tra dữ liệu"
+    ],
+    "explanation": "Khôi phục thử kiểm tra trực tiếp khả năng phục hồi từ bộ sao lưu đã tạo.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q64",
+    "section": "9.2",
+    "prompt": "Ràng buộc nào phù hợp để yêu cầu Luong không âm khi đã có NOT NULL?",
+    "type": "single",
+    "options": [
+      "CHECK (Luong >= 0)",
+      "UNIQUE (Luong)",
+      "DEFAULT 0"
+    ],
+    "correct": [
+      "CHECK (Luong >= 0)"
+    ],
+    "explanation": "CHECK kiểm tra điều kiện trên dữ liệu ghi vào. DEFAULT chỉ cung cấp giá trị khi thiếu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q65",
+    "section": "9.3",
+    "prompt": "INSERT một dòng có MaPB không tồn tại trong bảng cha, với khóa ngoại đang bật. Điều gì xảy ra?",
+    "type": "single",
+    "options": [
+      "Câu lệnh bị từ chối",
+      "SQL Server tự thêm phòng mới",
+      "MaPB tự chuyển thành NULL"
+    ],
+    "correct": [
+      "Câu lệnh bị từ chối"
+    ],
+    "explanation": "Giá trị khóa ngoại khác NULL cần có giá trị tương ứng ở bảng được tham chiếu.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q66",
+    "section": "10.1",
+    "prompt": "SELECT DISTINCT MaPB, Gioitinh loại trùng theo gì?",
+    "type": "single",
+    "options": [
+      "Cả cặp MaPB và Gioitinh",
+      "Chỉ MaPB",
+      "Chỉ Gioitinh"
+    ],
+    "correct": [
+      "Cả cặp MaPB và Gioitinh"
+    ],
+    "explanation": "DISTINCT áp dụng lên toàn bộ các biểu thức được chọn trong mỗi dòng kết quả.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q67",
+    "section": "10.1",
+    "prompt": "Muốn lấy một nhân viên lương cao nhất và phá đồng hạng bằng mã nhỏ nhất, cách nào đúng?",
+    "type": "single",
+    "options": [
+      "TOP (1) với ORDER BY Luong DESC, MaNV ASC",
+      "TOP (1) với ORDER BY Luong ASC",
+      "Chỉ TOP (1)"
+    ],
+    "correct": [
+      "TOP (1) với ORDER BY Luong DESC, MaNV ASC"
+    ],
+    "explanation": "Sắp lương giảm dần rồi dùng mã duy nhất để chọn ổn định giữa những người đồng hạng.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q68",
+    "section": "10.2",
+    "prompt": "Để tìm phòng chưa có nhân viên, truy vấn con trong NOT EXISTS cần điều kiện nào?",
+    "type": "single",
+    "options": [
+      "n.MaPB = p.MaPB",
+      "n.MaNV = n.MaNV",
+      "p.MaPB = p.MaPB"
+    ],
+    "correct": [
+      "n.MaPB = p.MaPB"
+    ],
+    "explanation": "Truy vấn con phải tương quan với phòng đang xét, nếu không nó chỉ kiểm tra việc bảng nhân viên có dòng hay không.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q69",
+    "section": "10.3",
+    "prompt": "Nhóm có lương 8, 12 và NULL. AVG(Luong) cho giá trị bao nhiêu?",
+    "type": "single",
+    "options": [
+      "10",
+      "20",
+      "Khoảng 6,67"
+    ],
+    "correct": [
+      "10"
+    ],
+    "explanation": "AVG bỏ qua NULL ở cả tử và mẫu, lấy (8 + 12) / 2.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q70",
+    "section": "10.3",
+    "prompt": "Điều kiện COUNT(*) >= 2 để giữ các phòng có ít nhất hai nhân viên nên đặt ở đâu?",
+    "type": "single",
+    "options": [
+      "HAVING sau GROUP BY",
+      "WHERE trước GROUP BY",
+      "ON thay cho khóa nối"
+    ],
+    "correct": [
+      "HAVING sau GROUP BY"
+    ],
+    "explanation": "Điều kiện dựa trên số dòng của từng nhóm, chỉ đánh giá được sau khi tạo nhóm.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q71",
+    "section": "10.4",
+    "prompt": "Một view thường định nghĩa SELECT trên bảng nguồn. Khi truy vấn lại sau khi dữ liệu nguồn đã commit thay đổi, kết quả có thể thế nào?",
+    "type": "single",
+    "options": [
+      "Thay đổi theo dữ liệu hiện hành được đọc",
+      "Luôn cố định như lúc tạo view",
+      "Phải DROP VIEW mới thấy dữ liệu mới"
+    ],
+    "correct": [
+      "Thay đổi theo dữ liệu hiện hành được đọc"
+    ],
+    "explanation": "View thường lưu định nghĩa truy vấn, không lưu bản chụp dữ liệu tại thời điểm tạo.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q72",
+    "section": "11.2",
+    "prompt": "Biến @i bắt đầu bằng 0. WHILE @i < 3 SET @i = @i + 1 kết thúc với @i bằng mấy?",
+    "type": "single",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correct": [
+      "3"
+    ],
+    "explanation": "Thân vòng lặp chạy với @i ban đầu là 0, 1 và 2. Sau lần tăng thứ ba điều kiện sai.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q73",
+    "section": "11.3",
+    "prompt": "Con trỏ đã OPEN. Trước khi đọc biến nhận dữ liệu của dòng đầu cần làm gì?",
+    "type": "single",
+    "options": [
+      "FETCH NEXT … INTO và kiểm tra @@FETCH_STATUS",
+      "Chỉ cần CLOSE",
+      "Chỉ cần DEALLOCATE"
+    ],
+    "correct": [
+      "FETCH NEXT … INTO và kiểm tra @@FETCH_STATUS"
+    ],
+    "explanation": "OPEN tạo tập kết quả; FETCH đưa dữ liệu dòng vào biến. Kiểm tra trạng thái giúp tránh xử lý lần lấy thất bại.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q74",
+    "section": "12.1",
+    "prompt": "Thủ tục gán @Tong = 9 cho tham số OUTPUT. Muốn nhận 9 ở biến @x của bên gọi, cách truyền nào đúng?",
+    "type": "single",
+    "options": [
+      "EXEC dbo.P @Tong = @x OUTPUT",
+      "EXEC dbo.P @Tong = 9",
+      "EXEC dbo.P @Tong = NULL"
+    ],
+    "correct": [
+      "EXEC dbo.P @Tong = @x OUTPUT"
+    ],
+    "explanation": "Dùng biến có thể ghi và chỉ rõ OUTPUT ở lời gọi để lấy giá trị trả qua tham số.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q75",
+    "section": "12.2",
+    "prompt": "Muốn dùng một hàm do người dùng định nghĩa ở vị trí FROM như một quan hệ, hàm cần trả về gì?",
+    "type": "single",
+    "options": [
+      "Một bảng",
+      "Một số nguyên đơn",
+      "Mã trạng thái của thủ tục"
+    ],
+    "correct": [
+      "Một bảng"
+    ],
+    "explanation": "Hàm trả bảng cung cấp tập dòng và cột có thể tham gia SELECT hoặc JOIN.",
+    "level": "Cơ bản"
+  },
+  {
+    "id": "q76",
+    "section": "13.1",
+    "prompt": "Trigger AFTER DELETE cần đọc MaNV của các dòng vừa bị xóa từ đâu?",
+    "type": "single",
+    "options": [
+      "deleted",
+      "inserted",
+      "Bảng gốc sau khi xóa"
+    ],
+    "correct": [
+      "deleted"
+    ],
+    "explanation": "deleted chứa phiên bản trước thao tác của toàn bộ những dòng bị xóa.",
+    "level": "Nâng cao"
+  },
+  {
+    "id": "q77",
+    "section": "13.1",
+    "prompt": "Trong trigger AFTER UPDATE, cần tính chênh lệch tổng lương của các dòng cập nhật. Ý tưởng nào đúng khi Luong NOT NULL?",
+    "type": "single",
+    "options": [
+      "Lấy tổng Luong trong inserted trừ tổng trong deleted",
+      "Chỉ lấy một dòng bất kỳ trong inserted",
+      "Trừ số dòng của hai bảng"
+    ],
+    "correct": [
+      "Lấy tổng Luong trong inserted trừ tổng trong deleted"
+    ],
+    "explanation": "inserted chứa giá trị mới, deleted chứa giá trị cũ. Tổng hợp trên cả hai tập xử lý được cập nhật nhiều dòng.",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "3.3.1",
+    "type": "multiple",
+    "prompt": "Trong lab tự nối L.MaNGS = R.MaNV bằng LEFT JOIN, chọn mọi phát biểu đúng.",
+    "options": [
+      "L và R có thể là hai bí danh của cùng bảng NhanVien",
+      "Người chưa có giám sát vẫn xuất hiện ở phía L",
+      "NULL ở MaNGS khớp với mọi nhân viên bên R",
+      "Mỗi người bên L bắt buộc khớp ít nhất một người bên R"
+    ],
+    "correct": [
+      "L và R có thể là hai bí danh của cùng bảng NhanVien",
+      "Người chưa có giám sát vẫn xuất hiện ở phía L"
+    ],
+    "explanation": "Hai bí danh đảm nhiệm hai vai trò. Với LEFT JOIN, dòng nhân viên không có người giám sát được bù NULL ở phía R.",
+    "doc": "ra",
+    "page": 78,
+    "lab": "giam-sat",
+    "id": "q78",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "10.1",
+    "type": "single",
+    "prompt": "Bản thực hành có 9 dòng NhanVien và 4 dòng PhongBan. Nếu bỏ điều kiện nối và dùng CROSS JOIN, kết quả có bao nhiêu dòng?",
+    "options": [
+      "36",
+      "13",
+      "9",
+      "4"
+    ],
+    "correct": [
+      "36"
+    ],
+    "explanation": "Mỗi nhân viên ghép với từng phòng nên có 9 × 4 = 36 cặp.",
+    "doc": "ra",
+    "page": 42,
+    "lab": "tich",
+    "id": "q79",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "2.2",
+    "type": "single",
+    "prompt": "Trong lab, muốn tìm tên trưởng phòng PB01. Sau khi lấy dòng PhongBan của PB01, phải dùng giá trị nào để tra NhanVien.MaNV?",
+    "options": [
+      "PhongBan.MaTP",
+      "PhongBan.MaPB",
+      "PhongBan.TenPB",
+      "PhongBan.NgayNC"
+    ],
+    "correct": [
+      "PhongBan.MaTP"
+    ],
+    "explanation": "MaTP lưu mã của người giữ chức trưởng phòng. MaPB xác định phòng mà người đó quản lý.",
+    "doc": "sql",
+    "page": 84,
+    "lab": "truong-phong",
+    "id": "q80",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "10.1",
+    "type": "fill",
+    "prompt": "Điền từ khóa còn thiếu để giữ mọi dòng phía phải: FROM NhanVien AS L ___ JOIN PhongBan AS R ON L.MaPB = R.MaPB.",
+    "options": [],
+    "correct": [
+      "RIGHT",
+      "RIGHT OUTER"
+    ],
+    "explanation": "RIGHT JOIN và RIGHT OUTER JOIN cùng giữ các dòng phía phải thiếu đối tác.",
+    "doc": "ra",
+    "page": 78,
+    "lab": "giu-phong",
+    "id": "q81",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "3.3.1",
+    "type": "boolean",
+    "prompt": "FULL OUTER JOIN luôn trả về đúng số dòng bên trái cộng số dòng bên phải.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "correct": [
+      "Sai"
+    ],
+    "explanation": "Mỗi cặp khớp tạo một dòng; dòng không khớp được thêm riêng. Kết quả phụ thuộc số cặp thỏa điều kiện.",
+    "doc": "ra",
+    "page": 78,
+    "lab": "doi-chieu",
+    "id": "q82",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "10.1",
+    "type": "multiple",
+    "prompt": "Chọn các điều kiện ON biểu diễn đúng quan hệ nhân viên làm việc tại phòng trong lab, với n là NhanVien và p là PhongBan.",
+    "options": [
+      "n.MaPB = p.MaPB",
+      "p.MaPB = n.MaPB",
+      "n.MaNV = p.MaTP",
+      "n.Diachi = p.DiaDiem"
+    ],
+    "correct": [
+      "n.MaPB = p.MaPB",
+      "p.MaPB = n.MaPB"
+    ],
+    "explanation": "Hai chiều viết phép bằng cho cùng điều kiện. Ghép qua MaTP mô tả trưởng phòng và ghép địa chỉ chỉ so trùng địa danh.",
+    "doc": "sql",
+    "page": 79,
+    "lab": "thanh-vien",
+    "id": "q83",
+    "level": "Nâng cao"
+  },
+  {
+    "section": "3.3.1",
+    "type": "single",
+    "prompt": "Sau FULL OUTER JOIN trong lab đối chiếu, một dòng có L_MaNV = NULL và R_MaPB = PB04. Dòng đó cho biết điều gì?",
+    "options": [
+      "PB04 có trong đầu vào phải nhưng không có đối tác ở đầu vào trái",
+      "Giá trị khóa chính PB04 bị xóa sau phép nối",
+      "Có một nhân viên có mã NULL thuộc PB04"
+    ],
+    "correct": [
+      "PB04 có trong đầu vào phải nhưng không có đối tác ở đầu vào trái"
+    ],
+    "explanation": "Các cột phía L được bù NULL trong kết quả. Hai bảng nguồn vẫn giữ nguyên.",
+    "doc": "ra",
+    "page": 79,
+    "lab": "doi-chieu",
+    "id": "q84",
+    "level": "Nâng cao"
+  }
+]

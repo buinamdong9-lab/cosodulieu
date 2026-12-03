@@ -1,0 +1,192 @@
+[
+  {
+    "id": "oral1",
+    "section": "1.2.1",
+    "doc": "er",
+    "page": 76,
+    "prompt": "Trình bày khái niệm mô hình liên kết thực thể, phân biệt các thành phần có trong mô hình liên kết thực thể.",
+    "explanation": "Nêu mục đích mô hình khái niệm, phân biệt thực thể, thuộc tính và liên kết, minh họa trên sơ đồ trang 22.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral2",
+    "section": "1.2.2",
+    "doc": "er",
+    "page": 76,
+    "prompt": "Nêu cách xây dựng mô hình liên kết thực thể",
+    "explanation": "Đọc yêu cầu; xác định thực thể và khóa; xác định liên kết, bản số và thuộc tính; kiểm tra lại quy tắc nghiệp vụ.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral3",
+    "section": "2.1",
+    "doc": "er",
+    "page": 76,
+    "prompt": "Trình bày khái niệm mô hình quan hệ. Phân biệt lược đồ quan hệ và quan hệ? Các thành phần có trong mô hình quan hệ.",
+    "explanation": "Nêu lược đồ gồm tên và thuộc tính với miền giá trị; quan hệ tại một thời điểm là tập bộ; đưa ví dụ khóa và ràng buộc.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral4",
+    "section": "2.3",
+    "doc": "er",
+    "page": 76,
+    "prompt": "Các quy tắc chuyển đổi từ mô hình liên kết thực thể sang mô hình quan hệ?",
+    "explanation": "Nêu cách chuyển thực thể, liên kết 1–1, 1–N và M–N; chỉ vị trí khóa ngoại và cách lưu thuộc tính liên kết.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral5",
+    "section": "4.3",
+    "doc": "norm",
+    "page": 95,
+    "prompt": "Trình khái niệm về phụ thuộc hàm, Hệ suy diễn Amstrong?",
+    "explanation": "Phát biểu điều kiện hai bộ bằng nhau trên X; nêu phản xạ, tăng trưởng, bắc cầu; minh họa một suy diễn.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral6",
+    "section": "5.1",
+    "doc": "norm",
+    "page": 95,
+    "prompt": "Bao đóng và khóa?",
+    "explanation": "Tính X⁺ bằng lặp tới điểm cố định; X là siêu khóa nếu X⁺ bao phủ R; kiểm tra tính tối thiểu để kết luận khóa ứng viên.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral7",
+    "section": "5.2",
+    "doc": "norm",
+    "page": 95,
+    "prompt": "Phân biệt các dạng chuẩn?",
+    "explanation": "Tách rõ tính nguyên tử, phụ thuộc bộ phận, điều kiện 3NF và điều kiện BCNF; nêu ví dụ vi phạm.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral8",
+    "section": "6.2",
+    "doc": "norm",
+    "page": 95,
+    "prompt": "Các cách kiểm tra tách kết nối có làm mất thông tin?",
+    "explanation": "Với phép tách đôi kiểm tra giao suy ra một thành phần. Với nhiều lược đồ, lập bảng chase, đồng nhất ký hiệu theo F; có một hàng toàn ký hiệu phân biệt chuẩn thì tách không mất mát.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral9",
+    "section": "6.1",
+    "doc": "norm",
+    "page": 95,
+    "prompt": "Trình bày các phương pháp chuẩn hóa dữ liệu?",
+    "explanation": "Xác định F và khóa, kiểm tra vi phạm, phân rã theo phụ thuộc thích hợp, kiểm tra các thành phần cùng tính nối không mất mát và bảo toàn phụ thuộc. Có thể tổng hợp 3NF từ phủ tối thiểu hoặc phân rã BCNF.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral10",
+    "section": "7.1",
+    "doc": "admin",
+    "page": 97,
+    "prompt": "Các tiện ích trong SQL Server?",
+    "explanation": "Nêu công cụ quản trị và thực thi truy vấn, công cụ nhập xuất và sao lưu phục hồi. Đối chiếu tên công cụ theo phiên bản trong slide 25–29.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral11",
+    "section": "7.3",
+    "doc": "admin",
+    "page": 97,
+    "prompt": "Các cách tạo cơ sở dữ liệu trong SQL Server?",
+    "explanation": "Mô tả tạo bằng hộp thoại New Database và bằng lệnh CREATE DATABASE; nêu điều kiện quyền tạo database.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral12",
+    "section": "8.3",
+    "doc": "admin",
+    "page": 97,
+    "prompt": "Các cách sao lưu dự liệu",
+    "explanation": "Nêu full, differential và transaction log backup cùng vai trò từng loại. Phân biệt chuyển tệp bằng detach/attach, xuất script và bản backup có thể RESTORE.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral13",
+    "section": "8.1",
+    "doc": "admin",
+    "page": 97,
+    "prompt": "Các loại xác thực trong SQL Server?",
+    "explanation": "Nêu Windows Authentication và SQL Server Authentication, giải thích Mixed Mode cho phép cả hai và phân biệt đăng nhập với phân quyền.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral14",
+    "section": "11.2",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Cấu trúc lệnh trong T_SQL?",
+    "explanation": "Minh họa khai báo và gán biến, điều khiển bằng IF…ELSE, WHILE, khối BEGIN…END; nêu phạm vi của batch.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral15",
+    "section": "11.1",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Khi nào sử dụng từ khóa Go?",
+    "explanation": "Dùng GO trên một dòng trong SSMS để tách các batch, chẳng hạn sau CREATE PROCEDURE; giải thích GO do công cụ khách xử lý.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral16",
+    "section": "11.3",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Khi nào sử dụng con trỏ? Khai báo, định nghĩa, sử dụng con trỏ?",
+    "explanation": "Mô tả trường hợp cần xử lý lần lượt; trình bày DECLARE, OPEN, FETCH, kiểm tra trạng thái, CLOSE và DEALLOCATE, so sánh với cách theo tập hợp.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral17",
+    "section": "12.1",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Khi nào sử dụng thủ tục Store Procedure? Khai báo, định nghĩa, lời gọi?",
+    "explanation": "Nêu nhu cầu đóng gói thao tác có tham số, minh họa CREATE PROCEDURE và EXEC, giải thích cách dùng OUTPUT.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral18",
+    "section": "12.2",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Khi nào sử dụng thủ tục hàm Function? Khai báo, định nghĩa, lời gọi?",
+    "explanation": "Nêu hàm vô hướng và hai dạng hàm bảng. Trình bày CREATE FUNCTION, kiểu trả về, RETURN và vị trí gọi trong SELECT hoặc FROM.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  },
+  {
+    "id": "oral19",
+    "section": "13.1",
+    "doc": "tsql",
+    "page": 134,
+    "prompt": "Khi nào sử dụng thủ tục Trigger? Khai báo, định nghĩa, kích hoạt trigger?",
+    "explanation": "Nêu sự kiện kích hoạt tự động, phân biệt AFTER và INSTEAD OF, giải thích inserted/deleted theo tập và lấy ví dụ cập nhật nhiều hàng.",
+    "type": "essay",
+    "level": "Vấn đáp"
+  }
+]

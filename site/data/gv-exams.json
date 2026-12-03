@@ -1,0 +1,1052 @@
+[
+  {
+    "id": 1,
+    "title": "Đề 01",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã, họ tên và lương giáo viên của DV1 theo lương giảm dần, trùng lương thì theo mã tăng dần.",
+        "sql": "SELECT MaGV, Hoten, Luong\nFROM Giaovien\nWHERE MaDV='DV1'\nORDER BY Luong DESC, MaGV;",
+        "result": "MaGV|Hoten|Luong\nGV1|Nguyễn An|20000000.00\nGV2|Lê Bình|14000000.00\nGV3|Trần Chi|14000000.00"
+      },
+      {
+        "prompt": "Liệt kê mã giáo viên, tên giáo viên và tên đề tài mà giáo viên tham gia ngoài đơn vị mình. Chỉ xét khi cả hai mã đơn vị đã biết.",
+        "sql": "SELECT g.MaGV,g.Hoten,d.TenDT\nFROM Giaovien g\nJOIN ThamGia t ON t.MaGV=g.MaGV\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE g.MaDV<>d.MaDV;",
+        "result": "MaGV|Hoten|TenDT\nGV1|Nguyễn An|Mô hình số\nGV4|Đỗ Dũng|Tối ưu truy vấn"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.TraDSGV (@MaDV varchar(8)). Liệt kê mã, tên và lương các giáo viên của đơn vị đầu vào.",
+        "sql": "CREATE PROCEDURE dbo.TraDSGV @MaDV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT MaGV,Hoten,Luong\n    FROM Giaovien\n    WHERE MaDV=@MaDV;\nEND;",
+        "example": "EXEC dbo.TraDSGV 'DV1';",
+        "result": "MaGV|Hoten|Luong\nGV1|Nguyễn An|20000000.00\nGV2|Lê Bình|14000000.00\nGV3|Trần Chi|14000000.00"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoThanNhan(@GV varchar(8)) trả int. Trả số thân nhân của giáo viên, không có trả 0.",
+        "sql": "CREATE FUNCTION dbo.SoThanNhan(@GV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM ThanNhan\n            WHERE MaGV=@GV);\nEND;",
+        "example": "SELECT dbo.SoThanNhan('GV1') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho INSERT, UPDATE. Không cho ghi điểm ngoài khoảng 0–10; NULL biểu thị chưa chấm. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De1 ON dbo.ThamGia\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE Diem<0 OR Diem>10\n    )\n        THROW 52001, N'Dữ liệu vi phạm quy tắc đề 1.', 1;\nEND;",
+        "example": "UPDATE ThamGia SET Diem=CASE WHEN MaGV='GV1' THEN 11 ELSE 8 END WHERE MaDT='DT1';",
+        "error": 52001,
+        "result": "MaLoiMau\n52001"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Đề 02",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã và tên đề tài bắt đầu trong năm 2024.",
+        "sql": "SELECT MaDT, TenDT\nFROM DeTai\nWHERE NgayBD >= '20240101' AND NgayBD < '20250101';",
+        "result": "MaDT|TenDT\nDT2|Tối ưu truy vấn\nDT6|Hình học"
+      },
+      {
+        "prompt": "Xóa các phân công chưa có điểm của đề tài do DV1 quản lý; giữ lại các phân công đã chấm.",
+        "sql": "DELETE t\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE d.MaDV='DV1' AND t.Diem IS NULL;",
+        "result": "SoDongThayDoi\n3"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.NhapDiem (@GV varchar(8), @DT varchar(8), @Diem decimal(4,1)). Nhập điểm cho một phân công đã tồn tại. Báo lỗi nếu điểm NULL, ngoài 0–10 hoặc không tìm thấy phân công.",
+        "sql": "CREATE PROCEDURE dbo.NhapDiem @GV varchar(8), @DT varchar(8), @Diem decimal(4,1)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @Diem IS NULL OR @Diem NOT BETWEEN 0 AND 10 THROW 51001,N'Điểm không hợp lệ',1;\n    UPDATE ThamGia SET Diem=@Diem\n    WHERE MaGV=@GV AND MaDT=@DT;\n    IF @@ROWCOUNT=0 THROW 51002,N'Không thấy phân công',1;\nEND;",
+        "example": "EXEC dbo.NhapDiem 'GV1','DT2',8;\nSELECT Diem FROM ThamGia WHERE MaGV='GV1' AND MaDT='DT2';",
+        "result": "Diem\n8.0"
+      },
+      {
+        "prompt": "Viết hàm dbo.DeTaiDonVi(@DV varchar(8)) trả TABLE. Trả bảng mã và tên các đề tài do đơn vị quản lý.",
+        "sql": "CREATE FUNCTION dbo.DeTaiDonVi(@DV varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaDT,TenDT\n    FROM DeTai\n    WHERE MaDV=@DV\n);",
+        "example": "SELECT * FROM dbo.DeTaiDonVi('DV1');",
+        "result": "MaDT|TenDT\nDT1|Kho dữ liệu\nDT2|Tối ưu truy vấn\nDT5|Dữ liệu mở"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho INSERT, UPDATE. Khi cả hai ngày có giá trị, ngày kết thúc không được trước ngày bắt đầu. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De2 ON dbo.DeTai\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE NgayKT<NgayBD\n    )\n        THROW 52002, N'Dữ liệu vi phạm quy tắc đề 2.', 1;\nEND;",
+        "example": "UPDATE DeTai SET NgayKT='20220101' WHERE MaDT IN ('DT1','DT2');",
+        "error": 52002,
+        "result": "MaLoiMau\n52002"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Đề 03",
+    "questions": [
+      {
+        "prompt": "Đổi địa điểm của DV4 thành Đà Nẵng.",
+        "sql": "UPDATE DonVi SET DiaDiem=N'Đà Nẵng'\nWHERE MaDV='DV4';",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Cập nhật TongSoGV cho mọi đơn vị theo số giáo viên thực tế, kể cả đơn vị chưa có người.",
+        "sql": "UPDATE v SET TongSoGV=(SELECT COUNT(*)\nFROM Giaovien g\nWHERE g.MaDV=v.MaDV)\nFROM DonVi v;",
+        "result": "SoDongThayDoi\n4"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DemGV (@DV varchar(8), @So int OUTPUT). Đếm giáo viên của đơn vị qua tham số OUTPUT, đơn vị không có người trả 0.",
+        "sql": "CREATE PROCEDURE dbo.DemGV @DV varchar(8), @So int OUTPUT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT @So=COUNT(*)\n    FROM Giaovien\n    WHERE MaDV=@DV;\nEND;",
+        "example": "DECLARE @n int;\nEXEC dbo.DemGV 'DV1', @n OUTPUT;\nSELECT @n AS SoGV;",
+        "result": "SoGV\n3"
+      },
+      {
+        "prompt": "Viết hàm dbo.DiemTBDeTai(@DT varchar(8)) trả decimal(6,2). Trả điểm trung bình đã chấm của đề tài, chưa có điểm trả NULL.",
+        "sql": "CREATE FUNCTION dbo.DiemTBDeTai(@DT varchar(8))\nRETURNS decimal(6,2)\nAS\nBEGIN\n    RETURN (SELECT AVG(Diem)\n            FROM ThamGia\n            WHERE MaDT=@DT);\nEND;",
+        "example": "SELECT dbo.DiemTBDeTai('DT1') AS KetQua;",
+        "result": "KetQua\n8.00"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho INSERT, UPDATE, DELETE. Tính lại DonVi.TongSoGV cho mọi đơn vị bị ảnh hưởng khi thêm, xóa hoặc chuyển giáo viên giữa các đơn vị. Bài xét một phiên thao tác. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De3 ON dbo.Giaovien\nAFTER INSERT, UPDATE, DELETE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    UPDATE v SET TongSoGV=(SELECT COUNT(*)\n    FROM dbo.Giaovien g\n    WHERE g.MaDV=v.MaDV)\n    FROM dbo.DonVi v\n    WHERE v.MaDV IN (SELECT MaDV\n    FROM inserted UNION SELECT MaDV\n    FROM deleted);\nEND;",
+        "example": "UPDATE Giaovien SET MaDV='DV2' WHERE MaGV IN ('GV2','GV3'); IF (SELECT TongSoGV FROM DonVi WHERE MaDV='DV1')<>1 OR (SELECT TongSoGV FROM DonVi WHERE MaDV='DV2')<>4 THROW 52999,N'Sai bộ đếm',1;",
+        "error": null,
+        "result": "Đã hoàn tất cập nhật bộ đếm cho DV1 và DV2."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Đề 04",
+    "questions": [
+      {
+        "prompt": "Xóa phân công của GV4 trong DT2 nếu chưa có điểm.",
+        "sql": "DELETE\nFROM ThamGia\nWHERE MaGV='GV4' AND MaDT='DT2' AND Diem IS NULL;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Tìm mọi giáo viên tham gia tất cả đề tài DV1 quản lý. Nếu DV1 không quản lý đề tài nào thì trả rỗng.",
+        "sql": "SELECT g.MaGV,g.Hoten\nFROM Giaovien g\nWHERE EXISTS (SELECT 1\nFROM DeTai\nWHERE MaDV='DV1') AND NOT EXISTS (SELECT 1\nFROM DeTai d\nWHERE d.MaDV='DV1' AND NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaGV=g.MaGV AND t.MaDT=d.MaDT));",
+        "result": "MaGV|Hoten\nGV1|Nguyễn An"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.ThemTN (@GV varchar(8), @Ten nvarchar(80), @QH nvarchar(30)). Thêm thân nhân cho giáo viên với tên và quan hệ đầu vào, các thuộc tính còn lại để NULL. Khóa chính và khóa ngoại kiểm tra mã, tên trùng.",
+        "sql": "CREATE PROCEDURE dbo.ThemTN @GV varchar(8), @Ten nvarchar(80), @QH nvarchar(30)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    INSERT ThanNhan(MaGV,HotenTN,Quanhe) VALUES(@GV,@Ten,@QH);\nEND;",
+        "example": "EXEC dbo.ThemTN 'GV2',N'Nga',N'Con';\nSELECT HotenTN,Quanhe FROM ThanNhan WHERE MaGV='GV2' AND HotenTN=N'Nga';",
+        "result": "HotenTN|Quanhe\nNga|Con"
+      },
+      {
+        "prompt": "Viết hàm dbo.ThanhVien(@DT varchar(8)) trả TABLE. Trả mã, tên và vai trò của mọi giáo viên tham gia đề tài.",
+        "sql": "CREATE FUNCTION dbo.ThanhVien(@DT varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT g.MaGV,g.Hoten,t.VaiTro\n    FROM ThamGia t\n    JOIN Giaovien g ON g.MaGV=t.MaGV\n    WHERE t.MaDT=@DT\n);",
+        "example": "SELECT * FROM dbo.ThanhVien('DT1');",
+        "result": "MaGV|Hoten|VaiTro\nGV1|Nguyễn An|Chủ nhiệm\nGV2|Lê Bình|Thành viên\nGV3|Trần Chi|Thành viên"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho DELETE. Cấm xóa bất kỳ phân công nào đã có điểm, kể cả điểm 0. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De4 ON dbo.ThamGia\nAFTER DELETE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM deleted\n        WHERE Diem IS NOT NULL\n    )\n        THROW 52004, N'Dữ liệu vi phạm quy tắc đề 4.', 1;\nEND;",
+        "example": "DELETE FROM ThamGia WHERE MaGV='GV1';",
+        "error": 52004,
+        "result": "MaLoiMau\n52004"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Đề 05",
+    "questions": [
+      {
+        "prompt": "Liệt kê các loại đề tài khác NULL, mỗi loại một lần.",
+        "sql": "SELECT DISTINCT LoaiDT\nFROM DeTai\nWHERE LoaiDT IS NOT NULL;",
+        "result": "LoaiDT\nCấp bộ\nCơ sở"
+      },
+      {
+        "prompt": "Theo từng đề tài, liệt kê mọi giáo viên đồng hạng điểm cao nhất đã chấm cùng tên đề tài.",
+        "sql": "SELECT d.TenDT,t.MaGV,t.Diem\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE t.Diem=(SELECT MAX(x.Diem)\nFROM ThamGia x\nWHERE x.MaDT=t.MaDT);",
+        "result": "TenDT|MaGV|Diem\nMô hình số|GV1|9.0\nMô hình số|GV4|9.0\nKho dữ liệu|GV1|9.0"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.PhanCongMoi (@GV varchar(8), @DT varchar(8), @Vai nvarchar(40)=N'Thành viên'). Thêm một phân công chưa chấm; vai trò mặc định là Thành viên. Cặp đã tồn tại phải bị từ chối.",
+        "sql": "CREATE PROCEDURE dbo.PhanCongMoi @GV varchar(8), @DT varchar(8), @Vai nvarchar(40)=N'Thành viên'\nAS\nBEGIN\n    SET NOCOUNT ON;\n    INSERT ThamGia(MaGV,MaDT,VaiTro) VALUES(@GV,@DT,@Vai);\nEND;",
+        "example": "EXEC dbo.PhanCongMoi 'GV3','DT2';\nSELECT * FROM ThamGia WHERE MaGV='GV3' AND MaDT='DT2';",
+        "result": "MaGV|MaDT|Diem|VaiTro\nGV3|DT2|NULL|Thành viên"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoChuNhiem(@GV varchar(8)) trả int. Trả số đề tài giáo viên giữ vai trò Chủ nhiệm.",
+        "sql": "CREATE FUNCTION dbo.SoChuNhiem(@GV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM ThamGia\n            WHERE MaGV=@GV AND VaiTro=N'Chủ nhiệm');\nEND;",
+        "example": "SELECT dbo.SoChuNhiem('GV1') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho INSERT, UPDATE. Cấm một giáo viên tự giới thiệu chính mình. Cho phép chưa có người giới thiệu. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De5 ON dbo.Giaovien\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE MaNGT=MaGV\n    )\n        THROW 52005, N'Dữ liệu vi phạm quy tắc đề 5.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET MaNGT=MaGV WHERE MaGV IN ('GV2','GV3');",
+        "error": 52005,
+        "result": "MaLoiMau\n52005"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Đề 06",
+    "questions": [
+      {
+        "prompt": "Tìm mã và tên đề tài đã nghiệm thu sau ngày kết thúc dự kiến.",
+        "sql": "SELECT MaDT, TenDT\nFROM DeTai\nWHERE NgayNT > NgayKT;",
+        "result": "MaDT|TenDT\nDT3|Mô hình số"
+      },
+      {
+        "prompt": "Xóa thân nhân của giáo viên thuộc đơn vị ở Huế, chỉ xóa người có quan hệ Con.",
+        "sql": "DELETE n\nFROM ThanNhan n\nJOIN Giaovien g ON g.MaGV=n.MaGV\nJOIN DonVi v ON v.MaDV=g.MaDV\nWHERE v.DiaDiem=N'Huế' AND n.Quanhe=N'Con';",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DSNghiemThu (@Tu date, @Den date). Liệt kê đề tài nghiệm thu trong khoảng đóng, báo lỗi nếu thiếu mốc hoặc khoảng đảo ngược.",
+        "sql": "CREATE PROCEDURE dbo.DSNghiemThu @Tu date, @Den date\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @Tu IS NULL OR @Den IS NULL OR @Tu>@Den THROW 51001,N'Khoảng ngày sai',1;\n    SELECT MaDT,TenDT,NgayNT\n    FROM DeTai\n    WHERE NgayNT BETWEEN @Tu AND @Den;\nEND;",
+        "example": "EXEC dbo.DSNghiemThu '20240101','20251231';",
+        "result": "MaDT|TenDT|NgayNT\nDT1|Kho dữ liệu|2024-12-20\nDT3|Mô hình số|2025-06-15"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoNgayTre(@DT varchar(8)) trả int. Trả số ngày nghiệm thu trễ, đúng hoặc sớm trả 0. Chưa biết ngày kết thúc, ngày nghiệm thu hoặc không có đề tài trả NULL.",
+        "sql": "CREATE FUNCTION dbo.SoNgayTre(@DT varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT CASE WHEN NgayNT IS NULL OR NgayKT IS NULL THEN NULL WHEN NgayNT>NgayKT THEN DATEDIFF(day,NgayKT,NgayNT) ELSE 0 END\n            FROM DeTai\n            WHERE MaDT=@DT);\nEND;",
+        "example": "SELECT dbo.SoNgayTre('DT3') AS KetQua;",
+        "result": "KetQua\n15"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho INSERT, UPDATE. Không cho ghi ngày nghiệm thu sớm hơn ngày bắt đầu. Nếu có ngày nghiệm thu thì phải có ngày bắt đầu. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De6 ON dbo.DeTai\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE NgayNT IS NOT NULL AND (NgayBD IS NULL OR NgayNT<NgayBD)\n    )\n        THROW 52006, N'Dữ liệu vi phạm quy tắc đề 6.', 1;\nEND;",
+        "example": "UPDATE DeTai SET NgayNT='20220101' WHERE MaDT IN ('DT1','DT2');",
+        "error": 52006,
+        "result": "MaLoiMau\n52006"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Đề 07",
+    "questions": [
+      {
+        "prompt": "Tăng lương 5% cho giáo viên DV2 có lương dưới 15 triệu.",
+        "sql": "UPDATE Giaovien SET Luong=Luong*1.05\nWHERE MaDV='DV2' AND Luong<15000000;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Tăng lương 10% đúng một lần cho từng giáo viên làm Chủ nhiệm ít nhất một đề tài đã nghiệm thu.",
+        "sql": "UPDATE g SET Luong=Luong*1.10\nFROM Giaovien g\nWHERE EXISTS (SELECT 1\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE t.MaGV=g.MaGV AND t.VaiTro=N'Chủ nhiệm' AND d.NgayNT IS NOT NULL);",
+        "result": "SoDongThayDoi\n2"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.TangLuong (@DV varchar(8), @TyLe decimal(5,2)). Tăng lương đã biết của một đơn vị theo phần trăm trong (0,100]. Kiểm tra tham số và trả số giáo viên được cập nhật.",
+        "sql": "CREATE PROCEDURE dbo.TangLuong @DV varchar(8), @TyLe decimal(5,2)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @TyLe IS NULL OR @TyLe<=0 OR @TyLe>100 THROW 51001,N'Tỷ lệ sai',1;\n    UPDATE Giaovien SET Luong=Luong*(1+@TyLe/100)\n    WHERE MaDV=@DV AND Luong IS NOT NULL;\n    SELECT @@ROWCOUNT AS SoDaSua;\nEND;",
+        "example": "EXEC dbo.TangLuong 'DV1',5;",
+        "result": "SoDaSua\n3"
+      },
+      {
+        "prompt": "Viết hàm dbo.GVChuaThamGia(@DV varchar(8)) trả TABLE. Trả giáo viên của một đơn vị chưa từng tham gia đề tài.",
+        "sql": "CREATE FUNCTION dbo.GVChuaThamGia(@DV varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaGV,Hoten\n    FROM Giaovien g\n    WHERE MaDV=@DV AND NOT EXISTS(SELECT 1\n    FROM ThamGia t\n    WHERE t.MaGV=g.MaGV)\n);",
+        "example": "SELECT * FROM dbo.GVChuaThamGia('DV2');",
+        "result": "MaGV|Hoten\nGV5|Hà Giang"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho UPDATE. Với mã giáo viên cố định, cấm giảm lương đã biết hoặc xóa mức lương đó về NULL. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De7 ON dbo.Giaovien\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN deleted d ON d.MaGV=i.MaGV\n        WHERE d.Luong IS NOT NULL AND (i.Luong IS NULL OR i.Luong<d.Luong)\n    )\n        THROW 52007, N'Dữ liệu vi phạm quy tắc đề 7.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET Luong=CASE WHEN MaGV='GV1' THEN NULL ELSE Luong+1 END WHERE MaDV='DV1';",
+        "error": 52007,
+        "result": "MaLoiMau\n52007"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Đề 08",
+    "questions": [
+      {
+        "prompt": "Liệt kê họ tên thân nhân là con của GV1 theo ngày sinh tăng dần.",
+        "sql": "SELECT HotenTN\nFROM ThanNhan\nWHERE MaGV='GV1' AND Quanhe=N'Con'\nORDER BY Ngaysinh, HotenTN;",
+        "result": "HotenTN\nMinh\nMai"
+      },
+      {
+        "prompt": "Liệt kê tên từng đơn vị, số giáo viên thực tế và số đề tài đơn vị quản lý, kể cả các số 0. Tránh nhân đôi số đếm.",
+        "sql": "SELECT v.MaDV,v.TenDV,(SELECT COUNT(*)\nFROM Giaovien g\nWHERE g.MaDV=v.MaDV) AS SoGV,(SELECT COUNT(*)\nFROM DeTai d\nWHERE d.MaDV=v.MaDV) AS SoDT\nFROM DonVi v;",
+        "result": "MaDV|TenDV|SoGV|SoDT\nDV1|Tin học|3|3\nDV2|Toán|2|2\nDV3|Vật lý|1|1\nDV4|Hóa học|0|0"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.XoaTGTrong (@DT varchar(8)). Xóa các phân công chưa chấm của một đề tài và trả số dòng đã xóa.",
+        "sql": "CREATE PROCEDURE dbo.XoaTGTrong @DT varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    DELETE\n    FROM ThamGia\n    WHERE MaDT=@DT AND Diem IS NULL;\n    SELECT @@ROWCOUNT AS SoDaXoa;\nEND;",
+        "example": "EXEC dbo.XoaTGTrong 'DT2';",
+        "result": "SoDaXoa\n2"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoCon(@GV varchar(8)) trả int. Trả số thân nhân ghi quan hệ Con của giáo viên.",
+        "sql": "CREATE FUNCTION dbo.SoCon(@GV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM ThanNhan\n            WHERE MaGV=@GV AND Quanhe=N'Con');\nEND;",
+        "example": "SELECT dbo.SoCon('GV1') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho INSERT. Theo quy tắc riêng của đề, từ chối thêm phân công mới vào đề tài đã nghiệm thu. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De8 ON dbo.ThamGia\nAFTER INSERT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN dbo.DeTai d ON d.MaDT=i.MaDT\n        WHERE d.NgayNT IS NOT NULL\n    )\n        THROW 52008, N'Dữ liệu vi phạm quy tắc đề 8.', 1;\nEND;",
+        "example": "INSERT ThamGia(MaGV,MaDT) VALUES ('GV5','DT1'),('GV5','DT2');",
+        "error": 52008,
+        "result": "MaLoiMau\n52008"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Đề 09",
+    "questions": [
+      {
+        "prompt": "Xóa thân nhân tên Sơn của GV2, giữ các thân nhân trùng tên thuộc giáo viên khác.",
+        "sql": "DELETE\nFROM ThanNhan\nWHERE MaGV='GV2' AND HotenTN=N'Sơn';",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Xóa các đề tài chưa nghiệm thu chưa từng có giáo viên tham gia.",
+        "sql": "DELETE d\nFROM DeTai d\nWHERE d.NgayNT IS NULL AND NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaDT=d.MaDT);",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DiemTheoGV (@GV varchar(8)). Tra cứu mã, tên đề tài và điểm từng phân công của một giáo viên, sắp theo mã đề tài.",
+        "sql": "CREATE PROCEDURE dbo.DiemTheoGV @GV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT d.MaDT,d.TenDT,t.Diem\n    FROM ThamGia t\n    JOIN DeTai d ON d.MaDT=t.MaDT\n    WHERE t.MaGV=@GV\n    ORDER BY d.MaDT;\nEND;",
+        "example": "EXEC dbo.DiemTheoGV 'GV1';",
+        "result": "MaDT|TenDT|Diem\nDT1|Kho dữ liệu|9.0\nDT2|Tối ưu truy vấn|NULL\nDT3|Mô hình số|9.0\nDT5|Dữ liệu mở|NULL"
+      },
+      {
+        "prompt": "Viết hàm dbo.DiemMax(@GV varchar(8)) trả decimal(4,1). Trả điểm cao nhất giáo viên đã đạt; chưa có điểm trả NULL.",
+        "sql": "CREATE FUNCTION dbo.DiemMax(@GV varchar(8))\nRETURNS decimal(4,1)\nAS\nBEGIN\n    RETURN (SELECT MAX(Diem)\n            FROM ThamGia\n            WHERE MaGV=@GV);\nEND;",
+        "example": "SELECT dbo.DiemMax('GV1') AS KetQua;",
+        "result": "KetQua\n9.0"
+      },
+      {
+        "prompt": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Bắt buộc nhập quan hệ thân nhân; từ chối NULL, chuỗi rỗng hoặc toàn dấu cách. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De9 ON dbo.ThanNhan\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE NULLIF(LTRIM(RTRIM(Quanhe)),N'') IS NULL\n    )\n        THROW 52009, N'Dữ liệu vi phạm quy tắc đề 9.', 1;\nEND;",
+        "example": "UPDATE ThanNhan SET Quanhe=N' ' WHERE MaGV='GV1';",
+        "error": 52009,
+        "result": "MaLoiMau\n52009"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Đề 10",
+    "questions": [
+      {
+        "prompt": "Đếm số giáo viên đã biết lương và tổng số giáo viên trong cùng một dòng.",
+        "sql": "SELECT COUNT(Luong) AS DaBietLuong, COUNT(*) AS Tong\nFROM Giaovien;",
+        "result": "DaBietLuong|Tong\n6|7"
+      },
+      {
+        "prompt": "Tìm mọi đơn vị có số đề tài cao nhất, giữ các đơn vị đồng hạng và xét cả đơn vị rỗng.",
+        "sql": "WITH s AS (SELECT v.MaDV,COUNT(d.MaDT) AS N\nFROM DonVi v\nLEFT JOIN DeTai d ON d.MaDV=v.MaDV\nGROUP BY v.MaDV) SELECT MaDV,N\nFROM s\nWHERE N=(SELECT MAX(N)\nFROM s);",
+        "result": "MaDV|N\nDV1|3"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.CapNhatNoi (@DV varchar(8), @Noi nvarchar(80)). Đổi địa điểm của đơn vị. Báo lỗi khi tên địa điểm trống hoặc mã đơn vị không tồn tại.",
+        "sql": "CREATE PROCEDURE dbo.CapNhatNoi @DV varchar(8), @Noi nvarchar(80)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF NULLIF(LTRIM(RTRIM(@Noi)),N'') IS NULL THROW 51001,N'Thiếu địa điểm',1;\n    UPDATE DonVi SET DiaDiem=@Noi\n    WHERE MaDV=@DV;\n    IF @@ROWCOUNT=0 THROW 51002,N'Không có đơn vị',1;\nEND;",
+        "example": "EXEC dbo.CapNhatNoi 'DV1',N'Tầng 2';",
+        "result": "Lời gọi thực hiện thành công trên dữ liệu mẫu."
+      },
+      {
+        "prompt": "Viết hàm dbo.TinhQuyLuong(@DV varchar(8)) trả decimal(38,2). Tính tổng các mức lương đã biết trong một đơn vị; tập rỗng trả 0.",
+        "sql": "CREATE FUNCTION dbo.TinhQuyLuong(@DV varchar(8))\nRETURNS decimal(38,2)\nAS\nBEGIN\n    RETURN (SELECT COALESCE(SUM(Luong),0)\n            FROM Giaovien\n            WHERE MaDV=@DV);\nEND;",
+        "example": "SELECT dbo.TinhQuyLuong('DV1') AS KetQua;",
+        "result": "KetQua\n48000000.00"
+      },
+      {
+        "prompt": "Viết trigger trên DonVi cho INSERT, UPDATE. Nếu nhập mã trưởng đơn vị, người đó phải tồn tại và thuộc chính đơn vị đang ghi. Chỉ kiểm tra lúc ghi DonVi. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De10 ON dbo.DonVi\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        WHERE i.MaTDV IS NOT NULL AND NOT EXISTS(SELECT 1\n        FROM dbo.Giaovien g\n        WHERE g.MaGV=i.MaTDV AND g.MaDV=i.MaDV)\n    )\n        THROW 52010, N'Dữ liệu vi phạm quy tắc đề 10.', 1;\nEND;",
+        "example": "UPDATE DonVi SET MaTDV='GV1' WHERE MaDV IN ('DV1','DV2');",
+        "error": 52010,
+        "result": "MaLoiMau\n52010"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Đề 11",
+    "questions": [
+      {
+        "prompt": "Đổi vai trò GV1 trong DT5 thành Chủ nhiệm.",
+        "sql": "UPDATE ThamGia SET VaiTro=N'Chủ nhiệm'\nWHERE MaGV='GV1' AND MaDT='DT5';",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Liệt kê các cặp giáo viên từng cùng tham gia ít nhất hai đề tài. Mỗi cặp xuất hiện một lần kèm số đề tài chung.",
+        "sql": "SELECT a.MaGV AS GV1,b.MaGV AS GV2,COUNT(*) AS SoChung\nFROM ThamGia a\nJOIN ThamGia b ON b.MaDT=a.MaDT AND a.MaGV<b.MaGV\nGROUP BY a.MaGV,b.MaGV\nHAVING COUNT(*)>=2;",
+        "result": "GV1|GV2|SoChung\nGV1|GV4|2"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DSLienDonVi (@DT varchar(8)). Liệt kê người ngoài đơn vị quản lý đang tham gia đề tài đầu vào; bỏ các đơn vị chưa xác định.",
+        "sql": "CREATE PROCEDURE dbo.DSLienDonVi @DT varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT g.MaGV,g.Hoten,g.MaDV\n    FROM Giaovien g\n    JOIN ThamGia t ON t.MaGV=g.MaGV\n    JOIN DeTai d ON d.MaDT=t.MaDT\n    WHERE d.MaDT=@DT AND g.MaDV<>d.MaDV;\nEND;",
+        "example": "EXEC dbo.DSLienDonVi 'DT2';\nSELECT DiaDiem FROM DonVi WHERE MaDV='DV1';",
+        "result": "MaGV|Hoten|MaDV\nGV4|Đỗ Dũng|DV2\nDiaDiem\nHà Nội"
+      },
+      {
+        "prompt": "Viết hàm dbo.BanCungDT(@GV varchar(8)) trả TABLE. Trả mã các đồng nghiệp từng cùng tham gia đề tài với giáo viên đầu vào, mỗi đồng nghiệp một lần.",
+        "sql": "CREATE FUNCTION dbo.BanCungDT(@GV varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT DISTINCT b.MaGV\n    FROM ThamGia a\n    JOIN ThamGia b ON b.MaDT=a.MaDT AND b.MaGV<>a.MaGV\n    WHERE a.MaGV=@GV\n);",
+        "example": "SELECT * FROM dbo.BanCungDT('GV1');",
+        "result": "MaGV\nGV2\nGV3\nGV4"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho INSERT, UPDATE. Trong một phiên thao tác, giới hạn mỗi đề tài tối đa một Chủ nhiệm. Kiểm tra theo trạng thái sau toàn bộ lệnh. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De11 ON dbo.ThamGia\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM dbo.ThamGia t\n        WHERE t.VaiTro=N'Chủ nhiệm' AND t.MaDT IN (SELECT MaDT\n        FROM inserted)\n        GROUP BY t.MaDT\n        HAVING COUNT(*)>1\n    )\n        THROW 52011, N'Dữ liệu vi phạm quy tắc đề 11.', 1;\nEND;",
+        "example": "UPDATE ThamGia SET VaiTro=N'Chủ nhiệm' WHERE MaDT='DT1';",
+        "error": 52011,
+        "result": "MaLoiMau\n52011"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Đề 12",
+    "questions": [
+      {
+        "prompt": "Liệt kê giáo viên chưa có đơn vị hoặc chưa có lương, hiển thị mã và họ tên.",
+        "sql": "SELECT MaGV, Hoten\nFROM Giaovien\nWHERE MaDV IS NULL OR Luong IS NULL;",
+        "result": "MaGV|Hoten\nGV7|Phạm Hải"
+      },
+      {
+        "prompt": "Sửa vai trò thành Chủ nhiệm cho phân công của trưởng đơn vị quản lý đề tài, chỉ sửa khi vai trò đang khác hoặc NULL.",
+        "sql": "UPDATE t SET VaiTro=N'Chủ nhiệm'\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nJOIN DonVi v ON v.MaDV=d.MaDV\nWHERE t.MaGV=v.MaTDV AND (t.VaiTro<>N'Chủ nhiệm' OR t.VaiTro IS NULL);",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DoiVaiTro (@GV varchar(8), @DT varchar(8), @Vai nvarchar(40)). Chỉ nhận hai vai trò Chủ nhiệm hoặc Thành viên. Đổi vai trò phân công đã có, báo lỗi nếu không tìm thấy.",
+        "sql": "CREATE PROCEDURE dbo.DoiVaiTro @GV varchar(8), @DT varchar(8), @Vai nvarchar(40)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @Vai IS NULL OR @Vai NOT IN (N'Chủ nhiệm',N'Thành viên') THROW 51001,N'Sai vai trò',1;\n    UPDATE ThamGia SET VaiTro=@Vai\n    WHERE MaGV=@GV AND MaDT=@DT;\n    IF @@ROWCOUNT=0 THROW 51002,N'Thiếu phân công',1;\nEND;",
+        "example": "EXEC dbo.DoiVaiTro 'GV1','DT5',N'Chủ nhiệm';\nSELECT VaiTro FROM ThamGia WHERE MaGV='GV1' AND MaDT='DT5';",
+        "result": "VaiTro\nChủ nhiệm"
+      },
+      {
+        "prompt": "Viết hàm dbo.TenTruongDV(@DV varchar(8)) trả nvarchar(80). Trả họ tên trưởng đơn vị. Nếu chưa có hoặc mã không tra được trả NULL.",
+        "sql": "CREATE FUNCTION dbo.TenTruongDV(@DV varchar(8))\nRETURNS nvarchar(80)\nAS\nBEGIN\n    RETURN (SELECT g.Hoten\n            FROM DonVi v\n            JOIN Giaovien g ON g.MaGV=v.MaTDV\n            WHERE v.MaDV=@DV);\nEND;",
+        "example": "SELECT dbo.TenTruongDV('DV1') AS KetQua;",
+        "result": "KetQua\nNguyễn An"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho INSERT, UPDATE. Vai trò bắt buộc phải là Chủ nhiệm hoặc Thành viên. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De12 ON dbo.ThamGia\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE VaiTro IS NULL OR VaiTro NOT IN (N'Chủ nhiệm',N'Thành viên')\n    )\n        THROW 52012, N'Dữ liệu vi phạm quy tắc đề 12.', 1;\nEND;",
+        "example": "UPDATE ThamGia SET VaiTro=NULL WHERE MaDT='DT1';",
+        "error": 52012,
+        "result": "MaLoiMau\n52012"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Đề 13",
+    "questions": [
+      {
+        "prompt": "Tìm mọi giáo viên hưởng lương cao nhất toàn trường.",
+        "sql": "SELECT MaGV, Hoten\nFROM Giaovien\nWHERE Luong=(SELECT MAX(Luong)\nFROM Giaovien);",
+        "result": "MaGV|Hoten\nGV1|Nguyễn An\nGV4|Đỗ Dũng"
+      },
+      {
+        "prompt": "Tìm từng giáo viên đã biết lương và có lương cao hơn trung bình của chính đơn vị họ, kèm tên đơn vị.",
+        "sql": "SELECT g.MaGV,g.Hoten,v.TenDV\nFROM Giaovien g\nJOIN DonVi v ON v.MaDV=g.MaDV\nWHERE g.Luong>(SELECT AVG(x.Luong)\nFROM Giaovien x\nWHERE x.MaDV=g.MaDV);",
+        "result": "MaGV|Hoten|TenDV\nGV1|Nguyễn An|Tin học\nGV4|Đỗ Dũng|Toán"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.BangLuong (@San decimal(14,2)=0). Liệt kê giáo viên có lương từ mức sàn, kèm tên đơn vị nếu có. Sắp lương giảm rồi mã tăng.",
+        "sql": "CREATE PROCEDURE dbo.BangLuong @San decimal(14,2)=0\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT g.MaGV,g.Hoten,g.Luong,v.TenDV\n    FROM Giaovien g\n    LEFT JOIN DonVi v ON v.MaDV=g.MaDV\n    WHERE Luong>=@San\n    ORDER BY Luong DESC,g.MaGV;\nEND;",
+        "example": "EXEC dbo.BangLuong 15000000;",
+        "result": "MaGV|Hoten|Luong|TenDV\nGV1|Nguyễn An|20000000.00|Tin học\nGV4|Đỗ Dũng|20000000.00|Toán\nGV6|Vũ Hà|18000000.00|Vật lý"
+      },
+      {
+        "prompt": "Viết hàm dbo.LuongTrenTB(@DV varchar(8)) trả TABLE. Trả mã và lương giáo viên có lương trên trung bình đơn vị đầu vào.",
+        "sql": "CREATE FUNCTION dbo.LuongTrenTB(@DV varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaGV,Luong\n    FROM Giaovien\n    WHERE MaDV=@DV AND Luong>(SELECT AVG(Luong)\n    FROM Giaovien\n    WHERE MaDV=@DV)\n);",
+        "example": "SELECT * FROM dbo.LuongTrenTB('DV1');",
+        "result": "MaGV|Luong\nGV1|20000000.00"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho INSERT, UPDATE. Cấm mức lương âm khi ghi giáo viên; lương chưa biết vẫn được phép. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De13 ON dbo.Giaovien\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE Luong<0\n    )\n        THROW 52013, N'Dữ liệu vi phạm quy tắc đề 13.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET Luong=-1 WHERE MaGV IN ('GV1','GV2');",
+        "error": 52013,
+        "result": "MaLoiMau\n52013"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Đề 14",
+    "questions": [
+      {
+        "prompt": "Nhập điểm 8,5 cho GV4 ở DT2 nếu điểm hiện đang trống.",
+        "sql": "UPDATE ThamGia SET Diem=8.5\nWHERE MaGV='GV4' AND MaDT='DT2' AND Diem IS NULL;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Xóa phân công chưa có điểm của giáo viên ngoài đơn vị quản lý đề tài. Chỉ xét khi cả hai đơn vị đã biết.",
+        "sql": "DELETE t\nFROM ThamGia t\nJOIN Giaovien g ON g.MaGV=t.MaGV\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE t.Diem IS NULL AND g.MaDV<>d.MaDV;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DoiTenDT (@DT varchar(8), @Ten nvarchar(100)). Đổi tên đề tài chưa nghiệm thu; từ chối tên rỗng, đề tài không tồn tại hoặc đã nghiệm thu.",
+        "sql": "CREATE PROCEDURE dbo.DoiTenDT @DT varchar(8), @Ten nvarchar(100)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF NULLIF(LTRIM(RTRIM(@Ten)),N'') IS NULL THROW 51001,N'Thiếu tên',1;\n    UPDATE DeTai SET TenDT=@Ten\n    WHERE MaDT=@DT AND NgayNT IS NULL;\n    IF @@ROWCOUNT=0 THROW 51002,N'Không thể đổi tên',1;\nEND;",
+        "example": "EXEC dbo.DoiTenDT 'DT2',N'Tối ưu hóa';\nSELECT TenDT FROM DeTai WHERE MaDT='DT2';",
+        "result": "TenDT\nTối ưu hóa"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoDiemThieu(@DT varchar(8)) trả int. Trả số phân công chưa có điểm trên đề tài.",
+        "sql": "CREATE FUNCTION dbo.SoDiemThieu(@DT varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM ThamGia\n            WHERE MaDT=@DT AND Diem IS NULL);\nEND;",
+        "example": "SELECT dbo.SoDiemThieu('DT2') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho UPDATE. Giả sử khóa phân công cố định. Một điểm đã ghi chỉ được giữ nguyên hoặc tăng; từ chối chuyển thành NULL. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De14 ON dbo.ThamGia\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN deleted d ON d.MaGV=i.MaGV AND d.MaDT=i.MaDT\n        WHERE d.Diem IS NOT NULL AND (i.Diem IS NULL OR i.Diem<d.Diem)\n    )\n        THROW 52014, N'Dữ liệu vi phạm quy tắc đề 14.', 1;\nEND;",
+        "example": "UPDATE ThamGia SET Diem=7 WHERE MaDT='DT1';",
+        "error": 52014,
+        "result": "MaLoiMau\n52014"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Đề 15",
+    "questions": [
+      {
+        "prompt": "Đếm số đề tài theo loại, kể cả nhóm loại chưa xác định nếu có.",
+        "sql": "SELECT LoaiDT, COUNT(*) AS SoDT\nFROM DeTai\nGROUP BY LoaiDT;",
+        "result": "LoaiDT|SoDT\nCấp bộ|2\nCơ sở|4"
+      },
+      {
+        "prompt": "Tìm giáo viên có thân nhân nhưng chưa tham gia bất kỳ đề tài nào.",
+        "sql": "SELECT g.MaGV,g.Hoten\nFROM Giaovien g\nWHERE EXISTS (SELECT 1\nFROM ThanNhan n\nWHERE n.MaGV=g.MaGV) AND NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaGV=g.MaGV);",
+        "result": "MaGV|Hoten\nGV5|Hà Giang"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DSCon (@DV varchar(8)). Liệt kê giáo viên của đơn vị cùng tên và ngày sinh từng người con, mỗi thân nhân một dòng.",
+        "sql": "CREATE PROCEDURE dbo.DSCon @DV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT g.MaGV,g.Hoten,n.HotenTN,n.Ngaysinh\n    FROM Giaovien g\n    JOIN ThanNhan n ON n.MaGV=g.MaGV\n    WHERE g.MaDV=@DV AND n.Quanhe=N'Con';\nEND;",
+        "example": "EXEC dbo.DSCon 'DV1';",
+        "result": "MaGV|Hoten|HotenTN|Ngaysinh\nGV1|Nguyễn An|Mai|2015-02-01\nGV1|Nguyễn An|Minh|2012-01-01"
+      },
+      {
+        "prompt": "Viết hàm dbo.DSDeTaiLoai(@Loai nvarchar(40), @Nam int) trả TABLE. Trả mã, tên đề tài thuộc loại đầu vào, bắt đầu đúng năm cho trước.",
+        "sql": "CREATE FUNCTION dbo.DSDeTaiLoai(@Loai nvarchar(40), @Nam int)\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaDT,TenDT\n    FROM DeTai\n    WHERE LoaiDT=@Loai AND YEAR(NgayBD)=@Nam\n);",
+        "example": "SELECT * FROM dbo.DSDeTaiLoai(N'Cơ sở',2023);",
+        "result": "MaDT|TenDT\nDT1|Kho dữ liệu\nDT3|Mô hình số"
+      },
+      {
+        "prompt": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Thân nhân có quan hệ Con và biết đủ hai ngày sinh thì phải sinh sau giáo viên. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De15 ON dbo.ThanNhan\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN dbo.Giaovien g ON g.MaGV=i.MaGV\n        WHERE i.Quanhe=N'Con' AND i.Ngaysinh<=g.Ngaysinh\n    )\n        THROW 52015, N'Dữ liệu vi phạm quy tắc đề 15.', 1;\nEND;",
+        "example": "UPDATE ThanNhan SET Ngaysinh='19500101' WHERE MaGV='GV1';",
+        "error": 52015,
+        "result": "MaLoiMau\n52015"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Đề 16",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã và họ tên giáo viên do GV1 giới thiệu.",
+        "sql": "SELECT MaGV, Hoten\nFROM Giaovien\nWHERE MaNGT='GV1';",
+        "result": "MaGV|Hoten\nGV2|Lê Bình\nGV3|Trần Chi"
+      },
+      {
+        "prompt": "Thống kê mỗi giáo viên và số đề tài đã nghiệm thu họ tham gia. Giữ cả giáo viên có kết quả bằng 0.",
+        "sql": "SELECT g.MaGV,g.Hoten,COUNT(d.MaDT) AS SoDT\nFROM Giaovien g\nLEFT JOIN ThamGia t ON t.MaGV=g.MaGV\nLEFT JOIN DeTai d ON d.MaDT=t.MaDT AND d.NgayNT IS NOT NULL\nGROUP BY g.MaGV,g.Hoten;",
+        "result": "MaGV|Hoten|SoDT\nGV1|Nguyễn An|2\nGV2|Lê Bình|1\nGV3|Trần Chi|1\nGV4|Đỗ Dũng|1\nGV5|Hà Giang|0\nGV6|Vũ Hà|0\nGV7|Phạm Hải|0"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.LamMoiSoGV (@DV varchar(8)=NULL). Tính lại TongSoGV. Nếu tham số NULL, cập nhật mọi đơn vị; ngược lại chỉ cập nhật đơn vị đã chọn.",
+        "sql": "CREATE PROCEDURE dbo.LamMoiSoGV @DV varchar(8)=NULL\nAS\nBEGIN\n    SET NOCOUNT ON;\n    UPDATE v SET TongSoGV=(SELECT COUNT(*)\n    FROM Giaovien g\n    WHERE g.MaDV=v.MaDV)\n    FROM DonVi v\n    WHERE @DV IS NULL OR v.MaDV=@DV;\nEND;",
+        "example": "EXEC dbo.LamMoiSoGV NULL;\nSELECT MaDV,TongSoGV FROM DonVi ORDER BY MaDV;",
+        "result": "MaDV|TongSoGV\nDV1|3\nDV2|2\nDV3|1\nDV4|0"
+      },
+      {
+        "prompt": "Viết hàm dbo.LechNhanSu(@DV varchar(8)) trả int. Trả TongSoGV đang lưu trừ số giáo viên thực tế của đơn vị. Mã không tồn tại trả NULL.",
+        "sql": "CREATE FUNCTION dbo.LechNhanSu(@DV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT v.TongSoGV-(SELECT COUNT(*)\n            FROM Giaovien g\n            WHERE g.MaDV=v.MaDV)\n            FROM DonVi v\n            WHERE v.MaDV=@DV);\nEND;",
+        "example": "SELECT dbo.LechNhanSu('DV4') AS KetQua;",
+        "result": "KetQua\n0"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho DELETE. Từ chối xóa giáo viên còn được ghi là trưởng đơn vị. Để thử riêng trigger, dùng giáo viên không có phân công và thân nhân. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De16 ON dbo.Giaovien\nAFTER DELETE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM deleted d\n        JOIN dbo.DonVi v ON v.MaTDV=d.MaGV\n    )\n        THROW 52016, N'Dữ liệu vi phạm quy tắc đề 16.', 1;\nEND;",
+        "example": "UPDATE DonVi SET MaTDV='GV7' WHERE MaDV='DV4'; DELETE FROM Giaovien WHERE MaGV='GV7';",
+        "error": 52016,
+        "result": "MaLoiMau\n52016"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Đề 17",
+    "questions": [
+      {
+        "prompt": "Xóa các phân công chưa chấm điểm của DT2.",
+        "sql": "DELETE\nFROM ThamGia\nWHERE MaDT='DT2' AND Diem IS NULL;",
+        "result": "SoDongThayDoi\n2"
+      },
+      {
+        "prompt": "Tăng 1 điểm, tối đa 10, cho thành viên đã có điểm của các đề tài nghiệm thu đúng hoặc trước hạn.",
+        "sql": "UPDATE t SET Diem=CASE WHEN t.Diem>=9 THEN 10 ELSE t.Diem+1 END\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE t.VaiTro=N'Thành viên' AND t.Diem IS NOT NULL AND d.NgayNT<=d.NgayKT;",
+        "result": "SoDongThayDoi\n2"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DTQuaHan (@Ngay date). Tại ngày tham chiếu, liệt kê đề tài đã quá ngày kết thúc nhưng chưa nghiệm thu tính đến ngày đó.",
+        "sql": "CREATE PROCEDURE dbo.DTQuaHan @Ngay date\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT MaDT,TenDT\n    FROM DeTai\n    WHERE NgayKT<@Ngay AND (NgayNT IS NULL OR NgayNT>@Ngay);\nEND;",
+        "example": "EXEC dbo.DTQuaHan '20250601';",
+        "result": "MaDT|TenDT\nDT3|Mô hình số"
+      },
+      {
+        "prompt": "Viết hàm dbo.DeTaiTaiNgay(@Ngay date) trả TABLE. Trả các đề tài đã bắt đầu và chưa nghiệm thu tại cuối ngày đầu vào.",
+        "sql": "CREATE FUNCTION dbo.DeTaiTaiNgay(@Ngay date)\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaDT,TenDT\n    FROM DeTai\n    WHERE NgayBD<=@Ngay AND (NgayNT IS NULL OR NgayNT>@Ngay)\n);",
+        "example": "SELECT * FROM dbo.DeTaiTaiNgay('20241231');",
+        "result": "MaDT|TenDT\nDT2|Tối ưu truy vấn\nDT3|Mô hình số\nDT6|Hình học"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho UPDATE. Giả sử mã đề tài cố định. Sau khi đã nghiệm thu, ngày nghiệm thu không được sửa hoặc chuyển về NULL. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De17 ON dbo.DeTai\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN deleted d ON d.MaDT=i.MaDT\n        WHERE d.NgayNT IS NOT NULL AND (i.NgayNT IS NULL OR i.NgayNT<>d.NgayNT)\n    )\n        THROW 52017, N'Dữ liệu vi phạm quy tắc đề 17.', 1;\nEND;",
+        "example": "UPDATE DeTai SET NgayNT=NULL WHERE MaDT IN ('DT1','DT3');",
+        "error": 52017,
+        "result": "MaLoiMau\n52017"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Đề 18",
+    "questions": [
+      {
+        "prompt": "Tìm các đơn vị tại Hà Nội, sắp theo tên rồi theo mã.",
+        "sql": "SELECT MaDV, TenDV\nFROM DonVi\nWHERE DiaDiem=N'Hà Nội'\nORDER BY TenDV, MaDV;",
+        "result": "MaDV|TenDV\nDV1|Tin học\nDV3|Vật lý"
+      },
+      {
+        "prompt": "Liệt kê giáo viên và tên người giới thiệu. Giữ cả giáo viên có MaNGT rỗng hoặc không tra được người giới thiệu.",
+        "sql": "SELECT g.MaGV,g.Hoten,n.Hoten AS NguoiGioiThieu\nFROM Giaovien g\nLEFT JOIN Giaovien n ON n.MaGV=g.MaNGT;",
+        "result": "MaGV|Hoten|NguoiGioiThieu\nGV1|Nguyễn An|NULL\nGV2|Lê Bình|Nguyễn An\nGV3|Trần Chi|Nguyễn An\nGV4|Đỗ Dũng|NULL\nGV5|Hà Giang|Đỗ Dũng\nGV6|Vũ Hà|NULL\nGV7|Phạm Hải|NULL"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.NguoiGioiThieu (@GV varchar(8)). Tra mã và tên người giới thiệu trực tiếp của giáo viên đầu vào. Giữ dòng giáo viên dù chưa có người giới thiệu.",
+        "sql": "CREATE PROCEDURE dbo.NguoiGioiThieu @GV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT g.MaGV,g.Hoten,n.MaGV AS MaNguoiGT,n.Hoten AS TenNguoiGT\n    FROM Giaovien g\n    LEFT JOIN Giaovien n ON n.MaGV=g.MaNGT\n    WHERE g.MaGV=@GV;\nEND;",
+        "example": "EXEC dbo.NguoiGioiThieu 'GV2';",
+        "result": "MaGV|Hoten|MaNguoiGT|TenNguoiGT\nGV2|Lê Bình|GV1|Nguyễn An"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoNguoiDuocGT(@GV varchar(8)) trả int. Đếm số người có giáo viên đầu vào là người giới thiệu trực tiếp.",
+        "sql": "CREATE FUNCTION dbo.SoNguoiDuocGT(@GV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM Giaovien\n            WHERE MaNGT=@GV);\nEND;",
+        "example": "SELECT dbo.SoNguoiDuocGT('GV1') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho INSERT, UPDATE. Khi ghi người giới thiệu, mã phải tra được trong Giaovien sau thao tác. Cho phép NULL. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De18 ON dbo.Giaovien\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        WHERE i.MaNGT IS NOT NULL AND NOT EXISTS(SELECT 1\n        FROM dbo.Giaovien g\n        WHERE g.MaGV=i.MaNGT)\n    )\n        THROW 52018, N'Dữ liệu vi phạm quy tắc đề 18.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET MaNGT='GV99' WHERE MaDV='DV1';",
+        "error": 52018,
+        "result": "MaLoiMau\n52018"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Đề 19",
+    "questions": [
+      {
+        "prompt": "Gia hạn ngày kết thúc của DT4 thêm 30 ngày nếu chưa nghiệm thu.",
+        "sql": "UPDATE DeTai SET NgayKT=DATEADD(day,30,NgayKT)\nWHERE MaDT='DT4' AND NgayNT IS NULL;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Xóa thân nhân của giáo viên chưa tham gia bất kỳ đề tài nào.",
+        "sql": "DELETE n\nFROM ThanNhan n\nWHERE NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaGV=n.MaGV);",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.ThemDonVi (@DV varchar(8), @Ten nvarchar(80), @Noi nvarchar(80)). Thêm đơn vị chưa có trưởng đơn vị, số giáo viên ban đầu 0. Khóa chính ngăn mã trùng.",
+        "sql": "CREATE PROCEDURE dbo.ThemDonVi @DV varchar(8), @Ten nvarchar(80), @Noi nvarchar(80)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    INSERT DonVi(MaDV,TenDV,DiaDiem,TongSoGV) VALUES(@DV,@Ten,@Noi,0);\nEND;",
+        "example": "EXEC dbo.ThemDonVi 'DV5',N'Sinh học',N'Huế';\nSELECT * FROM DonVi WHERE MaDV='DV5';",
+        "result": "MaDV|TenDV|DiaDiem|MaTDV|NgayNC|TongSoGV\nDV5|Sinh học|Huế|NULL|NULL|0"
+      },
+      {
+        "prompt": "Viết hàm dbo.CoThanNhan(@GV varchar(8), @QuanHe nvarchar(30)) trả bit. Trả 1 khi giáo viên có ít nhất một thân nhân với quan hệ đã cho, ngược lại trả 0.",
+        "sql": "CREATE FUNCTION dbo.CoThanNhan(@GV varchar(8), @QuanHe nvarchar(30))\nRETURNS bit\nAS\nBEGIN\n    RETURN (SELECT CASE WHEN EXISTS(SELECT 1\n            FROM ThanNhan\n            WHERE MaGV=@GV AND Quanhe=@QuanHe) THEN 1 ELSE 0 END);\nEND;",
+        "example": "SELECT dbo.CoThanNhan('GV2',N'Cha') AS KetQua;",
+        "result": "KetQua\n1"
+      },
+      {
+        "prompt": "Viết trigger trên DonVi cho INSERT. Khi thêm đơn vị, từ chối TongSoGV khác 0. Khóa ngoại bảo đảm chưa có giáo viên thuộc mã đơn vị mới. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De19 ON dbo.DonVi\nAFTER INSERT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE TongSoGV<>0\n    )\n        THROW 52019, N'Dữ liệu vi phạm quy tắc đề 19.', 1;\nEND;",
+        "example": "INSERT DonVi(MaDV,TenDV,TongSoGV) VALUES ('X1',N'Mới',0),('X2',N'Khác',1);",
+        "error": 52019,
+        "result": "MaLoiMau\n52019"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Đề 20",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã giáo viên và điểm của các thành viên DT1 đạt từ 8 điểm.",
+        "sql": "SELECT MaGV, Diem\nFROM ThamGia\nWHERE MaDT='DT1' AND Diem>=8;",
+        "result": "MaGV|Diem\nGV1|9.0\nGV2|8.0"
+      },
+      {
+        "prompt": "Tìm đề tài có giáo viên đến từ ít nhất hai đơn vị đã biết.",
+        "sql": "SELECT d.MaDT,d.TenDT\nFROM DeTai d\nJOIN ThamGia t ON t.MaDT=d.MaDT\nJOIN Giaovien g ON g.MaGV=t.MaGV\nGROUP BY d.MaDT,d.TenDT\nHAVING COUNT(DISTINCT g.MaDV)>=2;",
+        "result": "MaDT|TenDT\nDT2|Tối ưu truy vấn\nDT3|Mô hình số"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.BaoCaoVaiTro (@DT varchar(8)). Đếm phân công theo vai trò trong một đề tài; với mỗi nhóm trả cả số người đã chấm.",
+        "sql": "CREATE PROCEDURE dbo.BaoCaoVaiTro @DT varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT VaiTro,COUNT(*) AS SoNguoi,COUNT(Diem) AS DaCham\n    FROM ThamGia\n    WHERE MaDT=@DT\n    GROUP BY VaiTro;\nEND;",
+        "example": "EXEC dbo.BaoCaoVaiTro 'DT1';",
+        "result": "VaiTro|SoNguoi|DaCham\nChủ nhiệm|1|1\nThành viên|2|2"
+      },
+      {
+        "prompt": "Viết hàm dbo.DonViThamGia(@DT varchar(8)) trả TABLE. Trả mã đơn vị đã biết và số giáo viên của đơn vị tham gia đề tài đầu vào.",
+        "sql": "CREATE FUNCTION dbo.DonViThamGia(@DT varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT g.MaDV,COUNT(*) AS SoGV\n    FROM ThamGia t\n    JOIN Giaovien g ON g.MaGV=t.MaGV\n    WHERE t.MaDT=@DT AND g.MaDV IS NOT NULL\n    GROUP BY g.MaDV\n);",
+        "example": "SELECT * FROM dbo.DonViThamGia('DT2');",
+        "result": "MaDV|SoGV\nDV1|1\nDV2|1"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho INSERT, UPDATE. Trong một phiên thao tác, mỗi giáo viên được tham gia tối đa bốn đề tài. Kiểm tra theo tập trên toàn bộ phân công sau lệnh. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De20 ON dbo.ThamGia\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM dbo.ThamGia\n        WHERE MaGV IN (SELECT MaGV\n        FROM inserted)\n        GROUP BY MaGV\n        HAVING COUNT(*)>4\n    )\n        THROW 52020, N'Dữ liệu vi phạm quy tắc đề 20.', 1;\nEND;",
+        "example": "INSERT ThamGia(MaGV,MaDT) VALUES ('GV1','DT4'),('GV2','DT4');",
+        "error": 52020,
+        "result": "MaLoiMau\n52020"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Đề 21",
+    "questions": [
+      {
+        "prompt": "Tính lương trung bình đã biết của giáo viên DV1.",
+        "sql": "SELECT AVG(Luong) AS LuongTB\nFROM Giaovien\nWHERE MaDV='DV1';",
+        "result": "LuongTB\n16000000.000000"
+      },
+      {
+        "prompt": "Gán địa điểm Chưa bố trí cho các đơn vị không quản lý đề tài nào và không có giáo viên nào.",
+        "sql": "UPDATE v SET DiaDiem=N'Chưa bố trí'\nFROM DonVi v\nWHERE NOT EXISTS (SELECT 1\nFROM DeTai d\nWHERE d.MaDV=v.MaDV) AND NOT EXISTS (SELECT 1\nFROM Giaovien g\nWHERE g.MaDV=v.MaDV);",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.LuongCaoNhat (@DV varchar(8)). Trả toàn bộ giáo viên đồng hạng lương cao nhất trong một đơn vị. Bỏ lương NULL.",
+        "sql": "CREATE PROCEDURE dbo.LuongCaoNhat @DV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT MaGV,Hoten,Luong\n    FROM Giaovien\n    WHERE MaDV=@DV AND Luong=(SELECT MAX(Luong)\n    FROM Giaovien\n    WHERE MaDV=@DV);\nEND;",
+        "example": "EXEC dbo.LuongCaoNhat 'DV1';",
+        "result": "MaGV|Hoten|Luong\nGV1|Nguyễn An|20000000.00"
+      },
+      {
+        "prompt": "Viết hàm dbo.XepLoaiDiem(@Diem decimal(4,1)) trả nvarchar(20). Phân loại điểm: NULL hoặc ngoài 0–10 trả NULL; từ 8 là Giỏi, từ 5 đến dưới 8 là Đạt, còn lại là Chưa đạt.",
+        "sql": "CREATE FUNCTION dbo.XepLoaiDiem(@Diem decimal(4,1))\nRETURNS nvarchar(20)\nAS\nBEGIN\n    RETURN (SELECT CASE WHEN @Diem IS NULL OR @Diem NOT BETWEEN 0 AND 10 THEN NULL WHEN @Diem>=8 THEN N'Giỏi' WHEN @Diem>=5 THEN N'Đạt' ELSE N'Chưa đạt' END);\nEND;",
+        "example": "SELECT dbo.XepLoaiDiem(7.5) AS KetQua;",
+        "result": "KetQua\nĐạt"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho INSERT, UPDATE. Theo quy định riêng, ngày sinh đã nhập không được sau ngày hiện hành của máy chủ. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De21 ON dbo.Giaovien\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE Ngaysinh>CAST(GETDATE() AS date)\n    )\n        THROW 52021, N'Dữ liệu vi phạm quy tắc đề 21.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET Ngaysinh=DATEADD(day,1,GETDATE()) WHERE MaDV='DV2';",
+        "error": 52021,
+        "result": "MaLoiMau\n52021"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Đề 22",
+    "questions": [
+      {
+        "prompt": "Xóa mọi thân nhân của GV5 có quan hệ Mẹ.",
+        "sql": "DELETE\nFROM ThanNhan\nWHERE MaGV='GV5' AND Quanhe=N'Mẹ';",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Xóa phân công có điểm dưới điểm trung bình đã biết của chính đề tài đó.",
+        "sql": "DELETE t\nFROM ThamGia t\nWHERE t.Diem<(SELECT AVG(x.Diem)\nFROM ThamGia x\nWHERE x.MaDT=t.MaDT);",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.GiaHan (@DT varchar(8), @NgayMoi date). Đặt hạn mới cho đề tài chưa nghiệm thu; hạn mới phải muộn hơn hạn hiện có. Báo lỗi khi không sửa được.",
+        "sql": "CREATE PROCEDURE dbo.GiaHan @DT varchar(8), @NgayMoi date\nAS\nBEGIN\n    SET NOCOUNT ON;\n    UPDATE DeTai SET NgayKT=@NgayMoi\n    WHERE MaDT=@DT AND NgayNT IS NULL AND @NgayMoi>NgayKT;\n    IF @@ROWCOUNT=0 THROW 51001,N'Không thể gia hạn',1;\nEND;",
+        "example": "EXEC dbo.GiaHan 'DT2','20271231';\nSELECT NgayKT FROM DeTai WHERE MaDT='DT2';",
+        "result": "NgayKT\n2027-12-31"
+      },
+      {
+        "prompt": "Viết hàm dbo.DiemDuoiTB(@DT varchar(8)) trả TABLE. Trả các mã giáo viên và điểm thấp hơn trung bình đã biết của đề tài đầu vào.",
+        "sql": "CREATE FUNCTION dbo.DiemDuoiTB(@DT varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaGV,Diem\n    FROM ThamGia\n    WHERE MaDT=@DT AND Diem<(SELECT AVG(Diem)\n    FROM ThamGia\n    WHERE MaDT=@DT)\n);",
+        "example": "SELECT * FROM dbo.DiemDuoiTB('DT1');",
+        "result": "MaGV|Diem\nGV3|7.0"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho DELETE. Từ chối xóa đề tài đã nghiệm thu kể cả khi không còn phân công. Khi thử, xóa phân công liên quan trước để tách khỏi kiểm tra FK. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De22 ON dbo.DeTai\nAFTER DELETE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM deleted\n        WHERE NgayNT IS NOT NULL\n    )\n        THROW 52022, N'Dữ liệu vi phạm quy tắc đề 22.', 1;\nEND;",
+        "example": "DELETE FROM ThamGia WHERE MaDT='DT1'; DELETE FROM DeTai WHERE MaDT IN ('DT1','DT6');",
+        "error": 52022,
+        "result": "MaLoiMau\n52022"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Đề 23",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã đề tài và số ngày từ ngày bắt đầu đến nghiệm thu cho đề tài đã nghiệm thu.",
+        "sql": "SELECT MaDT, DATEDIFF(day,NgayBD,NgayNT) AS SoNgay\nFROM DeTai\nWHERE NgayNT IS NOT NULL;",
+        "result": "MaDT|SoNgay\nDT1|719\nDT3|745"
+      },
+      {
+        "prompt": "Liệt kê đề tài có phân công, tất cả phân công đã ghi điểm và điểm thấp nhất từ 8 trở lên.",
+        "sql": "SELECT d.MaDT,d.TenDT\nFROM DeTai d\nJOIN ThamGia t ON t.MaDT=d.MaDT\nGROUP BY d.MaDT,d.TenDT\nHAVING COUNT(t.Diem)=COUNT(*) AND MIN(t.Diem)>=8;",
+        "result": "MaDT|TenDT\nDT3|Mô hình số"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.ThemDeTai (@DT varchar(8), @Ten nvarchar(100), @DV varchar(8), @BD date, @KT date). Thêm đề tài chưa nghiệm thu sau khi kiểm tra hai ngày bắt buộc và thứ tự thời gian. Khóa ngoại kiểm tra đơn vị.",
+        "sql": "CREATE PROCEDURE dbo.ThemDeTai @DT varchar(8), @Ten nvarchar(100), @DV varchar(8), @BD date, @KT date\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @BD IS NULL OR @KT IS NULL OR @KT<@BD THROW 51001,N'Ngày không hợp lệ',1;\n    INSERT DeTai(MaDT,TenDT,MaDV,NgayBD,NgayKT) VALUES(@DT,@Ten,@DV,@BD,@KT);\nEND;",
+        "example": "EXEC dbo.ThemDeTai 'DT7',N'Mạng máy tính','DV1','20260101','20261231';\nSELECT MaDT,MaDV,NgayBD,NgayKT FROM DeTai WHERE MaDT='DT7';",
+        "result": "MaDT|MaDV|NgayBD|NgayKT\nDT7|DV1|2026-01-01|2026-12-31"
+      },
+      {
+        "prompt": "Viết hàm dbo.SoDTNghiemThu(@GV varchar(8)) trả int. Đếm đề tài đã nghiệm thu mà giáo viên từng tham gia.",
+        "sql": "CREATE FUNCTION dbo.SoDTNghiemThu(@GV varchar(8))\nRETURNS int\nAS\nBEGIN\n    RETURN (SELECT COUNT(*)\n            FROM ThamGia t\n            JOIN DeTai d ON d.MaDT=t.MaDT\n            WHERE t.MaGV=@GV AND d.NgayNT IS NOT NULL);\nEND;",
+        "example": "SELECT dbo.SoDTNghiemThu('GV1') AS KetQua;",
+        "result": "KetQua\n2"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho INSERT, UPDATE. Khi ghi đề tài đã nghiệm thu, yêu cầu đề tài có ít nhất một phân công và toàn bộ phân công đã có điểm. Chỉ kiểm tra lúc ghi DeTai. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De23 ON dbo.DeTai\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        WHERE i.NgayNT IS NOT NULL AND (NOT EXISTS(SELECT 1\n        FROM dbo.ThamGia t\n        WHERE t.MaDT=i.MaDT) OR EXISTS(SELECT 1\n        FROM dbo.ThamGia t\n        WHERE t.MaDT=i.MaDT AND t.Diem IS NULL))\n    )\n        THROW 52023, N'Dữ liệu vi phạm quy tắc đề 23.', 1;\nEND;",
+        "example": "UPDATE DeTai SET NgayNT='20261201' WHERE MaDT IN ('DT2','DT6');",
+        "error": 52023,
+        "result": "MaLoiMau\n52023"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Đề 24",
+    "questions": [
+      {
+        "prompt": "Gán GV7 về DV4 nếu giáo viên này đang chưa thuộc đơn vị nào.",
+        "sql": "UPDATE Giaovien SET MaDV='DV4'\nWHERE MaGV='GV7' AND MaDV IS NULL;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Thống kê theo đơn vị số giáo viên có ít nhất một thân nhân là con. Giữ đơn vị có kết quả bằng 0.",
+        "sql": "WITH cha AS (SELECT DISTINCT g.MaGV,g.MaDV\nFROM Giaovien g\nJOIN ThanNhan n ON n.MaGV=g.MaGV\nWHERE n.Quanhe=N'Con') SELECT v.MaDV,COUNT(c.MaGV) AS SoGV\nFROM DonVi v\nLEFT JOIN cha c ON c.MaDV=v.MaDV\nGROUP BY v.MaDV;",
+        "result": "MaDV|SoGV\nDV1|1\nDV2|1\nDV3|0\nDV4|0"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.DanSoTheoGT (@DV varchar(8)). Thống kê số giáo viên theo giới tính trong một đơn vị, giữ nhóm NULL nếu xuất hiện.",
+        "sql": "CREATE PROCEDURE dbo.DanSoTheoGT @DV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT Gioitinh,COUNT(*) AS SoGV\n    FROM Giaovien\n    WHERE MaDV=@DV\n    GROUP BY Gioitinh;\nEND;",
+        "example": "EXEC dbo.DanSoTheoGT 'DV1';",
+        "result": "Gioitinh|SoGV\nNam|1\nNữ|2"
+      },
+      {
+        "prompt": "Viết hàm dbo.ThanNhanTheoNam(@Nam int) trả TABLE. Trả mã giáo viên, tên thân nhân và quan hệ cho thân nhân sinh trong năm đầu vào.",
+        "sql": "CREATE FUNCTION dbo.ThanNhanTheoNam(@Nam int)\nRETURNS TABLE\nAS\nRETURN (\n    SELECT MaGV,HotenTN,Quanhe\n    FROM ThanNhan\n    WHERE YEAR(Ngaysinh)=@Nam\n);",
+        "example": "SELECT * FROM dbo.ThanNhanTheoNam(2012);",
+        "result": "MaGV|HotenTN|Quanhe\nGV1|Minh|Con"
+      },
+      {
+        "prompt": "Viết trigger trên ThanNhan cho INSERT, UPDATE. Trong một phiên thao tác, mỗi giáo viên được khai tối đa ba thân nhân có quan hệ Con. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De24 ON dbo.ThanNhan\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM dbo.ThanNhan\n        WHERE Quanhe=N'Con' AND MaGV IN (SELECT MaGV\n        FROM inserted)\n        GROUP BY MaGV\n        HAVING COUNT(*)>3\n    )\n        THROW 52024, N'Dữ liệu vi phạm quy tắc đề 24.', 1;\nEND;",
+        "example": "INSERT ThanNhan(MaGV,HotenTN,Quanhe) VALUES ('GV1',N'Bé A',N'Con'),('GV1',N'Bé B',N'Con');",
+        "error": 52024,
+        "result": "MaLoiMau\n52024"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Đề 25",
+    "questions": [
+      {
+        "prompt": "Liệt kê họ tên giáo viên nữ sinh từ năm 1990 đến hết năm 1999.",
+        "sql": "SELECT Hoten\nFROM Giaovien\nWHERE Gioitinh=N'Nữ' AND Ngaysinh>='19900101' AND Ngaysinh<'20000101';",
+        "result": "Hoten\nTrần Chi\nHà Giang"
+      },
+      {
+        "prompt": "Giảm 10% lương giáo viên đã biết lương tại DV2 nếu chưa từng làm Chủ nhiệm. Đây là quy tắc giả định của đề.",
+        "sql": "UPDATE g SET Luong=Luong*0.9\nFROM Giaovien g\nWHERE MaDV='DV2' AND Luong IS NOT NULL AND NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaGV=g.MaGV AND t.VaiTro=N'Chủ nhiệm');",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.TongLuong (@DV varchar(8), @Tong decimal(38,2) OUTPUT). Trả tổng lương đã biết của đơn vị qua OUTPUT. Nếu chưa có lương trả 0.",
+        "sql": "CREATE PROCEDURE dbo.TongLuong @DV varchar(8), @Tong decimal(38,2) OUTPUT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT @Tong=COALESCE(SUM(Luong),0)\n    FROM Giaovien\n    WHERE MaDV=@DV;\nEND;",
+        "example": "DECLARE @v decimal(38,2);\nEXEC dbo.TongLuong 'DV1', @v OUTPUT;\nSELECT @v AS TongLuong;",
+        "result": "TongLuong\n48000000.00"
+      },
+      {
+        "prompt": "Viết hàm dbo.MucLuongSauTang(@Luong decimal(14,2), @PhanTram decimal(5,2)) trả decimal(18,2). Trả mức lương sau khi tăng theo phần trăm. Tham số NULL hoặc âm trả NULL.",
+        "sql": "CREATE FUNCTION dbo.MucLuongSauTang(@Luong decimal(14,2), @PhanTram decimal(5,2))\nRETURNS decimal(18,2)\nAS\nBEGIN\n    RETURN (SELECT CASE WHEN @Luong>=0 AND @PhanTram>=0 THEN @Luong*(1+@PhanTram/100) END);\nEND;",
+        "example": "SELECT dbo.MucLuongSauTang(15000000,5) AS KetQua;",
+        "result": "KetQua\n15750000.00"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho UPDATE. Giả sử MaGV cố định. Một lần tăng lương không được vượt 20% so với lương cũ đã biết; xét các dòng có cả hai mức lương. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De25 ON dbo.Giaovien\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN deleted d ON i.MaGV=d.MaGV\n        WHERE i.Luong>d.Luong*1.2\n    )\n        THROW 52025, N'Dữ liệu vi phạm quy tắc đề 25.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET Luong=Luong*1.25 WHERE MaDV='DV1';",
+        "error": 52025,
+        "result": "MaLoiMau\n52025"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "title": "Đề 26",
+    "questions": [
+      {
+        "prompt": "Tìm mã giáo viên có ít nhất hai thân nhân.",
+        "sql": "SELECT MaGV\nFROM ThanNhan\nGROUP BY MaGV\nHAVING COUNT(*)>=2;",
+        "result": "MaGV\nGV1"
+      },
+      {
+        "prompt": "Tìm đơn vị có giáo viên nhưng chưa có giáo viên nào của đơn vị tham gia đề tài do chính đơn vị quản lý.",
+        "sql": "SELECT v.MaDV\nFROM DonVi v\nWHERE EXISTS (SELECT 1\nFROM Giaovien g\nWHERE g.MaDV=v.MaDV) AND NOT EXISTS (SELECT 1\nFROM Giaovien g\nJOIN ThamGia t ON t.MaGV=g.MaGV\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE g.MaDV=v.MaDV AND d.MaDV=v.MaDV);",
+        "result": "MaDV"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.ChuyenDV (@GV varchar(8), @Moi varchar(8)). Chuyển một giáo viên sang đơn vị đã tồn tại. Báo lỗi nếu thiếu đơn vị hoặc giáo viên; chỉ cập nhật Giaovien.",
+        "sql": "CREATE PROCEDURE dbo.ChuyenDV @GV varchar(8), @Moi varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF NOT EXISTS(SELECT 1\n    FROM DonVi\n    WHERE MaDV=@Moi) THROW 51001,N'Thiếu đơn vị',1;\n    UPDATE Giaovien SET MaDV=@Moi\n    WHERE MaGV=@GV;\n    IF @@ROWCOUNT=0 THROW 51002,N'Thiếu giáo viên',1;\nEND;",
+        "example": "EXEC dbo.ChuyenDV 'GV7','DV4';\nSELECT MaDV FROM Giaovien WHERE MaGV='GV7';",
+        "result": "MaDV\nDV4"
+      },
+      {
+        "prompt": "Viết hàm dbo.DaLamNoiBo(@GV varchar(8)) trả bit. Trả 1 nếu giáo viên từng tham gia ít nhất một đề tài do đơn vị mình quản lý; còn lại trả 0.",
+        "sql": "CREATE FUNCTION dbo.DaLamNoiBo(@GV varchar(8))\nRETURNS bit\nAS\nBEGIN\n    RETURN (SELECT CASE WHEN EXISTS(SELECT 1\n            FROM Giaovien g\n            JOIN ThamGia t ON t.MaGV=g.MaGV\n            JOIN DeTai d ON d.MaDT=t.MaDT\n            WHERE g.MaGV=@GV AND g.MaDV=d.MaDV) THEN 1 ELSE 0 END);\nEND;",
+        "example": "SELECT dbo.DaLamNoiBo('GV4') AS KetQua;",
+        "result": "KetQua\n1"
+      },
+      {
+        "prompt": "Viết trigger trên Giaovien cho UPDATE. Chặn chuyển trưởng đơn vị sang đơn vị khác hoặc về NULL khi người đó vẫn còn đứng tên trưởng đơn vị. Giả sử MaGV cố định. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De26 ON dbo.Giaovien\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN dbo.DonVi v ON v.MaTDV=i.MaGV\n        WHERE i.MaDV IS NULL OR i.MaDV<>v.MaDV\n    )\n        THROW 52026, N'Dữ liệu vi phạm quy tắc đề 26.', 1;\nEND;",
+        "example": "UPDATE Giaovien SET MaDV='DV4' WHERE MaDV='DV1';",
+        "error": 52026,
+        "result": "MaLoiMau\n52026"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "title": "Đề 27",
+    "questions": [
+      {
+        "prompt": "Đặt ngày nghiệm thu DT2 thành 15/12/2026 nếu đề tài chưa nghiệm thu.",
+        "sql": "UPDATE DeTai SET NgayNT='20261215'\nWHERE MaDT='DT2' AND NgayNT IS NULL;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Xóa phân công vai trò Thành viên trên các đề tài đã nghiệm thu sau hạn; giữ Chủ nhiệm.",
+        "sql": "DELETE t\nFROM ThamGia t\nJOIN DeTai d ON d.MaDT=t.MaDT\nWHERE t.VaiTro=N'Thành viên' AND d.NgayNT>d.NgayKT;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.GhiNhanNT (@DT varchar(8), @Ngay date). Nghiệm thu đề tài đúng một lần, ngày nhập không được sớm hơn ngày bắt đầu. Báo lỗi nếu không thỏa.",
+        "sql": "CREATE PROCEDURE dbo.GhiNhanNT @DT varchar(8), @Ngay date\nAS\nBEGIN\n    SET NOCOUNT ON;\n    UPDATE DeTai SET NgayNT=@Ngay\n    WHERE MaDT=@DT AND NgayNT IS NULL AND @Ngay>=NgayBD;\n    IF @@ROWCOUNT=0 THROW 51001,N'Không thể nghiệm thu',1;\nEND;",
+        "example": "EXEC dbo.GhiNhanNT 'DT2','20260610';\nSELECT NgayNT FROM DeTai WHERE MaDT='DT2';",
+        "result": "NgayNT\n2026-06-10"
+      },
+      {
+        "prompt": "Viết hàm dbo.HanCuoi(@DV varchar(8)) trả date. Trả ngày kết thúc dự kiến muộn nhất trong các đề tài chưa nghiệm thu của đơn vị, không có ngày trả NULL.",
+        "sql": "CREATE FUNCTION dbo.HanCuoi(@DV varchar(8))\nRETURNS date\nAS\nBEGIN\n    RETURN (SELECT MAX(NgayKT)\n            FROM DeTai\n            WHERE MaDV=@DV AND NgayNT IS NULL);\nEND;",
+        "example": "SELECT dbo.HanCuoi('DV1') AS KetQua;",
+        "result": "KetQua\n2026-12-31"
+      },
+      {
+        "prompt": "Viết trigger trên ThamGia cho DELETE. Cấm rút phân công Chủ nhiệm của đề tài đã nghiệm thu, nhưng cho phép rút một Thành viên. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De27 ON dbo.ThamGia\nAFTER DELETE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM deleted x\n        JOIN dbo.DeTai d ON d.MaDT=x.MaDT\n        WHERE d.NgayNT IS NOT NULL AND x.VaiTro=N'Chủ nhiệm'\n    )\n        THROW 52027, N'Dữ liệu vi phạm quy tắc đề 27.', 1;\nEND;",
+        "example": "DELETE FROM ThamGia WHERE MaDT='DT3';",
+        "error": 52027,
+        "result": "MaLoiMau\n52027"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "title": "Đề 28",
+    "questions": [
+      {
+        "prompt": "Tìm các đơn vị chưa ghi trưởng đơn vị và hiển thị cả địa điểm.",
+        "sql": "SELECT MaDV, TenDV, DiaDiem\nFROM DonVi\nWHERE MaTDV IS NULL;",
+        "result": "MaDV|TenDV|DiaDiem\nDV4|Hóa học|Huế"
+      },
+      {
+        "prompt": "Tìm mọi giáo viên có nhiều lượt tham gia nhất trong từng đơn vị. Xét cả người chưa có lượt, bỏ giáo viên chưa thuộc đơn vị.",
+        "sql": "WITH s AS (SELECT g.MaDV,g.MaGV,COUNT(t.MaDT) AS N\nFROM Giaovien g\nLEFT JOIN ThamGia t ON t.MaGV=g.MaGV\nWHERE g.MaDV IS NOT NULL\nGROUP BY g.MaDV,g.MaGV), h AS (SELECT *,DENSE_RANK() OVER(PARTITION BY MaDV\nORDER BY N DESC) AS Bac\nFROM s) SELECT MaDV,MaGV,N\nFROM h\nWHERE Bac=1;",
+        "result": "MaDV|MaGV|N\nDV1|GV1|4\nDV2|GV4|2\nDV3|GV6|1"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.TopDiem (@DT varchar(8), @K int). Trả tối đa K người đã có điểm trong đề tài, điểm giảm dần, trùng điểm thì mã tăng. Báo lỗi nếu K NULL hoặc dưới 1.",
+        "sql": "CREATE PROCEDURE dbo.TopDiem @DT varchar(8), @K int\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF @K IS NULL OR @K<1 THROW 51001,N'K phải dương',1;\n    SELECT TOP (@K) MaGV,Diem\n    FROM ThamGia\n    WHERE MaDT=@DT AND Diem IS NOT NULL\n    ORDER BY Diem DESC,MaGV;\nEND;",
+        "example": "EXEC dbo.TopDiem 'DT1',2;",
+        "result": "MaGV|Diem\nGV1|9.0\nGV2|8.0"
+      },
+      {
+        "prompt": "Viết hàm dbo.DongHangDau(@DT varchar(8)) trả TABLE. Trả toàn bộ người có điểm cao nhất đã biết của đề tài, kèm họ tên và điểm.",
+        "sql": "CREATE FUNCTION dbo.DongHangDau(@DT varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT g.MaGV,g.Hoten,t.Diem\n    FROM ThamGia t\n    JOIN Giaovien g ON g.MaGV=t.MaGV\n    WHERE t.MaDT=@DT AND t.Diem=(SELECT MAX(Diem)\n    FROM ThamGia\n    WHERE MaDT=@DT)\n);",
+        "example": "SELECT * FROM dbo.DongHangDau('DT3');",
+        "result": "MaGV|Hoten|Diem\nGV1|Nguyễn An|9.0\nGV4|Đỗ Dũng|9.0"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho UPDATE. Giả sử MaDT cố định. Cấm đổi đơn vị quản lý của đề tài đã có phân công, kể cả khi chuyển sang hoặc từ NULL. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De28 ON dbo.DeTai\nAFTER UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted i\n        JOIN deleted d ON d.MaDT=i.MaDT\n        WHERE EXISTS(SELECT 1\n        FROM dbo.ThamGia t\n        WHERE t.MaDT=i.MaDT) AND (i.MaDV<>d.MaDV OR (i.MaDV IS NULL AND d.MaDV IS NOT NULL) OR (d.MaDV IS NULL AND i.MaDV IS NOT NULL))\n    )\n        THROW 52028, N'Dữ liệu vi phạm quy tắc đề 28.', 1;\nEND;",
+        "example": "UPDATE DeTai SET MaDV=NULL WHERE MaDT IN ('DT2','DT6');",
+        "error": 52028,
+        "result": "MaLoiMau\n52028"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "title": "Đề 29",
+    "questions": [
+      {
+        "prompt": "Xóa phân công của GV3 ở DT1 chỉ khi điểm dưới 8.",
+        "sql": "DELETE\nFROM ThamGia\nWHERE MaGV='GV3' AND MaDT='DT1' AND Diem<8;",
+        "result": "SoDongThayDoi\n1"
+      },
+      {
+        "prompt": "Liệt kê đề tài mà trưởng đơn vị quản lý chưa tham gia, chỉ xét đơn vị có trưởng đơn vị.",
+        "sql": "SELECT d.MaDT,d.TenDT,v.MaTDV\nFROM DeTai d\nJOIN DonVi v ON v.MaDV=d.MaDV\nWHERE v.MaTDV IS NOT NULL AND NOT EXISTS (SELECT 1\nFROM ThamGia t\nWHERE t.MaDT=d.MaDT AND t.MaGV=v.MaTDV);",
+        "result": "MaDT|TenDT|MaTDV\nDT6|Hình học|GV4"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.RutKhoiDT (@GV varchar(8), @DT varchar(8)). Rút một giáo viên khỏi đề tài chỉ khi chưa có điểm và đề tài chưa nghiệm thu. Báo lỗi nếu không xóa được.",
+        "sql": "CREATE PROCEDURE dbo.RutKhoiDT @GV varchar(8), @DT varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    DELETE t\n    FROM ThamGia t\n    JOIN DeTai d ON d.MaDT=t.MaDT\n    WHERE t.MaGV=@GV AND t.MaDT=@DT AND t.Diem IS NULL AND d.NgayNT IS NULL;\n    IF @@ROWCOUNT=0 THROW 51001,N'Không thể rút',1;\nEND;",
+        "example": "EXEC dbo.RutKhoiDT 'GV4','DT2';\nSELECT COUNT(*) AS ConLai FROM ThamGia WHERE MaGV='GV4' AND MaDT='DT2';",
+        "result": "ConLai\n0"
+      },
+      {
+        "prompt": "Viết hàm dbo.DTTruongDonVi(@DV varchar(8)) trả TABLE. Trả các đề tài do đơn vị quản lý mà trưởng đơn vị có tham gia, cùng vai trò của người đó.",
+        "sql": "CREATE FUNCTION dbo.DTTruongDonVi(@DV varchar(8))\nRETURNS TABLE\nAS\nRETURN (\n    SELECT d.MaDT,d.TenDT,t.VaiTro\n    FROM DonVi v\n    JOIN DeTai d ON d.MaDV=v.MaDV\n    JOIN ThamGia t ON t.MaDT=d.MaDT AND t.MaGV=v.MaTDV\n    WHERE v.MaDV=@DV\n);",
+        "example": "SELECT * FROM dbo.DTTruongDonVi('DV1');",
+        "result": "MaDT|TenDT|VaiTro\nDT1|Kho dữ liệu|Chủ nhiệm\nDT2|Tối ưu truy vấn|Chủ nhiệm\nDT5|Dữ liệu mở|Thành viên"
+      },
+      {
+        "prompt": "Viết trigger trên DonVi cho INSERT, UPDATE. Ngày nhận chức và mã trưởng đơn vị phải cùng NULL hoặc cùng có giá trị. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De29 ON dbo.DonVi\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE (NgayNC IS NULL AND MaTDV IS NOT NULL) OR (NgayNC IS NOT NULL AND MaTDV IS NULL)\n    )\n        THROW 52029, N'Dữ liệu vi phạm quy tắc đề 29.', 1;\nEND;",
+        "example": "UPDATE DonVi SET NgayNC=NULL WHERE MaDV IN ('DV1','DV2');",
+        "error": 52029,
+        "result": "MaLoiMau\n52029"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "title": "Đề 30",
+    "questions": [
+      {
+        "prompt": "Liệt kê mã đề tài có cả phân công đã chấm lẫn chưa chấm; tập kết quả có thể rỗng.",
+        "sql": "SELECT MaDT\nFROM ThamGia\nGROUP BY MaDT\nHAVING COUNT(Diem)>0 AND COUNT(Diem)<COUNT(*);",
+        "result": "MaDT"
+      },
+      {
+        "prompt": "Với từng đề tài đã nghiệm thu, xuất tên, điểm trung bình đã biết và số thành viên chưa chấm. Đề tài rỗng có số chưa chấm bằng 0.",
+        "sql": "SELECT d.MaDT,d.TenDT,AVG(t.Diem) AS DiemTB,COUNT(t.MaGV)-COUNT(t.Diem) AS ChuaCham\nFROM DeTai d\nLEFT JOIN ThamGia t ON t.MaDT=d.MaDT\nWHERE d.NgayNT IS NOT NULL\nGROUP BY d.MaDT,d.TenDT;",
+        "result": "MaDT|TenDT|DiemTB|ChuaCham\nDT1|Kho dữ liệu|8.000000|0\nDT3|Mô hình số|9.000000|0"
+      },
+      {
+        "prompt": "Viết thủ tục dbo.TongKetDV (@DV varchar(8)). Trả một dòng cho đơn vị đầu vào cùng số đề tài đã nghiệm thu, số chưa nghiệm thu; đơn vị không có đề tài trả 0 và 0.",
+        "sql": "CREATE PROCEDURE dbo.TongKetDV @DV varchar(8)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT v.MaDV,COUNT(d.NgayNT) AS DaNT,COUNT(d.MaDT)-COUNT(d.NgayNT) AS ChuaNT\n    FROM DonVi v\n    LEFT JOIN DeTai d ON d.MaDV=v.MaDV\n    WHERE v.MaDV=@DV\n    GROUP BY v.MaDV;\nEND;",
+        "example": "EXEC dbo.TongKetDV 'DV4';",
+        "result": "MaDV|DaNT|ChuaNT\nDV4|0|0"
+      },
+      {
+        "prompt": "Viết hàm dbo.TyLeDaCham(@DT varchar(8)) trả decimal(6,2). Trả phần trăm phân công đã có điểm, làm tròn hai số thập phân. Đề tài không có phân công trả NULL.",
+        "sql": "CREATE FUNCTION dbo.TyLeDaCham(@DT varchar(8))\nRETURNS decimal(6,2)\nAS\nBEGIN\n    RETURN (SELECT 100.0*COUNT(Diem)/NULLIF(COUNT(*),0)\n            FROM ThamGia\n            WHERE MaDT=@DT);\nEND;",
+        "example": "SELECT dbo.TyLeDaCham('DT1') AS KetQua;",
+        "result": "KetQua\n100.00"
+      },
+      {
+        "prompt": "Viết trigger trên DeTai cho INSERT, UPDATE. Theo quy tắc bài này, đề tài loại Cấp bộ phải có đơn vị quản lý, ngày bắt đầu và ngày kết thúc dự kiến. Xử lý lệnh tác động nhiều dòng.",
+        "sql": "CREATE TRIGGER dbo.tr_De30 ON dbo.DeTai\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    IF EXISTS (\n        SELECT 1\n        FROM inserted\n        WHERE LoaiDT=N'Cấp bộ' AND (MaDV IS NULL OR NgayBD IS NULL OR NgayKT IS NULL)\n    )\n        THROW 52030, N'Dữ liệu vi phạm quy tắc đề 30.', 1;\nEND;",
+        "example": "UPDATE DeTai SET NgayKT=NULL WHERE LoaiDT=N'Cấp bộ';",
+        "error": 52030,
+        "result": "MaLoiMau\n52030"
+      }
+    ]
+  }
+]

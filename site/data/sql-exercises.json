@@ -1,0 +1,266 @@
+[
+  {
+    "id": "phong-pb01",
+    "title": "Nhân viên phòng PB01",
+    "level": "Cơ bản",
+    "page": 46,
+    "prompt": "Liệt kê MaNV, HoTen của nhân viên thuộc PB01.",
+    "sql": "SELECT MaNV, HoTen\nFROM NhanVien\nWHERE MaPB = 'PB01';",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Đọc các dòng của NhanVien.",
+      "Giữ dòng có đúng mã phòng rồi lấy hai cột theo thứ tự đề bài."
+    ],
+    "mistake": "Lọc theo tên phòng khi chỉ có MaPB trong NhanVien.",
+    "ordered": false
+  },
+  {
+    "id": "luong-desc",
+    "title": "Sắp xếp theo lương",
+    "level": "Cơ bản",
+    "page": 69,
+    "prompt": "Liệt kê MaNV, Luong theo lương giảm dần. Khi bằng lương, xếp mã tăng dần.",
+    "sql": "SELECT MaNV, Luong\nFROM NhanVien\nORDER BY Luong DESC, MaNV ASC;",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Chọn mã và lương từ NhanVien.",
+      "Đặt Luong DESC làm khóa thứ nhất, MaNV ASC làm khóa phụ."
+    ],
+    "mistake": "Thiếu điều kiện phá hòa khi nhiều người cùng mức lương.",
+    "ordered": true
+  },
+  {
+    "id": "dem-phong",
+    "title": "Số nhân viên từng phòng",
+    "level": "Cơ bản",
+    "page": 106,
+    "prompt": "Cho biết MaPB và số nhân viên thuộc từng mã phòng đang có nhân viên.",
+    "sql": "SELECT MaPB, COUNT(*) AS SoNV\nFROM NhanVien\nGROUP BY MaPB;",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Nhóm các dòng có cùng MaPB.",
+      "COUNT(*) đếm tất cả dòng trong từng nhóm."
+    ],
+    "mistake": "COUNT(MaNGS) bỏ qua người có MaNGS bằng NULL.",
+    "ordered": false
+  },
+  {
+    "id": "khong-ngs",
+    "title": "Người chưa có giám sát",
+    "level": "Cơ bản",
+    "page": 62,
+    "prompt": "Liệt kê MaNV, HoTen của các nhân viên có MaNGS bằng NULL.",
+    "sql": "SELECT MaNV, HoTen\nFROM NhanVien\nWHERE MaNGS IS NULL;",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Chọn mã và họ tên.",
+      "Dùng IS NULL để kiểm tra dữ liệu chưa có người giám sát."
+    ],
+    "mistake": "Phép so sánh = NULL trả về UNKNOWN.",
+    "ordered": false
+  },
+  {
+    "id": "nam-sinh",
+    "title": "Nhân viên sinh trong năm 1992",
+    "level": "Cơ bản",
+    "page": 60,
+    "prompt": "Liệt kê MaNV, NgaySinh của người sinh năm 1992.",
+    "sql": "SELECT MaNV, NgaySinh\nFROM NhanVien\nWHERE NgaySinh >= '1992-01-01'\n  AND NgaySinh < '1993-01-01';",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Mốc đầu năm thuộc khoảng cần lấy.",
+      "Mốc đầu năm sau không thuộc khoảng, kể cả khi trường có giờ."
+    ],
+    "mistake": "Chỉ ghi hai chữ số năm có thể dẫn đến diễn giải sai.",
+    "ordered": false
+  },
+  {
+    "id": "diachi",
+    "title": "Địa chỉ khác nhau",
+    "level": "Cơ bản",
+    "page": 51,
+    "prompt": "Lấy danh sách Diachi khác nhau của nhân viên.",
+    "sql": "SELECT DISTINCT Diachi\nFROM NhanVien;",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Chọn một cột địa chỉ.",
+      "DISTINCT loại trùng trên các cột xuất hiện trong SELECT."
+    ],
+    "mistake": "Thêm MaNV vào SELECT khiến mỗi dòng trở thành khác nhau.",
+    "ordered": false
+  },
+  {
+    "id": "noi-phong",
+    "title": "Nhân viên và tên phòng",
+    "level": "Nâng cao",
+    "page": 84,
+    "prompt": "Đưa ra MaNV, HoTen, TenPB tương ứng của mỗi nhân viên.",
+    "sql": "SELECT n.MaNV, n.HoTen, p.TenPB\nFROM NhanVien AS n\nJOIN PhongBan AS p ON n.MaPB = p.MaPB;",
+    "tables": [
+      "NhanVien",
+      "PhongBan"
+    ],
+    "steps": [
+      "Đặt bí danh n cho nhân viên và p cho phòng ban.",
+      "Ghép theo mã phòng chung. Lấy tên phòng từ p."
+    ],
+    "mistake": "Bỏ ON tạo tích Descartes.",
+    "ordered": false
+  },
+  {
+    "id": "truong-phong",
+    "title": "Tìm các trưởng phòng",
+    "level": "Nâng cao",
+    "page": 79,
+    "prompt": "Đưa ra MaNV, HoTen của các nhân viên là trưởng phòng.",
+    "sql": "SELECT MaNV, HoTen\nFROM NhanVien\nWHERE MaNV IN (SELECT MaTP FROM PhongBan);",
+    "tables": [
+      "NhanVien",
+      "PhongBan"
+    ],
+    "steps": [
+      "Truy vấn trong trả về các MaTP.",
+      "Truy vấn ngoài giữ người có MaNV thuộc tập này."
+    ],
+    "mistake": "So MaNV với MaPB thay vì MaTP.",
+    "ordered": false
+  },
+  {
+    "id": "giam-sat",
+    "title": "Tìm người giám sát",
+    "level": "Nâng cao",
+    "page": 86,
+    "prompt": "Đưa ra MaNV, HoTen của những nhân viên đang giám sát ít nhất một người trong tập dữ liệu thực hành.",
+    "sql": "SELECT n.MaNV, n.HoTen\nFROM NhanVien AS n\nWHERE EXISTS (\n  SELECT 1 FROM NhanVien AS e\n  WHERE e.MaNGS = n.MaNV\n);",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Xét từng nhân viên n.",
+      "Tìm dòng e ghi n.MaNV làm mã người giám sát.",
+      "EXISTS giữ người nếu có ít nhất một dòng như vậy."
+    ],
+    "mistake": "Điều kiện n.MaNGS IS NOT NULL tìm người được giám sát.",
+    "ordered": false
+  },
+  {
+    "id": "bang-luong",
+    "title": "Lương trùng người ở PB01",
+    "level": "Nâng cao",
+    "page": 87,
+    "prompt": "Đưa ra MaNV, HoTen của các nhân viên có lương bằng lương của ít nhất một người ở PB01, kể cả người ở PB01.",
+    "sql": "SELECT MaNV, HoTen\nFROM NhanVien\nWHERE Luong IN (\n  SELECT Luong FROM NhanVien WHERE MaPB = 'PB01'\n);",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Lọc phòng PB01 trong truy vấn con để lấy các mức lương.",
+      "Kiểm tra từng nhân viên bằng IN. Trong T-SQL có thể dùng = ANY."
+    ],
+    "mistake": "Dùng = với truy vấn con trả về nhiều dòng.",
+    "ordered": false
+  },
+  {
+    "id": "loc-nhom",
+    "title": "Phòng có nhiều nhân viên",
+    "level": "Nâng cao",
+    "page": 109,
+    "prompt": "Đưa ra MaPB và số nhân viên của những phòng có từ ba nhân viên trong bộ ảnh thực hành.",
+    "sql": "SELECT MaPB, COUNT(*) AS SoNV\nFROM NhanVien\nGROUP BY MaPB\nHAVING COUNT(*) >= 3;",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Tách các dòng theo MaPB.",
+      "HAVING giữ nhóm đạt ngưỡng, sau đó xuất mã và số đếm."
+    ],
+    "mistake": "Đặt COUNT(*) vào WHERE.",
+    "ordered": false
+  },
+  {
+    "id": "luong-max",
+    "title": "Đồng hạng cao nhất từng phòng",
+    "level": "Khó",
+    "page": 116,
+    "prompt": "Đưa ra MaNV, MaPB, Luong của mọi nhân viên có lương cao nhất trong phòng mình.",
+    "sql": "SELECT n.MaNV, n.MaPB, n.Luong\nFROM NhanVien AS n\nWHERE n.Luong = (\n  SELECT MAX(e.Luong) FROM NhanVien AS e\n  WHERE e.MaPB = n.MaPB\n);",
+    "tables": [
+      "NhanVien"
+    ],
+    "steps": [
+      "Mỗi dòng n cung cấp mã phòng cho truy vấn con.",
+      "MAX chỉ xét đồng nghiệp trong phòng n.MaPB.",
+      "Phép so sánh bằng giữ lại tất cả người đồng hạng."
+    ],
+    "mistake": "Thiếu điều kiện tương quan sẽ tìm người lương cao nhất toàn công ty.",
+    "ordered": false
+  },
+  {
+    "id": "phong-dong",
+    "title": "Các phòng đông nhất",
+    "level": "Khó",
+    "page": 117,
+    "prompt": "Liệt kê MaPB, số nhân viên của tất cả phòng có số nhân viên nhiều nhất. Tính cả phòng rỗng nếu có.",
+    "sql": "WITH Dem AS (\n  SELECT p.MaPB, COUNT(n.MaNV) AS SoNV\n  FROM PhongBan AS p LEFT JOIN NhanVien AS n ON n.MaPB = p.MaPB\n  GROUP BY p.MaPB\n)\nSELECT MaPB, SoNV FROM Dem\nWHERE SoNV = (SELECT MAX(SoNV) FROM Dem);",
+    "tables": [
+      "NhanVien",
+      "PhongBan"
+    ],
+    "steps": [
+      "LEFT JOIN giữ mọi phòng. COUNT(n.MaNV) bằng 0 khi không có người.",
+      "Đặt tên kết quả gom nhóm là Dem; CTE là cú pháp bổ sung.",
+      "So từng số đếm với MAX trên tất cả nhóm để giữ đồng hạng."
+    ],
+    "mistake": "Dùng COUNT(*) trên nối trái đếm nhầm phòng rỗng thành một người.",
+    "ordered": false
+  },
+  {
+    "id": "khong-quanly",
+    "title": "Trưởng phòng không giám sát ai",
+    "level": "Khó",
+    "page": 81,
+    "prompt": "Liệt kê MaNV, HoTen của trưởng phòng không có nhân viên nào trong bộ ảnh ghi họ là người giám sát.",
+    "sql": "SELECT n.MaNV, n.HoTen\nFROM NhanVien AS n\nWHERE EXISTS (SELECT 1 FROM PhongBan AS p WHERE p.MaTP = n.MaNV)\n  AND NOT EXISTS (SELECT 1 FROM NhanVien AS e WHERE e.MaNGS = n.MaNV);",
+    "tables": [
+      "NhanVien",
+      "PhongBan"
+    ],
+    "steps": [
+      "EXISTS kiểm tra vai trò trưởng phòng.",
+      "NOT EXISTS phát hiện không có bản ghi cấp dưới cùng mã người giám sát."
+    ],
+    "mistake": "NOT IN với tập MaNGS có NULL có thể làm mất toàn bộ kết quả.",
+    "ordered": false
+  },
+  {
+    "id": "chia-luong",
+    "title": "Đủ mọi mức lương của PB03",
+    "level": "Khó",
+    "page": 97,
+    "prompt": "Liệt kê MaPB của các phòng có đủ mọi mức lương khác NULL xuất hiện tại PB03. Đây là bài vận dụng phép chia trên dữ liệu thực hành.",
+    "sql": "SELECT p.MaPB\nFROM PhongBan AS p\nWHERE NOT EXISTS (\n  SELECT 1 FROM NhanVien AS mau\n  WHERE mau.MaPB = 'PB03' AND mau.Luong IS NOT NULL\n    AND NOT EXISTS (\n      SELECT 1 FROM NhanVien AS n\n      WHERE n.MaPB = p.MaPB AND n.Luong = mau.Luong\n    )\n);",
+    "tables": [
+      "NhanVien",
+      "PhongBan"
+    ],
+    "steps": [
+      "Đọc từng phòng p.",
+      "Tìm một mức lương mẫu của PB03 mà p còn thiếu.",
+      "Nếu không tìm thấy phản ví dụ thì p thỏa tất cả mức lương. Nếu tập mẫu rỗng, mọi phòng đều thỏa."
+    ],
+    "mistake": "Đếm số nhân viên mà quên một mức lương có thể lặp lại.",
+    "ordered": false
+  }
+]
