@@ -1,6 +1,178 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18394d"><title>Database Study Hub · Cơ sở dữ liệu</title><link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="curriculum.css"><link rel="stylesheet" href="vendor/lab/codemirror.css"><link rel="stylesheet" href="practice.css"></head>
-<body><a class="skip" href="#content">Đến nội dung</a><aside id="sidebar"><a href="#home" class="brand"><img src="mark.svg" alt=""><span>Database<b>Study Hub</b></span></a><nav id="menu" aria-label="Điều hướng chính"></nav><div class="sidefoot"><span class="course-code">03EG</span><span>Học phần Cơ sở dữ liệu</span></div></aside>
-<div id="shell"><header id="top"><button id="hamb" aria-label="Mở điều hướng">☰</button><div class="crumb">Không gian học tập <span>/</span> <strong id="crumb">Tổng quan</strong></div><button class="searchbar" id="search"><span data-icon="search"></span>Tìm kiếm kiến thức… <kbd>Ctrl K</kbd></button></header><main id="content" tabindex="-1"></main></div>
-<dialog id="finder"><form method="dialog"><h2>Tìm kiếm kiến thức</h2><button aria-label="Đóng">×</button></form><input id="query" placeholder="Nhập chủ đề, cú pháp hoặc nội dung bài giảng…" aria-label="Từ khóa"><div id="hits"></div></dialog><script type="module" src="app.js"></script></body></html>
-
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#18394d">
+  <title>Database Study Hub · Cơ sở dữ liệu</title>
+  <meta name="description" content="Ôn tập học phần Cơ sở dữ liệu 03EG: 13 bài đề cương, tra cứu cú pháp SQL Server, thực hành SQL Playground, 30 đề luyện tập, trắc nghiệm và tài liệu PDF.">
+  <link rel="canonical" href="https://cosodulieu.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cosodulieu.vercel.app/">
+  <meta property="og:site_name" content="Database Study Hub">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Database Study Hub · Ôn tập Cơ sở dữ liệu 03EG">
+  <meta property="og:description" content="Ôn tập học phần Cơ sở dữ liệu 03EG: 13 bài đề cương, tra cứu cú pháp SQL Server, thực hành SQL Playground, 30 đề luyện tập, trắc nghiệm và tài liệu PDF.">
+  <meta property="og:image" content="https://cosodulieu.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Database Study Hub - Ôn tập học phần Cơ sở dữ liệu 03EG">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Database Study Hub · Ôn tập Cơ sở dữ liệu 03EG">
+  <meta name="twitter:description" content="Ôn tập học phần Cơ sở dữ liệu 03EG: 13 bài đề cương, tra cứu cú pháp SQL Server, thực hành SQL Playground, 30 đề luyện tập, trắc nghiệm và tài liệu PDF.">
+  <meta name="twitter:image" content="https://cosodulieu.vercel.app/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="curriculum.css">
+  <link rel="stylesheet" href="vendor/lab/codemirror.css">
+  <link rel="stylesheet" href="practice.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Database Study Hub · Cơ sở dữ liệu",
+    "url": "https://cosodulieu.vercel.app/",
+    "description": "Ôn tập học phần Cơ sở dữ liệu 03EG: 13 bài đề cương, tra cứu cú pháp SQL Server, thực hành SQL Playground, 30 đề luyện tập, trắc nghiệm và tài liệu PDF.",
+    "inLanguage": "vi",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Database Study Hub",
+      "url": "https://cosodulieu.vercel.app/",
+      "logo": "https://cosodulieu.vercel.app/og-image.png"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Đến nội dung</a>
+  <aside id="sidebar">
+    <a href="#home" class="brand"><img src="mark.svg" alt=""><span>Database<b>Study Hub</b></span></a>
+    <nav id="menu" aria-label="Điều hướng chính">
+      <section>
+        <h2>Học tập</h2>
+        <a href="#home" aria-current="page">Tổng quan</a>
+        <a href="#outline">Đề cương ôn tập</a>
+        <a href="#theory">Chuyên đề lý thuyết</a>
+        <a href="#reference">Tra cứu cú pháp</a>
+      </section>
+      <section>
+        <h2>Thực hành</h2>
+        <a href="#lab">SQL Playground</a>
+        <a href="#papers">30 đề SQL Server</a>
+        <a href="#join">Lab nối bảng</a>
+        <a href="#exercises">Bài tập truy vấn</a>
+        <a href="#tsql">Lập trình T-SQL</a>
+        <a href="#schema">Sơ đồ dữ liệu</a>
+        <a href="#simulation">Mô phỏng</a>
+        <a href="#algebra">Đại số quan hệ</a>
+        <a href="#normal">Chuẩn hóa</a>
+        <a href="#quiz">Trắc nghiệm &amp; thi thử</a>
+      </section>
+      <section>
+        <h2>Tài nguyên</h2>
+        <a href="#library">Thư viện tài liệu</a>
+      </section>
+    </nav>
+    <div class="sidefoot"><span class="course-code">03EG</span><span>Học phần Cơ sở dữ liệu</span></div>
+  </aside>
+  <div id="shell">
+    <header id="top">
+      <button id="hamb" aria-label="Mở điều hướng">☰</button>
+      <div class="crumb">Không gian học tập <span>/</span> <strong id="crumb">Tổng quan</strong></div>
+      <button class="searchbar" id="search"><span data-icon="search"></span>Tìm kiếm kiến thức… <kbd>Ctrl K</kbd></button>
+    </header>
+    <main id="content" tabindex="-1">
+      <div>
+        <header class="pagehead">
+          <h1>Tổng quan học tập</h1>
+          <p>Theo dõi tiến độ và tiếp tục ôn tập học phần Cơ sở dữ liệu 03EG trên SQL Server.</p>
+        </header>
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyeline"><i></i> HỌC PHẦN 03EG</span>
+            <h2>Ôn tập Cơ sở dữ liệu</h2>
+            <p>13 bài theo đề cương · 4 tín chỉ · SQL Server</p>
+            <a class="start" href="#outline/1.1">Bắt đầu ôn tập</a>
+          </div>
+          <img src="database.svg" alt="" class="hero-art">
+        </section>
+        <div class="numbers">
+          <a href="#outline"><span class="tile mint" aria-hidden="true">45</span><span><strong>45</strong><small>Mục trong đề cương</small></span></a>
+          <a href="#papers"><span class="tile blue" aria-hidden="true">30</span><span><strong>30</strong><small>Đề luyện SQL Server (150 câu)</small></span></a>
+          <a href="#quiz"><span class="tile amber" aria-hidden="true">84</span><span><strong>84</strong><small>Câu trắc nghiệm tự luyện</small></span></a>
+          <a href="#library"><span class="tile purple" aria-hidden="true">7</span><span><strong>680</strong><small>Trang tài liệu PDF gốc</small></span></a>
+        </div>
+        <div class="homecols">
+          <section class="panel topics">
+            <div class="panelhead">
+              <div>
+                <h2>Lộ trình ôn tập</h2>
+                <p>13 bài học và 45 mục theo đúng thứ tự đề cương học phần 03EG</p>
+              </div>
+              <a href="#outline">Xem tất cả</a>
+            </div>
+            <a class="topicrow" href="#outline/1.1">
+              <span><small>BÀI 01</small><b>Các khái niệm cơ bản và Mô hình thực thể liên kết</b><em>8 mục kiến thức · Mô hình ER, thành phần và cách xây dựng</em></span>
+              <span class="chev">›</span>
+            </a>
+            <a class="topicrow" href="#outline/2.1">
+              <span><small>BÀI 02</small><b>Mô hình quan hệ</b><em>3 mục kiến thức · Ràng buộc và chuyển đổi từ ER sang quan hệ</em></span>
+              <span class="chev">›</span>
+            </a>
+            <a class="topicrow" href="#outline/3.1">
+              <span><small>BÀI 03</small><b>Các phép toán đại số quan hệ</b><em>5 mục kiến thức · Tập hợp, chọn, chiếu, nối ngoài và gom nhóm</em></span>
+              <span class="chev">›</span>
+            </a>
+            <a class="topicrow" href="#outline/4.1">
+              <span><small>BÀI 04</small><b>Lý thuyết chuẩn hóa mô hình quan hệ - Phụ thuộc hàm</b><em>4 mục kiến thức · Hệ tiên đề Amstrong và thuật toán tìm bao đóng</em></span>
+              <span class="chev">›</span>
+            </a>
+            <a class="topicrow" href="#outline/5.1">
+              <span><small>BÀI 05</small><b>Lý thuyết chuẩn hóa mô hình quan hệ - Khóa và các dạng chuẩn</b><em>2 mục kiến thức · Tìm khóa và các dạng chuẩn đến BCNF</em></span>
+              <span class="chev">›</span>
+            </a>
+            <a class="topicrow" href="#outline/6.1">
+              <span><small>BÀI 06–13</small><b>Chuẩn hóa, Quản trị SQL Server, Ngôn ngữ SQL, Truy vấn và Lập trình T-SQL</b><em>23 mục kiến thức · DDL, DML, truy vấn lồng, khung nhìn, thủ tục, hàm và trigger</em></span>
+              <span class="chev">›</span>
+            </a>
+          </section>
+          <div class="homeright">
+            <section class="panel quick">
+              <h2>Thực hành nhanh</h2>
+              <a class="lablink" href="#lab">
+                <span>SQL Playground</span>
+                <code><i>SELECT</i> *<br><i>FROM</i> NhanVien;</code>
+                <b>Mở trình thực hành ›</b>
+              </a>
+              <a class="toolrow" href="#reference">
+                <span><b>Tra cứu cú pháp</b><small>SQL Server &amp; T-SQL đầy đủ ví dụ</small></span>
+              </a>
+              <a class="toolrow" href="#exercises">
+                <span><b>Bài tập trọng tâm</b><small>Truy vấn từ cơ bản đến nâng cao và 6 thử thách Lab nối bảng</small></span>
+              </a>
+              <a class="toolrow" href="#tsql">
+                <span><b>Lập trình T-SQL</b><small>16 bài Function và 16 bài Trigger có mã đối chiếu SQL Server</small></span>
+              </a>
+            </section>
+            <section class="panel quick">
+              <h2>Tài liệu PDF gốc</h2>
+              <p>Gồm đề cương chi tiết học phần 03EG và 6 bộ bài giảng về Mô hình ER, Đại số quan hệ, Thiết kế CSDL, Hệ quản trị SQL Server, Ngôn ngữ SQL và Lập trình T-SQL.</p>
+              <a href="pdf/Dohuong_1.DoHuong_DeCuongChiTiet_CSDL_75_2026_QS.pdf">Mở đề cương PDF gốc</a>
+            </section>
+          </div>
+        </div>
+        <footer>Đề cương học phần 03EG năm 2026 gồm 13 bài và 45 mục. Bật JavaScript để sử dụng đầy đủ trình thực hành SQL Playground, lưu tiến độ học tập, trắc nghiệm chấm điểm và trình đọc slide PDF. <a href="#library/outline/4">Xem tài liệu gốc</a></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="finder">
+    <form method="dialog">
+      <h2>Tìm kiếm kiến thức</h2>
+      <button aria-label="Đóng">×</button>
+    </form>
+    <input id="query" placeholder="Nhập chủ đề, cú pháp hoặc nội dung bài giảng…" aria-label="Từ khóa">
+    <div id="hits"></div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
