@@ -1,0 +1,59 @@
+.top-actions{display:flex;align-items:center;gap:10px}
+.auth-btn{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;white-space:nowrap;border-color:#c6d7da;color:#1b3e47;background:#fff}
+.auth-btn:hover{background:#eef8f5}
+.auth-btn-signed{background:#f3faf7;border-color:#b7dcd0}
+.auth-btn .ico{width:17px;height:17px}
+.role-badge{display:inline-block;font-style:normal;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px;letter-spacing:.01em}
+.role-student{background:#e0f3eb;color:#0a6d59}
+.role-admin{background:#ede7fa;color:#5c3a94}
+.role-pending{background:#fcf1d9;color:#8e5e14}
+.role-disabled{background:#fdeaea;color:#a12828}
+.role-guest,.role-unconfigured{background:#e9eff2;color:#4f6470}
+#menu a .menu-lock{margin-left:auto;width:14px;height:14px;opacity:.65}
+.auth-gate{padding:28px 24px;text-align:center;max-width:620px;margin:20px auto}
+.auth-gate-compact{margin:12px;padding:22px 18px}
+.auth-gate-icon{width:46px;height:46px;border-radius:12px;background:#e4f2ed;color:#0a6d59;display:inline-grid;place-items:center;margin-bottom:12px}
+.auth-gate-icon .ico{width:24px;height:24px}
+.auth-gate p{max-width:50ch;margin:0 auto 16px}
+.auth-gate-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.auth-link-btn{display:inline-flex;align-items:center;padding:.45rem .9rem;border-radius:7px;font-weight:600;text-decoration:none}
+.auth-link-btn:hover{text-decoration:none}
+#auth-modal{width:min(440px,94vw)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef3f5;padding:4px;border-radius:8px;margin-bottom:14px}
+.auth-tabs button{border:none;background:transparent;color:#4d616d;font-weight:600}
+.auth-tabs button[aria-selected="true"]{background:#fff;color:#14313d;box-shadow:0 1px 3px #1232}
+.auth-google{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:650;padding:.58rem .9rem;background:#fff;border-color:#c2d2d7}
+.auth-google:hover{background:#f5faf9}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:#6c7e88;font-size:.82rem}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:#dfe7ea}
+dialog .auth-form{display:grid;gap:11px;align-items:stretch;justify-content:stretch;margin-bottom:0}
+dialog .auth-form label{display:grid;gap:4px;font-size:.88rem;font-weight:600;color:#29414d;width:100%}
+dialog .auth-form input,dialog .auth-form button[type="submit"]{width:100%}
+.auth-msg{margin:4px 0;font-size:.86rem;min-height:1.2em}
+.auth-ok{color:#0c755e;font-weight:600}
+.auth-error{color:#b12727;font-weight:600}
+.auth-muted{color:#5e727d;font-size:.9rem}
+.auth-profile .auth-gate-actions{justify-content:flex-start}
+.auth-notice{background:#f5faf8;border:1px solid #cce3dc;border-radius:9px;padding:14px}
+.auth-notice h3{margin:0 0 8px;font-size:1rem}
+.auth-notice p:last-child{margin-bottom:0}
+.admin-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.admin-stat{padding:14px 16px}
+.admin-stat strong{display:block;font-size:1.55rem;line-height:1.15;color:#183545}
+.admin-stat small{color:#5f727d}
+.stat-pending{color:#9a6511 !important}
+.stat-student{color:#0a6d59 !important}
+.stat-admin{color:#5c3a94 !important}
+.stat-disabled{color:#a12828 !important}
+.admin-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:12px}
+.admin-toolbar label{display:grid;gap:4px;font-size:.85rem;font-weight:600}
+.admin-table-wrap{padding:12px}
+.admin-table{width:100%}
+.admin-email{display:block;color:#5e727d}
+.admin-self{font-size:.76rem;color:#0a6d59;font-weight:600}
+.admin-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.admin-danger{color:#a12828;border-color:#e5c3c3}
+.admin-danger:hover{background:#fdf2f2}
+.admin-empty{margin:12px;color:#5d707b}
+@media(max-width:850px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.auth-btn span,.auth-btn .role-badge{display:none}.auth-btn{padding:.45rem .55rem}}

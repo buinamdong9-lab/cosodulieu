@@ -1,4 +1,5 @@
 import { esc, icon, readIds } from './ui.js';
+import { canAccessProtected, getProtectedFileUrl, loadProtectedJson, renderGate } from './auth.js';
 
 const sources = {
   '4': ['sql', 'Baigiang4_NgonnguSQL.pdf'],
@@ -27,7 +28,7 @@ function exerciseDetail(card) {
   const example = card.call ? codeBlock('Gọi trong batch mới', card.call) : '';
   const alternative = card.alternative ? codeBlock('Cách giải theo tập hợp', card.alternative) : '';
   const checked = readIds('study.exercises').includes(card.id);
-  const tests = card.testSql ? '<details><summary>Tự kiểm tra trong SQL Server</summary><p>Chọn một database thực hành mới, trống cho mỗi bài. Chạy tệp dữ liệu, tạo hàm hoặc trigger của bạn trong batch riêng, rồi chạy mã kiểm tra bên dưới.</p><a download href="data/function-trigger-practice.sql">Tải tệp SQL tạo bảng và dữ liệu thử</a><p>' + esc(card.testNote) + '</p>' + codeBlock('Mã kiểm tra trong SSMS', card.testSql) + '</details>' : '';
+  const tests = card.testSql ? '<details><summary>Tự kiểm tra trong SQL Server</summary><p>Chọn một database thực hành mới, trống cho mỗi bài. Chạy tệp dữ liệu, tạo hàm hoặc trigger của bạn trong batch riêng, rồi chạy mã kiểm tra bên dưới.</p><a download href="data/function-trigger-practice.sql" data-protected-dl="data/function-trigger-practice.sql">Tải tệp SQL tạo bảng và dữ liệu thử</a><p>' + esc(card.testNote) + '</p>' + codeBlock('Mã kiểm tra trong SSMS', card.testSql) + '</details>' : '';
   return '<p>' + esc(card.question) + '</p><details><summary>Gợi ý giải bài</summary><p>' + esc(card.hint || card.explanation) + '</p></details>'
     + '<label class="ref-draft">Bài làm của bạn<textarea rows="6" spellcheck="false" placeholder="Viết lời giải T-SQL…" data-draft></textarea></label>'
     + tests + '<details><summary>Xem lời giải và tiêu chí đối chiếu</summary>'
@@ -37,6 +38,17 @@ function exerciseDetail(card) {
 }
 function attachCopy(root) {
   root.onclick = async event => {
+    const dl = event.target.closest('[data-protected-dl]');
+    if (dl) {
+      event.preventDefault();
+      try {
+        const url = await getProtectedFileUrl(dl.dataset.protectedDl, { download: true });
+        window.open(url, '_blank', 'noopener');
+      } catch (err) {
+        alert(err.message || 'Không thể tải tệp.');
+      }
+      return;
+    }
     const button = event.target.closest('[data-copy]');
     if (!button) return;
     const code = button.closest('.ref-code').querySelector('code');
@@ -85,8 +97,15 @@ export async function renderReference(route, root) {
   }
   const [page, id] = route.split('/');
   const isExercise = page === 'tsql';
+  if (isExercise && !canAccessProtected()) {
+    renderGate(root, {
+      title: 'Lập trình T-SQL dành cho học viên',
+      description: '32 bài thực hành Function và Trigger kèm mã kiểm thử và lời giải SQL Server thuộc nhóm học liệu bảo vệ. Đăng nhập bằng tài khoản học viên để truy cập.'
+    });
+    return;
+  }
   const title = isExercise ? 'Lập trình T-SQL' : 'Tra cứu cú pháp SQL Server';
-  const items = await getData(isExercise ? 'programming' : 'reference');
+  const items = isExercise ? await loadProtectedJson('data/programming.json') : await getData('reference');
   const groupKey = isExercise ? 'topic' : 'group';
   const groups = [...new Set(items.map(item => item[groupKey]))];
   const intro = isExercise ? 'Viết lời giải, kiểm tra trên SQL Server và đối chiếu từng tình huống.' : 'Tìm câu lệnh, xem cú pháp và đối chiếu hai ví dụ trên cùng lược đồ.';

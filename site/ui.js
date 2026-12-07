@@ -14,7 +14,9 @@ file:'M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h7',
 search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
 check:'m4 12 5 5L20 6', chart:'M4 20V9 M10 20V4 M16 20v-8 M22 20V7',
 logic:'M3 7h5l4 10h9 M3 17h5l4-10h9', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v6l4 2',grid:'M3 4h18v16H3z M3 10h18 M10 4v16',
-key:'M14 12a5 5 0 1 0-4-4L2 16v5h5v-3h3z',play:'m8 4 12 8-12 8z'};
+key:'M14 12a5 5 0 1 0-4-4L2 16v5h5v-3h3z',play:'m8 4 12 8-12 8z',
+lock:'M5 11h14v10H5z M8 11V7a4 4 0 1 1 8 0v4',
+shield:'M12 3 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6z'};
 export function icon(name){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[name]||paths.book)+'"/></svg>'}
 export const menuGroups=[
 ['Học tập',[['home','Tổng quan','home'],['outline','Đề cương ôn tập','book'],['theory','Chuyên đề lý thuyết','layers'],['reference','Tra cứu cú pháp','code']]],

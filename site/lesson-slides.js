@@ -1,4 +1,5 @@
 import {esc} from './ui.js';
+import {canAccessProtected, getProtectedFileUrl, renderGate} from './auth.js';
 
 class LessonSlides extends HTMLElement {
   disconnectedCallback(){
@@ -11,14 +12,26 @@ class LessonSlides extends HTMLElement {
     this.disconnectedCallback();
     const token=this.token=Symbol();
     const active=()=>this.isConnected && this.token===token;
-    const url='pdf/'+encodeURIComponent(doc.file);
+    if(!canAccessProtected()){
+      this.innerHTML='<header><h2>'+esc(doc.id==='outline'?'Đề cương gốc':'Slide bài giảng')+'</h2><p>'+esc(doc.title)+'</p></header><div class="slide-scroll" tabindex="0" role="region" aria-label="Cuộn tài liệu đối chiếu"></div>';
+      renderGate(this.querySelector('.slide-scroll'),{
+        title:'Slide bài giảng gốc được bảo vệ',
+        description:'Bạn vẫn có thể đọc đầy đủ phần ghi nhớ, giải thích và ví dụ bên cạnh. Đăng nhập bằng tài khoản học viên để xem slide PDF đối chiếu.',
+        compact:true
+      });
+      return;
+    }
+    const storagePath='pdf/'+doc.file;
     this.innerHTML='<header><h2>'+esc(doc.id==='outline'?'Đề cương gốc':'Slide bài giảng')+'</h2><p>'+esc(doc.title)+'</p><form><label>Trang <input type="number" min="1" max="'+doc.pages+'" value="'+page+'" required aria-label="Trang đối chiếu"> / '+doc.pages+'</label><button>Đến trang</button><a target="_blank" rel="noopener">Mở PDF gốc</a></form></header><div class="slide-scroll" tabindex="0" role="region" aria-label="Cuộn tài liệu đối chiếu"></div>';
     const pane=this.querySelector('.slide-scroll'), input=this.querySelector('input'), link=this.querySelector('a');
-    link.href=url+'#page='+page;
+    let url='';
     this.querySelector('form').onsubmit=e=>{e.preventDefault();this.jump(Number(input.value))};
-    this.jump=n=>{page=n;link.href=url+'#page='+n;input.value=n;const sheet=pane.children[n-1];if(sheet)pane.scrollTop=sheet.offsetTop};
+    this.jump=n=>{page=n;if(url)link.href=url+'#page='+n;input.value=n;const sheet=pane.children[n-1];if(sheet)pane.scrollTop=sheet.offsetTop};
     pane.textContent='Đang mở tài liệu…';
     try{
+      url=await getProtectedFileUrl(storagePath);
+      if(!active())return;
+      link.href=url+'#page='+page;
       const lib=await import('./vendor/pdfjs/pdf.min.js');
       if(!active())return;
       lib.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdfjs/pdf.worker.min.js',import.meta.url).href;
